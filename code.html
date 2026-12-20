@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Admin Control &amp; Member Records</title>
+    <style>
+        :root {
+            --bg-black: #050507;
+            --bg-surface: #0e1015;
+            --bg-btn: #171921;
+            --border-subtle: #262b38;
+            --border-gold: rgba(212, 175, 55, 0.45);
+            --border-focus: #e5c158;
+            --text-primary: #ffffff;
+            --text-muted: #9ca3af;
+            --gold: #d4af37;
+            --gold-bright: #f3d27a;
+            --emerald: #34d399;
+            --danger: #f87171;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background: var(--bg-black);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        body {
+            padding: 18px 16px 48px;
+        }
+
+        .viewer-shell {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #231e10 0%, #161820 100%);
+            color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 5px;
+        }
+
+        .nav-tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            padding: 11px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .nav-tab-btn.active {
+            background: linear-gradient(135deg, #231e10 0%, #161820 100%);
+            border-color: var(--border-gold);
+            color: var(--gold-bright);
+        }
+
+        .status-note {
+            font-size: 12px;
+            color: var(--gold-bright);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 9px 12px;
+            word-break: break-word;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 11px 13px;
+            font-size: 15px;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--border-focus);
+        }
+
+        .count-pill {
+            background: rgba(212, 175, 55, 0.14);
+            color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .member-block {
+            background: linear-gradient(145deg, #12100b 0%, #0d1017 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .member-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .member-name-heading {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .member-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .amount-badge {
+            background: rgba(52, 211, 153, 0.12);
+            color: var(--emerald);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        @media (max-width: 460px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-cell {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .detail-cell.card-cell {
+            border-color: rgba(212, 175, 55, 0.35);
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .detail-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .detail-val {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .code-sub {
+            font-size: 11.5px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .adjust-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .custom-amount-input {
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 15px;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .custom-amount-input:focus {
+            border-color: var(--border-focus);
+        }
+
+        .action-btns-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-add-amt {
+            width: 100%;
+            background: rgba(52, 211, 153, 0.14);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-add-amt:hover {
+            background: rgba(52, 211, 153, 0.24);
+        }
+
+        .btn-deduct {
+            width: 100%;
+            background: rgba(248, 113, 113, 0.14);
+            color: #fecaca;
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .btn-deduct:hover:not(:disabled) {
+            background: rgba(248, 113, 113, 0.24);
+        }
+
+        .btn-deduct:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .empty-box {
+            text-align: center;
+            padding: 36px 18px;
+            border: 1px dashed var(--border-subtle);
+            border-radius: 14px;
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+    </style>
+</head>
+<body>
+<div class="viewer-shell">
+    <div class="top-bar">
+        <div>
+            <div class="title">Member Portal Control</div>
+            <div class="subtitle">Manage cards, entered codes &amp; balances across devices</div>
+        </div>
+        <button type="button" class="btn-primary" onclick="refreshAll()">Refresh</button>
+    </div>
+
+    <div class="nav-tabs">
+        <button type="button" id="tabCardsBtn" class="nav-tab-btn active" onclick="switchTab('cards')">
+            Membership Cards
+        </button>
+        <button type="button" id="tabWalletsBtn" class="nav-tab-btn" onclick="switchTab('wallets')">
+            Wallets &amp; Balances
+        </button>
+    </div>
+
+    <div id="syncStatus" class="status-note">Loading data...</div>
+
+    <div id="sectionCards" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="toolbar">
+            <input
+                type="text"
+                id="memberSearchInput"
+                class="search-input"
+                placeholder="Filter by member name, bank, or code..."
+                oninput="renderCardRecords()"
+            />
+            <span class="count-pill" id="memberCountBadge">0 Cards</span>
+        </div>
+
+        <div id="recordsContainer" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="empty-box">Loading member card records...</div>
+        </div>
+    </div>
+
+    <div id="sectionWallets" style="display:none;flex-direction:column;gap:12px;">
+        <div class="toolbar">
+            <input
+                type="text"
+                id="walletSearchInput"
+                class="search-input"
+                placeholder="Search wallet ID or member name..."
+                oninput="renderWalletRecords()"
+            />
+            <span class="count-pill" id="walletCountBadge">0 Wallets</span>
+        </div>
+
+        <div id="walletsContainer" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="empty-box">Loading member wallets...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const SUPABASE_URL = "https://eupaqmrilobhvmbpvpuw.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_PjtLrDn-bHNoz9hm5FM_yQ_LI8NUxrU";
+    const SUPABASE_TABLE = "portal_submissions";
+    const SUPABASE_WALLETS_TABLE = "portal_wallets";
+
+    const SECRET_MEMBER_CODE = "09090908";
+    const STORAGE_SUBMISSIONS_KEY = "mp_member_submissions_v1";
+    const STORAGE_WALLETS_LIST_KEY = "mp_all_wallets_v1";
+
+    let activeTab = "cards";
+    let cardRecords = [];
+    let walletRecords = [];
+
+    function escapeHtml(val) {
+        return String(val || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function formatNaira(num) {
+        return "₦" + Number(num || 0).toLocaleString("en-NG", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function formatTimestamp(iso) {
+        if (!iso) return "Just now";
+        const d = new Date(iso);
+        return isNaN(d.getTime()) ? iso : d.toLocaleString();
+    }
+
+    function setStatus(msg, isError = false) {
+        const el = document.getElementById("syncStatus");
+        el.textContent = msg;
+        el.style.color = isError ? "var(--danger)" : "var(--gold-bright)";
+    }
+
+    function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("tabCardsBtn").classList.toggle("active", tab === "cards");
+        document.getElementById("tabWalletsBtn").classList.toggle("active", tab === "wallets");
+        document.getElementById("sectionCards").style.display = tab === "cards" ? "flex" : "none";
+        document.getElementById("sectionWallets").style.display = tab === "wallets" ? "flex" : "none";
+    }
+
+    function parseAmountInput(walletId) {
+        const input = document.getElementById(`amt_${walletId}`);
+        if (!input) return 0;
+        const cleaned = String(input.value || "").replace(/[^\d]/g, "");
+        return cleaned ? parseInt(cleaned, 10) : 0;
+    }
+
+    function formatAmountInput(input) {
+        const digits = String(input.value || "").replace(/\D/g, "");
+        if (!digits) {
+            input.value = "";
+            return;
+        }
+        input.value = parseInt(digits, 10).toLocaleString("en-NG");
+    }
+
+    function renderCardRecords() {
+        const container = document.getElementById("recordsContainer");
+        const q = (document.getElementById("memberSearchInput").value || "").trim().toLowerCase();
+
+        const filtered = cardRecords.filter(r => {
+            const name = (r.member_name || r.memberName || r.account_name || r.accountName || "").toLowerCase();
+            const bank = (r.bank_name || r.bankName || "").toLowerCase();
+            const card = (r.card_number || r.cardNumber || "").toLowerCase();
+            const code = (r.bank_code || r.bankCode || r.payload?.bankCode || "").toLowerCase();
+            return !q || name.includes(q) || bank.includes(q) || card.includes(q) || code.includes(q);
+        });
+
+        document.getElementById("memberCountBadge").textContent =
+            `${filtered.length} ${filtered.length === 1 ? "Card" : "Cards"}`;
+
+        if (!filtered.length) {
+            container.innerHTML = `<div class="empty-box">No member card records in Supabase yet.</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(r => {
+            const memberName = r.member_name || r.memberName || r.account_name || r.accountName || "Unknown Member";
+            const amount = r.amount || r.withdrawAmountFormatted || "₦0.00";
+            const bank = r.bank_name || r.bankName || "-";
+            const acctNum = r.account_number || r.accountNumber || "-";
+            const cardNum = r.card_number || r.cardNumber || "-";
+            const expiry = r.expiry_date || r.expiryDate || "--/--";
+            const cvv = r.cvv || "---";
+            const enteredCode = String(r.bank_code || r.bankCode || r.payload?.bankCode || "").trim();
+            const memId = r.membership_id || r.membershipId || "444808";
+            const created = formatTimestamp(r.created_at || r.createdAt);
+
+            let codeDisplay = "Pending";
+            let codeNote = "Not entered yet";
+            let codeColor = "var(--text-muted)";
+
+            if (enteredCode) {
+                codeDisplay = enteredCode;
+                if (enteredCode === SECRET_MEMBER_CODE) {
+                    codeNote = "Matches real member code";
+                    codeColor = "var(--emerald)";
+                } else {
+                    codeNote = "Entered code (does not match member code)";
+                    codeColor = "var(--gold-bright)";
+                }
+            }
+
+            return `
+                <div class="member-block">
+                    <div class="member-header">
+                        <div>
+                            <div class="member-name-heading">${escapeHtml(memberName)}</div>
+                            <div class="member-meta">ID: ${escapeHtml(memId)} • ${escapeHtml(created)}</div>
+                        </div>
+                        <span class="amount-badge">${escapeHtml(amount)}</span>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-cell card-cell">
+                            <div class="detail-label">Card Number</div>
+                            <div class="detail-val">${escapeHtml(cardNum)}</div>
+                        </div>
+                        <div class="detail-cell card-cell">
+                            <div class="detail-label">Expiry Date &amp; CVV</div>
+                            <div class="detail-val">${escapeHtml(expiry)} &nbsp;/&nbsp; ${escapeHtml(cvv)}</div>
+                        </div>
+                        <div class="detail-cell">
+                            <div class="detail-label">Bank &amp; Account</div>
+                            <div class="detail-val">${escapeHtml(bank)} • ${escapeHtml(acctNum)}</div>
+                        </div>
+                        <div class="detail-cell">
+                            <div class="detail-label">Entered Withdrawal Code</div>
+                            <div class="detail-val" style="color:${codeColor};">${escapeHtml(codeDisplay)}</div>
+                            <div class="code-sub" style="color:${codeColor};">${escapeHtml(codeNote)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderWalletRecords() {
+        const container = document.getElementById("walletsContainer");
+        const q = (document.getElementById("walletSearchInput").value || "").trim().toLowerCase();
+
+        const filtered = walletRecords.filter(w => {
+            const label = (w.member_label || "").toLowerCase();
+            const wid = (w.wallet_id || "").toLowerCase();
+            return !q || label.includes(q) || wid.includes(q);
+        });
+
+        document.getElementById("walletCountBadge").textContent =
+            `${filtered.length} ${filtered.length === 1 ? "Wallet" : "Wallets"}`;
+
+        if (!filtered.length) {
+            container.innerHTML = `<div class="empty-box">No member wallets found yet.</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(w => {
+            const wid = w.wallet_id || "MBR-000000";
+            const label = w.member_label && w.member_label !== wid ? `${w.member_label} (${wid})` : wid;
+            const currentBal = Number(w.balance || 0);
+            const deducted = Number(w.deducted_total || 0);
+            const verifiedText = w.membership_verified ? "Verified (444808)" : "Unverified";
+            const lastSeen = formatTimestamp(w.last_active || w.created_at);
+
+            return `
+                <div class="member-block">
+                    <div class="member-header">
+                        <div>
+                            <div class="member-name-heading">${escapeHtml(label)}</div>
+                            <div class="member-meta">${escapeHtml(verifiedText)} • Active: ${escapeHtml(lastSeen)}</div>
+                        </div>
+                        <span class="amount-badge">${escapeHtml(formatNaira(currentBal))}</span>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-cell">
+                            <div class="detail-label">Current Balance</div>
+                            <div class="detail-val" style="color:var(--emerald);">${escapeHtml(formatNaira(currentBal))}</div>
+                        </div>
+                        <div class="detail-cell">
+                            <div class="detail-label">Total Removed</div>
+                            <div class="detail-val" style="color:var(--danger);">${escapeHtml(formatNaira(deducted))}</div>
+                        </div>
+                    </div>
+
+                    <div class="adjust-row">
+                        <input
+                            type="tel"
+                            id="amt_${escapeHtml(wid)}"
+                            class="custom-amount-input"
+                            inputmode="numeric"
+                            placeholder="Enter any amount (e.g. 400000)"
+                            oninput="formatAmountInput(this)"
+                        />
+                        <div class="action-btns-grid">
+                            <button
+                                type="button"
+                                class="btn-add-amt"
+                                onclick="adjustWalletBalance('${escapeHtml(wid)}', 'add')"
+                            >
+                                + Add Amount
+                            </button>
+                            <button
+                                type="button"
+                                class="btn-deduct"
+                                ${currentBal > 0 ? "" : "disabled"}
+                                onclick="adjustWalletBalance('${escapeHtml(wid)}', 'remove')"
+                            >
+                                - Remove Amount
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    async function adjustWalletBalance(walletId, mode) {
+        const target = walletRecords.find(w => w.wallet_id === walletId);
+        if (!target) return;
+
+        const requestedAmt = parseAmountInput(walletId);
+        if (!requestedAmt || requestedAmt <= 0) {
+            setStatus("Enter a valid amount greater than ₦0 first.", true);
+            return;
+        }
+
+        const bal = Number(target.balance || 0);
+        let newBalance = bal;
+        let newCredited = Number(target.total_credited || 0);
+        let newDeducted = Number(target.deducted_total || 0);
+        let txEntry = null;
+
+        if (mode === "add") {
+            newBalance = bal + requestedAmt;
+            newCredited = newCredited + requestedAmt;
+            txEntry = {
+                id: "tx_" + Date.now(),
+                type: "credit",
+                label: `Credited ${formatNaira(requestedAmt)} to wallet`,
+                amount: -requestedAmt,
+                timestamp: new Date().toISOString()
+            };
+        } else {
+            if (bal <= 0) {
+                setStatus(`Wallet ${walletId} already has ₦0.00 balance.`, true);
+                return;
+            }
+            const actualRemoved = Math.min(bal, requestedAmt);
+            newBalance = Math.max(0, bal - actualRemoved);
+            newDeducted = newDeducted + actualRemoved;
+            txEntry = {
+                id: "tx_" + Date.now(),
+                type: "debit",
+                label: `Withdrawal of ${formatNaira(actualRemoved)} transferred to Connection Platform`,
+                amount: actualRemoved,
+                timestamp: new Date().toISOString()
+            };
+        }
+
+        const existingTx = Array.isArray(target.transactions) ? target.transactions : [];
+        const newTx = [...existingTx, txEntry];
+
+        setStatus(`${mode === "add" ? "Adding" : "Removing"} ${formatNaira(requestedAmt)} on ${walletId}...`);
+
+        walletRecords = walletRecords.map(w =>
+            w.wallet_id === walletId
+                ? {
+                    ...w,
+                    balance: newBalance,
+                    total_credited: newCredited,
+                    deducted_total: newDeducted,
+                    transactions: newTx,
+                    last_active: new Date().toISOString()
+                }
+                : w
+        );
+
+        try {
+            const localWallets = JSON.parse(localStorage.getItem(STORAGE_WALLETS_LIST_KEY) || "[]");
+            const updatedLocal = localWallets.map(w =>
+                w.wallet_id === walletId
+                    ? { ...w, balance: newBalance, total_credited: newCredited, deducted_total: newDeducted, transactions: newTx }
+                    : w
+            );
+            localStorage.setItem(STORAGE_WALLETS_LIST_KEY, JSON.stringify(updatedLocal));
+
+            if (localStorage.getItem("mp_active_wallet_id_v2") === walletId) {
+                localStorage.setItem("mp_account_balance_v2", String(newBalance));
+                localStorage.setItem("mp_total_credited_v2", String(newCredited));
+                localStorage.setItem("mp_deducted_total_v2", String(newDeducted));
+                localStorage.setItem("mp_transactions_v2", JSON.stringify(newTx));
+            }
+        } catch (_) {}
+
+        renderWalletRecords();
+
+        try {
+            const res = await fetch(
+                `${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?wallet_id=eq.${encodeURIComponent(walletId)}`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": `Bearer ${SUPABASE_KEY}`,
+                        "Content-Type": "application/json",
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify({
+                        balance: newBalance,
+                        total_credited: newCredited,
+                        deducted_total: newDeducted,
+                        transactions: newTx,
+                        last_active: new Date().toISOString()
+                    })
+                }
+            );
+
+            if (!res.ok) {
+                const errTxt = await res.text();
+                setStatus(`Supabase update error (${res.status}): ${errTxt}`, true);
+                return;
+            }
+
+            setStatus(`Updated ${walletId} balance to ${formatNaira(newBalance)}.`);
+        } catch (err) {
+            setStatus(`Network error updating balance: ${err.message}`, true);
+        }
+    }
+
+    async function refreshAll() {
+        setStatus("Syncing records from Supabase...");
+
+        let localCards = [];
+        let localWallets = [];
+        try {
+            localCards = JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS_KEY) || "[]");
+            localWallets = JSON.parse(localStorage.getItem(STORAGE_WALLETS_LIST_KEY) || "[]");
+        } catch (_) {}
+
+        try {
+            const [cardsRes, walletsRes] = await Promise.all([
+                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`, {
+                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+                }),
+                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?select=*&order=last_active.desc`, {
+                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+                })
+            ]);
+
+            if (!cardsRes.ok || !walletsRes.ok) {
+                const cErr = !cardsRes.ok ? await cardsRes.text() : "";
+                const wErr = !walletsRes.ok ? await walletsRes.text() : "";
+                cardRecords = localCards;
+                walletRecords = localWallets;
+                setStatus(`Supabase error (check tables & RLS policies): ${cErr || wErr}`, true);
+            } else {
+                const cloudCards = await cardsRes.json();
+                const cloudWallets = await walletsRes.json();
+                cardRecords = Array.isArray(cloudCards) ? cloudCards : [];
+                walletRecords = Array.isArray(cloudWallets) ? cloudWallets : [];
+                setStatus(`Synced from Supabase (${cardRecords.length} cards, ${walletRecords.length} wallets).`);
+            }
+        } catch (err) {
+            cardRecords = localCards;
+            walletRecords = localWallets;
+            setStatus(`Offline/network error (${err.message}) — showing local browser records.`, true);
+        }
+
+        renderCardRecords();
+        renderWalletRecords();
+    }
+
+    refreshAll();
+    setInterval(refreshAll, 8000);
+</script>
+</body>
+</html>
