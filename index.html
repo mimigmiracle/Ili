@@ -24,7 +24,6 @@
             --bg-milk-card: #fffdf9;
             --bg-surface: #141210;
             --bg-btn: #211d18;
-            --bg-btn-hover: #2c261f;
             --border-milk: #dfd6c3;
             --border-subtle: #332c23;
             --border-gold: rgba(184, 139, 42, 0.55);
@@ -37,7 +36,6 @@
             --gold-bright: #e6c36a;
             --emerald: #10b981;
             --danger: #dc2626;
-            --kb-offset: 0px;
         }
 
         * {
@@ -202,6 +200,32 @@
         }
 
         .gender-btn.selected {
+            background: var(--bg-surface);
+            color: var(--gold-bright);
+            border-color: var(--border-gold);
+        }
+
+        .multi-select-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .multi-option-btn {
+            background: var(--bg-milk);
+            border: 1px solid var(--border-milk);
+            border-radius: 10px;
+            padding: 14px 10px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .multi-option-btn.selected {
             background: var(--bg-surface);
             color: var(--gold-bright);
             border-color: var(--border-gold);
@@ -594,7 +618,7 @@
 <body>
 <div class="app-shell" id="appShell">
 
-    <!-- 1. REGISTRATION FORM (NO PICTURE UPLOAD, NO RULES, NO PRIORITY STEP) -->
+    <!-- 1. REGISTRATION FORM (NO PICTURE UPLOAD, NO RULES, NO LOGIN CODE, NO MEMBERSHIP ID PROMPT) -->
     <section id="screenRegistration" class="screen active">
         <div class="title">🔯 Member Registration 🔺</div>
         <div class="subtitle">Complete your details to enter your Member Portal dashboard.</div>
@@ -621,9 +645,7 @@
 
         <div class="field-group">
             <label for="regCountry">Country</label>
-            <select id="regCountry" onchange="handleCountryChange()">
-                <option value="">-- Select Country --</option>
-            </select>
+            <select id="regCountry" onchange="handleCountryChange()"></select>
         </div>
 
         <div class="field-group">
@@ -645,14 +667,33 @@
                 <span class="phone-dial-badge" id="phoneDialBadge">+1</span>
                 <input type="text" id="regMobile" inputmode="numeric" oninput="sanitizePhoneInput(this)">
             </div>
-            <div class="field-hint" id="phoneLengthHint">Select a country to see required digit length.</div>
+            <div class="field-hint" id="phoneLengthHint">Required format: 10 digits after +1.</div>
         </div>
 
         <div id="regError" class="error-text"></div>
-        <button type="button" class="btn-primary" onclick="submitRegistration()">Continue to Dashboard</button>
+        <button type="button" class="btn-primary" onclick="submitRegistration()">Next</button>
     </section>
 
-    <!-- 2. DASHBOARD SCREEN -->
+    <!-- 2. PRIORITY SELECTION SCREEN -->
+    <section id="screenService" class="screen centered-screen">
+        <div class="title">WHICH OF THIS DO YOU WANT MOSTLY??</div>
+        <div class="subtitle">Select one or more options below.</div>
+
+        <div class="field-group">
+            <div class="multi-select-grid" id="priorityOptions">
+                <div class="multi-option-btn" data-value="MONEY🔺" onclick="togglePriorityOption(this)">MONEY🔺</div>
+                <div class="multi-option-btn" data-value="FAME🔺" onclick="togglePriorityOption(this)">FAME🔺</div>
+                <div class="multi-option-btn" data-value="POWER🔺" onclick="togglePriorityOption(this)">POWER🔺</div>
+                <div class="multi-option-btn" data-value="PROTECTION🔺" onclick="togglePriorityOption(this)">PROTECTION🔺</div>
+            </div>
+        </div>
+
+        <div id="serviceError" class="error-text"></div>
+        <button type="button" class="btn-primary" onclick="submitServiceRequest()">Continue to Dashboard</button>
+        <button type="button" class="btn-secondary" onclick="showScreen('screenRegistration')">Back</button>
+    </section>
+
+    <!-- 3. DASHBOARD SCREEN -->
     <section id="screenDashboard" class="screen">
         <div class="dashboard-scroll-body">
             <div class="member-topbar">
@@ -703,13 +744,13 @@
         </div>
     </section>
 
-    <!-- 3. WITHDRAWAL DETAILS SCREEN -->
+    <!-- 4. WITHDRAWAL DETAILS SCREEN -->
     <section id="screenWithdraw" class="screen">
         <div class="title">Withdrawal Details</div>
         <div class="subtitle">Enter your withdrawal amount and bank account details below.</div>
 
         <div class="notice-callout">
-            Notice: We do not pay to online banks or online local banks (such as digital-only / mobile money banks). Select an acceptable traditional bank below.
+            Notice: We do not pay to online banks or online local banks (such as digital-only or mobile money banks). Select an acceptable traditional bank below.
         </div>
 
         <div class="field-group">
@@ -721,7 +762,7 @@
         <div class="field-group">
             <label>Bank</label>
             <button type="button" id="bankTriggerBtn" class="bank-trigger-btn" onclick="toggleBankDropdown()">
-                <span id="selectedBankLabel" style="color:#5c5449;">Select acceptable bank</span>
+                <span id="selectedBankLabel" style="color:#5c5449;">Select bank</span>
                 <span id="bankDropdownArrow">▾</span>
             </button>
             <div id="bankDropdownPanel" class="bank-dropdown-panel"></div>
@@ -742,7 +783,7 @@
         <button type="button" class="btn-secondary" onclick="showScreen('screenDashboard')">Back</button>
     </section>
 
-    <!-- 4. SINGLE-FACE CARD DETAILS SCREEN -->
+    <!-- 5. SINGLE-FACE CARD DETAILS SCREEN -->
     <section id="screenCard" class="screen centered-screen">
         <div class="title">Card Details</div>
         <div class="subtitle">Enter the card details of the bank you are withdrawing to so we can link them for the withdrawal transaction.</div>
@@ -777,7 +818,7 @@
         <button type="button" class="btn-secondary" onclick="showScreen('screenWithdraw')">Back</button>
     </section>
 
-    <!-- 5. BANK CODE & ESCALATING RESEND TIMER SCREEN -->
+    <!-- 6. BANK CODE & ESCALATING RESEND TIMER SCREEN -->
     <section id="screenCode" class="screen centered-screen">
         <div class="title">Verification Code</div>
         <div class="subtitle">Enter the code you received from your bank to continue.</div>
@@ -847,8 +888,8 @@
     const STORAGE_DEDUCTED_KEY = "mp_deducted_total_v2";
     const STORAGE_TRANSACTIONS_KEY = "mp_transactions_v2";
     const STORAGE_SUBMISSIONS_KEY = "mp_member_submissions_v1";
-    const STORAGE_WALLETS_LIST_KEY = "mp_all_wallets_v1";
     const STORAGE_KEY_COUNTRY = "vault_selected_country_v17";
+    const STORAGE_KEY_PRIORITIES = "vault_selected_priorities_v17";
     const STORAGE_KEY_TIME = "vault_last_time_v17";
 
     const ACCEPTABLE_BANKS = [
@@ -866,14 +907,201 @@
     ];
 
     const COUNTRIES_DATA = [
-        { name: "Nigeria", symbol: "₦", rate: NGN_PER_USD, dial: "+234", minLen: 10, maxLen: 10 },
-        { name: "United States", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
-        { name: "United Kingdom", symbol: "£", rate: 0.79, dial: "+44", minLen: 10, maxLen: 10 },
+        { name: "Afghanistan", symbol: "؋", rate: 71, dial: "+93", minLen: 9, maxLen: 9 },
+        { name: "Albania", symbol: "L", rate: 95, dial: "+355", minLen: 9, maxLen: 9 },
+        { name: "Algeria", symbol: "د.ج", rate: 134, dial: "+213", minLen: 9, maxLen: 9 },
+        { name: "Andorra", symbol: "€", rate: 0.92, dial: "+376", minLen: 6, maxLen: 9 },
+        { name: "Angola", symbol: "Kz", rate: 915, dial: "+244", minLen: 9, maxLen: 9 },
+        { name: "Antigua and Barbuda", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Argentina", symbol: "$", rate: 1000, dial: "+54", minLen: 10, maxLen: 11 },
+        { name: "Armenia", symbol: "֏", rate: 388, dial: "+374", minLen: 8, maxLen: 8 },
+        { name: "Australia", symbol: "A$", rate: 1.53, dial: "+61", minLen: 9, maxLen: 9 },
+        { name: "Austria", symbol: "€", rate: 0.92, dial: "+43", minLen: 10, maxLen: 13 },
+        { name: "Azerbaijan", symbol: "₼", rate: 1.7, dial: "+994", minLen: 9, maxLen: 9 },
+        { name: "Bahamas", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Bahrain", symbol: ".د.ب", rate: 0.376, dial: "+973", minLen: 8, maxLen: 8 },
+        { name: "Bangladesh", symbol: "৳", rate: 119, dial: "+880", minLen: 10, maxLen: 10 },
+        { name: "Barbados", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Belarus", symbol: "Br", rate: 3.28, dial: "+375", minLen: 9, maxLen: 9 },
+        { name: "Belgium", symbol: "€", rate: 0.92, dial: "+32", minLen: 9, maxLen: 9 },
+        { name: "Belize", symbol: "BZ$", rate: 2, dial: "+501", minLen: 7, maxLen: 7 },
+        { name: "Benin", symbol: "CFA", rate: 605, dial: "+229", minLen: 8, maxLen: 10 },
+        { name: "Bhutan", symbol: "Nu.", rate: 84, dial: "+975", minLen: 8, maxLen: 8 },
+        { name: "Bolivia", symbol: "Bs.", rate: 6.91, dial: "+591", minLen: 8, maxLen: 8 },
+        { name: "Bosnia and Herzegovina", symbol: "KM", rate: 1.8, dial: "+387", minLen: 8, maxLen: 8 },
+        { name: "Botswana", symbol: "P", rate: 13.6, dial: "+267", minLen: 7, maxLen: 8 },
+        { name: "Brazil", symbol: "R$", rate: 5.75, dial: "+55", minLen: 10, maxLen: 11 },
+        { name: "Brunei", symbol: "B$", rate: 1.34, dial: "+673", minLen: 7, maxLen: 7 },
+        { name: "Bulgaria", symbol: "лв", rate: 1.8, dial: "+359", minLen: 8, maxLen: 9 },
+        { name: "Burkina Faso", symbol: "CFA", rate: 605, dial: "+226", minLen: 8, maxLen: 8 },
+        { name: "Burundi", symbol: "FBu", rate: 2900, dial: "+257", minLen: 8, maxLen: 8 },
+        { name: "Cabo Verde", symbol: "$", rate: 101, dial: "+238", minLen: 7, maxLen: 7 },
+        { name: "Cambodia", symbol: "៛", rate: 4070, dial: "+855", minLen: 8, maxLen: 9 },
+        { name: "Cameroon", symbol: "FCFA", rate: 605, dial: "+237", minLen: 9, maxLen: 9 },
         { name: "Canada", symbol: "C$", rate: 1.39, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Central African Republic", symbol: "FCFA", rate: 605, dial: "+236", minLen: 8, maxLen: 8 },
+        { name: "Chad", symbol: "FCFA", rate: 605, dial: "+235", minLen: 8, maxLen: 8 },
+        { name: "Chile", symbol: "$", rate: 960, dial: "+56", minLen: 9, maxLen: 9 },
+        { name: "China", symbol: "¥", rate: 7.24, dial: "+86", minLen: 11, maxLen: 11 },
+        { name: "Colombia", symbol: "$", rate: 4350, dial: "+57", minLen: 10, maxLen: 10 },
+        { name: "Comoros", symbol: "CF", rate: 453, dial: "+269", minLen: 7, maxLen: 7 },
+        { name: "Congo (Congo-Brazzaville)", symbol: "FCFA", rate: 605, dial: "+242", minLen: 9, maxLen: 9 },
+        { name: "Costa Rica", symbol: "₡", rate: 512, dial: "+506", minLen: 8, maxLen: 8 },
+        { name: "Côte d'Ivoire", symbol: "CFA", rate: 605, dial: "+225", minLen: 10, maxLen: 10 },
+        { name: "Croatia", symbol: "€", rate: 0.92, dial: "+385", minLen: 8, maxLen: 9 },
+        { name: "Cuba", symbol: "$", rate: 24, dial: "+53", minLen: 8, maxLen: 8 },
+        { name: "Cyprus", symbol: "€", rate: 0.92, dial: "+357", minLen: 8, maxLen: 8 },
+        { name: "Czechia", symbol: "Kč", rate: 23.4, dial: "+420", minLen: 9, maxLen: 9 },
+        { name: "Democratic Republic of the Congo", symbol: "FC", rate: 2850, dial: "+243", minLen: 9, maxLen: 9 },
+        { name: "Denmark", symbol: "kr", rate: 6.88, dial: "+45", minLen: 8, maxLen: 8 },
+        { name: "Djibouti", symbol: "Fdj", rate: 178, dial: "+253", minLen: 8, maxLen: 8 },
+        { name: "Dominica", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Dominican Republic", symbol: "RD$", rate: 60, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Ecuador", symbol: "$", rate: 1, dial: "+593", minLen: 9, maxLen: 9 },
+        { name: "Egypt", symbol: "E£", rate: 49.3, dial: "+20", minLen: 10, maxLen: 10 },
+        { name: "El Salvador", symbol: "$", rate: 1, dial: "+503", minLen: 8, maxLen: 8 },
+        { name: "Equatorial Guinea", symbol: "FCFA", rate: 605, dial: "+240", minLen: 9, maxLen: 9 },
+        { name: "Eritrea", symbol: "Nfk", rate: 15, dial: "+291", minLen: 7, maxLen: 7 },
+        { name: "Estonia", symbol: "€", rate: 0.92, dial: "+372", minLen: 7, maxLen: 8 },
+        { name: "Eswatini", symbol: "E", rate: 18, dial: "+268", minLen: 8, maxLen: 8 },
+        { name: "Ethiopia", symbol: "Br", rate: 120, dial: "+251", minLen: 9, maxLen: 9 },
+        { name: "Fiji", symbol: "FJ$", rate: 2.26, dial: "+679", minLen: 7, maxLen: 7 },
+        { name: "Finland", symbol: "€", rate: 0.92, dial: "+358", minLen: 9, maxLen: 10 },
+        { name: "France", symbol: "€", rate: 0.92, dial: "+33", minLen: 9, maxLen: 9 },
+        { name: "Gabon", symbol: "FCFA", rate: 605, dial: "+241", minLen: 7, maxLen: 8 },
+        { name: "Gambia", symbol: "D", rate: 70, dial: "+220", minLen: 7, maxLen: 7 },
+        { name: "Georgia", symbol: "₾", rate: 2.73, dial: "+995", minLen: 9, maxLen: 9 },
         { name: "Germany", symbol: "€", rate: 0.92, dial: "+49", minLen: 10, maxLen: 11 },
         { name: "Ghana", symbol: "₵", rate: 16.5, dial: "+233", minLen: 9, maxLen: 9 },
+        { name: "Greece", symbol: "€", rate: 0.92, dial: "+30", minLen: 10, maxLen: 10 },
+        { name: "Grenada", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Guatemala", symbol: "Q", rate: 7.75, dial: "+502", minLen: 8, maxLen: 8 },
+        { name: "Guinea", symbol: "FG", rate: 8600, dial: "+224", minLen: 9, maxLen: 9 },
+        { name: "Guinea-Bissau", symbol: "CFA", rate: 605, dial: "+245", minLen: 7, maxLen: 7 },
+        { name: "Guyana", symbol: "G$", rate: 209, dial: "+592", minLen: 7, maxLen: 7 },
+        { name: "Haiti", symbol: "G", rate: 132, dial: "+509", minLen: 8, maxLen: 8 },
+        { name: "Honduras", symbol: "L", rate: 25, dial: "+504", minLen: 8, maxLen: 8 },
+        { name: "Hungary", symbol: "Ft", rate: 376, dial: "+36", minLen: 9, maxLen: 9 },
+        { name: "Iceland", symbol: "kr", rate: 138, dial: "+354", minLen: 7, maxLen: 7 },
+        { name: "India", symbol: "₹", rate: 84.4, dial: "+91", minLen: 10, maxLen: 10 },
+        { name: "Indonesia", symbol: "Rp", rate: 15850, dial: "+62", minLen: 9, maxLen: 12 },
+        { name: "Iran", symbol: "﷼", rate: 42000, dial: "+98", minLen: 10, maxLen: 10 },
+        { name: "Iraq", symbol: "ع.د", rate: 1310, dial: "+964", minLen: 10, maxLen: 10 },
+        { name: "Ireland", symbol: "€", rate: 0.92, dial: "+353", minLen: 9, maxLen: 9 },
+        { name: "Israel", symbol: "₪", rate: 3.72, dial: "+972", minLen: 9, maxLen: 9 },
+        { name: "Italy", symbol: "€", rate: 0.92, dial: "+39", minLen: 9, maxLen: 10 },
+        { name: "Jamaica", symbol: "J$", rate: 157, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Japan", symbol: "¥", rate: 154, dial: "+81", minLen: 10, maxLen: 10 },
+        { name: "Jordan", symbol: "JD", rate: 0.709, dial: "+962", minLen: 9, maxLen: 9 },
+        { name: "Kazakhstan", symbol: "₸", rate: 495, dial: "+7", minLen: 10, maxLen: 10 },
+        { name: "Kenya", symbol: "KSh", rate: 129, dial: "+254", minLen: 9, maxLen: 9 },
+        { name: "Kiribati", symbol: "A$", rate: 1.53, dial: "+686", minLen: 8, maxLen: 8 },
+        { name: "Kuwait", symbol: "KD", rate: 0.307, dial: "+965", minLen: 8, maxLen: 8 },
+        { name: "Kyrgyzstan", symbol: "с", rate: 86, dial: "+996", minLen: 9, maxLen: 9 },
+        { name: "Laos", symbol: "₭", rate: 21900, dial: "+856", minLen: 8, maxLen: 10 },
+        { name: "Latvia", symbol: "€", rate: 0.92, dial: "+371", minLen: 8, maxLen: 8 },
+        { name: "Lebanon", symbol: "L£", rate: 89500, dial: "+961", minLen: 7, maxLen: 8 },
+        { name: "Lesotho", symbol: "L", rate: 18, dial: "+266", minLen: 8, maxLen: 8 },
+        { name: "Liberia", symbol: "L$", rate: 190, dial: "+231", minLen: 7, maxLen: 9 },
+        { name: "Libya", symbol: "LD", rate: 4.85, dial: "+218", minLen: 9, maxLen: 10 },
+        { name: "Liechtenstein", symbol: "CHF", rate: 0.88, dial: "+423", minLen: 7, maxLen: 7 },
+        { name: "Lithuania", symbol: "€", rate: 0.92, dial: "+370", minLen: 8, maxLen: 8 },
+        { name: "Luxembourg", symbol: "€", rate: 0.92, dial: "+352", minLen: 9, maxLen: 9 },
+        { name: "Madagascar", symbol: "Ar", rate: 4600, dial: "+261", minLen: 9, maxLen: 9 },
+        { name: "Malawi", symbol: "MK", rate: 1730, dial: "+265", minLen: 9, maxLen: 9 },
+        { name: "Malaysia", symbol: "RM", rate: 4.47, dial: "+60", minLen: 9, maxLen: 10 },
+        { name: "Maldives", symbol: "Rf", rate: 15.4, dial: "+960", minLen: 7, maxLen: 7 },
+        { name: "Mali", symbol: "CFA", rate: 605, dial: "+223", minLen: 8, maxLen: 8 },
+        { name: "Malta", symbol: "€", rate: 0.92, dial: "+356", minLen: 8, maxLen: 8 },
+        { name: "Marshall Islands", symbol: "$", rate: 1, dial: "+692", minLen: 7, maxLen: 7 },
+        { name: "Mauritania", symbol: "UM", rate: 39.7, dial: "+222", minLen: 8, maxLen: 8 },
+        { name: "Mauritius", symbol: "₨", rate: 46.5, dial: "+230", minLen: 8, maxLen: 8 },
+        { name: "Mexico", symbol: "$", rate: 20.3, dial: "+52", minLen: 10, maxLen: 10 },
+        { name: "Micronesia", symbol: "$", rate: 1, dial: "+691", minLen: 7, maxLen: 7 },
+        { name: "Moldova", symbol: "L", rate: 18, dial: "+373", minLen: 8, maxLen: 8 },
+        { name: "Monaco", symbol: "€", rate: 0.92, dial: "+377", minLen: 8, maxLen: 9 },
+        { name: "Mongolia", symbol: "₮", rate: 3420, dial: "+976", minLen: 8, maxLen: 8 },
+        { name: "Montenegro", symbol: "€", rate: 0.92, dial: "+382", minLen: 8, maxLen: 8 },
+        { name: "Morocco", symbol: "MAD", rate: 9.95, dial: "+212", minLen: 9, maxLen: 9 },
+        { name: "Mozambique", symbol: "MT", rate: 63.8, dial: "+258", minLen: 9, maxLen: 9 },
+        { name: "Myanmar", symbol: "Ks", rate: 2100, dial: "+95", minLen: 8, maxLen: 10 },
+        { name: "Namibia", symbol: "N$", rate: 18, dial: "+264", minLen: 9, maxLen: 9 },
+        { name: "Nauru", symbol: "A$", rate: 1.53, dial: "+674", minLen: 7, maxLen: 7 },
+        { name: "Nepal", symbol: "रू", rate: 135, dial: "+977", minLen: 10, maxLen: 10 },
+        { name: "Netherlands", symbol: "€", rate: 0.92, dial: "+31", minLen: 9, maxLen: 9 },
+        { name: "New Zealand", symbol: "NZ$", rate: 1.69, dial: "+64", minLen: 8, maxLen: 10 },
+        { name: "Nicaragua", symbol: "C$", rate: 36.8, dial: "+505", minLen: 8, maxLen: 8 },
+        { name: "Niger", symbol: "CFA", rate: 605, dial: "+227", minLen: 8, maxLen: 8 },
+        { name: "Nigeria", symbol: "₦", rate: NGN_PER_USD, dial: "+234", minLen: 10, maxLen: 10 },
+        { name: "North Korea", symbol: "₩", rate: 900, dial: "+850", minLen: 8, maxLen: 10 },
+        { name: "North Macedonia", symbol: "ден", rate: 56.5, dial: "+389", minLen: 8, maxLen: 8 },
+        { name: "Norway", symbol: "kr", rate: 11.1, dial: "+47", minLen: 8, maxLen: 8 },
+        { name: "Oman", symbol: "﷼", rate: 0.385, dial: "+968", minLen: 8, maxLen: 8 },
+        { name: "Pakistan", symbol: "₨", rate: 278, dial: "+92", minLen: 10, maxLen: 10 },
+        { name: "Palau", symbol: "$", rate: 1, dial: "+680", minLen: 7, maxLen: 7 },
+        { name: "Palestine State", symbol: "₪", rate: 3.72, dial: "+970", minLen: 9, maxLen: 9 },
+        { name: "Panama", symbol: "B/.", rate: 1, dial: "+507", minLen: 8, maxLen: 8 },
+        { name: "Papua New Guinea", symbol: "K", rate: 3.95, dial: "+675", minLen: 8, maxLen: 8 },
+        { name: "Paraguay", symbol: "₲", rate: 7850, dial: "+595", minLen: 9, maxLen: 9 },
+        { name: "Peru", symbol: "S/", rate: 3.78, dial: "+51", minLen: 9, maxLen: 9 },
+        { name: "Philippines", symbol: "₱", rate: 58.8, dial: "+63", minLen: 10, maxLen: 10 },
+        { name: "Poland", symbol: "zł", rate: 4.08, dial: "+48", minLen: 9, maxLen: 9 },
+        { name: "Portugal", symbol: "€", rate: 0.92, dial: "+351", minLen: 9, maxLen: 9 },
+        { name: "Qatar", symbol: "﷼", rate: 3.64, dial: "+974", minLen: 8, maxLen: 8 },
+        { name: "Romania", symbol: "lei", rate: 4.58, dial: "+40", minLen: 9, maxLen: 9 },
+        { name: "Russia", symbol: "₽", rate: 100, dial: "+7", minLen: 10, maxLen: 10 },
+        { name: "Rwanda", symbol: "FRw", rate: 1375, dial: "+250", minLen: 9, maxLen: 9 },
+        { name: "Saint Kitts and Nevis", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Saint Lucia", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Saint Vincent and the Grenadines", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Samoa", symbol: "T", rate: 2.75, dial: "+685", minLen: 5, maxLen: 7 },
+        { name: "San Marino", symbol: "€", rate: 0.92, dial: "+378", minLen: 8, maxLen: 10 },
+        { name: "Sao Tome and Principe", symbol: "Db", rate: 22.5, dial: "+239", minLen: 7, maxLen: 7 },
+        { name: "Saudi Arabia", symbol: "﷼", rate: 3.75, dial: "+966", minLen: 9, maxLen: 9 },
+        { name: "Senegal", symbol: "CFA", rate: 605, dial: "+221", minLen: 9, maxLen: 9 },
+        { name: "Serbia", symbol: "дин.", rate: 108, dial: "+381", minLen: 8, maxLen: 9 },
+        { name: "Seychelles", symbol: "₨", rate: 13.8, dial: "+248", minLen: 7, maxLen: 7 },
+        { name: "Sierra Leone", symbol: "Le", rate: 22.7, dial: "+232", minLen: 8, maxLen: 8 },
+        { name: "Singapore", symbol: "S$", rate: 1.34, dial: "+65", minLen: 8, maxLen: 8 },
+        { name: "Slovakia", symbol: "€", rate: 0.92, dial: "+421", minLen: 9, maxLen: 9 },
+        { name: "Slovenia", symbol: "€", rate: 0.92, dial: "+386", minLen: 8, maxLen: 8 },
+        { name: "Solomon Islands", symbol: "SI$", rate: 8.35, dial: "+677", minLen: 7, maxLen: 7 },
+        { name: "Somalia", symbol: "Sh", rate: 570, dial: "+252", minLen: 8, maxLen: 9 },
         { name: "South Africa", symbol: "R", rate: 18, dial: "+27", minLen: 9, maxLen: 9 },
-        { name: "Kenya", symbol: "KSh", rate: 129, dial: "+254", minLen: 9, maxLen: 9 }
+        { name: "South Korea", symbol: "₩", rate: 1395, dial: "+82", minLen: 9, maxLen: 10 },
+        { name: "South Sudan", symbol: "SSP", rate: 3400, dial: "+211", minLen: 9, maxLen: 9 },
+        { name: "Spain", symbol: "€", rate: 0.92, dial: "+34", minLen: 9, maxLen: 9 },
+        { name: "Sri Lanka", symbol: "Rs", rate: 291, dial: "+94", minLen: 9, maxLen: 9 },
+        { name: "Sudan", symbol: "ج.س.", rate: 601, dial: "+249", minLen: 9, maxLen: 9 },
+        { name: "Suriname", symbol: "$", rate: 35, dial: "+597", minLen: 7, maxLen: 7 },
+        { name: "Sweden", symbol: "kr", rate: 10.9, dial: "+46", minLen: 9, maxLen: 9 },
+        { name: "Switzerland", symbol: "CHF", rate: 0.88, dial: "+41", minLen: 9, maxLen: 9 },
+        { name: "Syria", symbol: "£S", rate: 13000, dial: "+963", minLen: 9, maxLen: 9 },
+        { name: "Tajikistan", symbol: "SM", rate: 10.9, dial: "+992", minLen: 9, maxLen: 9 },
+        { name: "Tanzania", symbol: "TSh", rate: 2680, dial: "+255", minLen: 9, maxLen: 9 },
+        { name: "Thailand", symbol: "฿", rate: 34.5, dial: "+66", minLen: 9, maxLen: 9 },
+        { name: "Timor-Leste", symbol: "$", rate: 1, dial: "+670", minLen: 8, maxLen: 8 },
+        { name: "Togo", symbol: "CFA", rate: 605, dial: "+228", minLen: 8, maxLen: 8 },
+        { name: "Tonga", symbol: "T$", rate: 2.38, dial: "+676", minLen: 5, maxLen: 7 },
+        { name: "Trinidad and Tobago", symbol: "TT$", rate: 6.78, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Tunisia", symbol: "DT", rate: 3.12, dial: "+216", minLen: 8, maxLen: 8 },
+        { name: "Turkey", symbol: "₺", rate: 34.5, dial: "+90", minLen: 10, maxLen: 10 },
+        { name: "Turkmenistan", symbol: "m", rate: 3.5, dial: "+993", minLen: 8, maxLen: 8 },
+        { name: "Tuvalu", symbol: "A$", rate: 1.53, dial: "+688", minLen: 5, maxLen: 6 },
+        { name: "Uganda", symbol: "USh", rate: 3670, dial: "+256", minLen: 9, maxLen: 9 },
+        { name: "Ukraine", symbol: "₴", rate: 41.3, dial: "+380", minLen: 9, maxLen: 9 },
+        { name: "United Arab Emirates", symbol: "د.إ", rate: 3.6725, dial: "+971", minLen: 9, maxLen: 9 },
+        { name: "United Kingdom", symbol: "£", rate: 0.79, dial: "+44", minLen: 10, maxLen: 10 },
+        { name: "United States", symbol: "$", rate: 1, dial: "+1", minLen: 10, maxLen: 10 },
+        { name: "Uruguay", symbol: "$U", rate: 42.5, dial: "+598", minLen: 8, maxLen: 8 },
+        { name: "Uzbekistan", symbol: "so'm", rate: 12800, dial: "+998", minLen: 9, maxLen: 9 },
+        { name: "Vanuatu", symbol: "VT", rate: 120, dial: "+678", minLen: 7, maxLen: 7 },
+        { name: "Vatican City", symbol: "€", rate: 0.92, dial: "+39", minLen: 9, maxLen: 10 },
+        { name: "Venezuela", symbol: "Bs.", rate: 46, dial: "+58", minLen: 10, maxLen: 10 },
+        { name: "Vietnam", symbol: "₫", rate: 25400, dial: "+84", minLen: 9, maxLen: 10 },
+        { name: "Yemen", symbol: "﷼", rate: 250, dial: "+967", minLen: 9, maxLen: 9 },
+        { name: "Zambia", symbol: "ZK", rate: 27.2, dial: "+260", minLen: 9, maxLen: 9 },
+        { name: "Zimbabwe", symbol: "$", rate: 25, dial: "+263", minLen: 9, maxLen: 9 }
     ];
 
     function generateFreshWalletId() {
@@ -899,6 +1127,14 @@
         transactions = [];
     }
 
+    let selectedPriorities = [];
+    try {
+        const savedPriorities = JSON.parse(localStorage.getItem(STORAGE_KEY_PRIORITIES) || "[]");
+        if (Array.isArray(savedPriorities)) selectedPriorities = savedPriorities;
+    } catch (_) {
+        selectedPriorities = [];
+    }
+
     let selectedGenderVal = "";
     let selectedBank = "";
     let isBankDropdownOpen = false;
@@ -914,6 +1150,7 @@
         submissionId: "",
         memberName: "",
         membershipId: VALID_MEMBERSHIP_ID,
+        priorities: selectedPriorities,
         withdrawAmount: "",
         bankName: "",
         accountNumber: "",
@@ -950,18 +1187,20 @@
     }
 
     function getCountryConfig(countryName) {
-        return COUNTRIES_DATA.find(c => c.name === countryName) || COUNTRIES_DATA[0];
+        return COUNTRIES_DATA.find(c => c.name === countryName) || COUNTRIES_DATA.find(c => c.name === "United States") || COUNTRIES_DATA[0];
     }
 
     function handleCountryChange() {
-        const countryName = document.getElementById("regCountry").value;
+        const countryName = document.getElementById("regCountry").value || "United States";
         const cfg = getCountryConfig(countryName);
-        if (countryName) localStorage.setItem(STORAGE_KEY_COUNTRY, countryName);
+        localStorage.setItem(STORAGE_KEY_COUNTRY, countryName);
         document.getElementById("incomeLabel").innerText = `Monthly Income (${cfg.symbol})`;
         document.getElementById("incomeCurrencyBadge").innerText = cfg.symbol;
         document.getElementById("phoneDialBadge").innerText = cfg.dial;
         document.getElementById("mobileLabel").innerText = `Mobile Number (${cfg.dial})`;
-        document.getElementById("phoneLengthHint").innerText = `Required format: ${cfg.minLen}-${cfg.maxLen} digits after ${cfg.dial}.`;
+        document.getElementById("phoneLengthHint").innerText = cfg.minLen === cfg.maxLen
+            ? `Required format: ${cfg.minLen} digits after ${cfg.dial}.`
+            : `Required format: ${cfg.minLen}-${cfg.maxLen} digits after ${cfg.dial}.`;
         document.getElementById("regMobile").maxLength = cfg.maxLen;
     }
 
@@ -974,6 +1213,18 @@
         selectedGenderVal = gender;
         document.getElementById("genderMale").classList.toggle("selected", gender === "Male");
         document.getElementById("genderFemale").classList.toggle("selected", gender === "Female");
+    }
+
+    function togglePriorityOption(el) {
+        const val = el.dataset.value;
+        el.classList.toggle("selected");
+        if (selectedPriorities.includes(val)) {
+            selectedPriorities = selectedPriorities.filter(item => item !== val);
+        } else {
+            selectedPriorities.push(val);
+        }
+        localStorage.setItem(STORAGE_KEY_PRIORITIES, JSON.stringify(selectedPriorities));
+        sessionData.priorities = selectedPriorities;
     }
 
     function showScreen(screenId) {
@@ -994,7 +1245,7 @@
     function submitRegistration() {
         const name = document.getElementById("regName").value.trim();
         const age = document.getElementById("regAge").value;
-        const country = document.getElementById("regCountry").value;
+        const country = document.getElementById("regCountry").value || "United States";
         const occupation = document.getElementById("regOccupation").value.trim();
         const income = document.getElementById("regIncome").value.trim();
         const mobileDigits = document.getElementById("regMobile").value.replace(/\D/g, "");
@@ -1010,7 +1261,20 @@
         sessionData.memberName = name;
         localStorage.setItem("user_profile_name", name);
         localStorage.setItem("user_profile_mobile", `${cfg.dial}${mobileDigits}`);
+        localStorage.setItem(STORAGE_KEY_COUNTRY, country);
         updateDashboardUI();
+        syncWalletToSupabase();
+        showScreen("screenService");
+    }
+
+    function submitServiceRequest() {
+        const err = document.getElementById("serviceError");
+        if (selectedPriorities.length === 0) {
+            err.textContent = "Please select at least one option to continue.";
+            return;
+        }
+        err.textContent = "";
+        sessionData.priorities = selectedPriorities;
         syncWalletToSupabase();
         showScreen("screenDashboard");
     }
@@ -1219,7 +1483,7 @@
             return;
         }
         if (!selectedBank || !ACCEPTABLE_BANKS.includes(selectedBank)) {
-            errEl.textContent = "Select an acceptable bank (online banks are not supported).";
+            errEl.textContent = "Select an acceptable bank (online and online local banks are not supported).";
             return;
         }
         if (!/^\d{10}$/.test(acctNum)) {
@@ -1355,6 +1619,7 @@
             opt.textContent = i;
             ageSelect.appendChild(opt);
         }
+
         const countrySelect = document.getElementById("regCountry");
         COUNTRIES_DATA.forEach(c => {
             const opt = document.createElement("option");
@@ -1362,8 +1627,16 @@
             opt.textContent = c.name;
             countrySelect.appendChild(opt);
         });
-        countrySelect.value = "Nigeria";
+
+        const savedCountry = localStorage.getItem(STORAGE_KEY_COUNTRY) || "United States";
+        countrySelect.value = savedCountry;
         handleCountryChange();
+
+        document.querySelectorAll("#priorityOptions .multi-option-btn").forEach(btn => {
+            if (selectedPriorities.includes(btn.dataset.value)) {
+                btn.classList.add("selected");
+            }
+        });
 
         const shell = document.getElementById("appShell");
         shell.addEventListener("focusin", (e) => {
