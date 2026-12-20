@@ -6,79 +6,32 @@
     <title>Admin Control &amp; Member Records</title>
     <style>
         :root {
-            --bg-black: #050507;
-            --bg-surface: #0e1015;
-            --bg-btn: #171921;
-            --border-subtle: #262b38;
-            --border-gold: rgba(212, 175, 55, 0.45);
-            --border-focus: #e5c158;
-            --text-primary: #ffffff;
-            --text-muted: #9ca3af;
-            --gold: #d4af37;
-            --gold-bright: #f3d27a;
-            --emerald: #34d399;
-            --danger: #f87171;
+            --bg-milk: #f6f3ec;
+            --bg-surface: #141210;
+            --bg-card: #fffdf9;
+            --border-milk: #dfd6c3;
+            --border-gold: rgba(184, 139, 42, 0.55);
+            --border-focus: #c59b27;
+            --text-primary: #171411;
+            --text-muted: #5c5449;
+            --text-on-dark: #fbf8f1;
+            --gold: #b88b2a;
+            --gold-bright: #e6c36a;
+            --emerald: #10b981;
+            --danger: #dc2626;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        html, body { width: 100%; min-height: 100%; background: var(--bg-milk); color: var(--text-primary); overflow-x: hidden; }
+        body { padding: 18px 16px 48px; }
 
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            background: var(--bg-black);
-            color: var(--text-primary);
-            overflow-x: hidden;
-        }
-
-        body {
-            padding: 18px 16px 56px;
-        }
-
-        .viewer-shell {
-            width: 100%;
-            max-width: 640px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .top-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .subtitle {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
+        .viewer-shell { width: 100%; max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border-milk); }
+        .title { font-size: 20px; font-weight: 800; }
+        .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
 
         .btn-primary {
-            background: linear-gradient(135deg, #231e10 0%, #161820 100%);
+            background: var(--bg-surface);
             color: var(--gold-bright);
             border: 1px solid var(--border-gold);
             border-radius: 10px;
@@ -88,354 +41,36 @@
             cursor: pointer;
         }
 
-        .btn-secondary {
-            background: var(--bg-btn);
-            color: var(--text-primary);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 10px 13px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+        .nav-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-card); border: 1px solid var(--border-milk); border-radius: 12px; padding: 5px; }
+        .nav-tab-btn { background: transparent; border: 1px solid transparent; border-radius: 9px; padding: 11px 10px; font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+        .nav-tab-btn.active { background: var(--bg-surface); border-color: var(--border-gold); color: var(--gold-bright); }
 
-        .currency-select {
-            background: var(--bg-surface);
-            color: var(--gold-bright);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 9px 11px;
-            font-size: 13px;
-            font-weight: 700;
-            outline: none;
-        }
+        .status-note { font-size: 12px; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 10px; padding: 10px 12px; word-break: break-word; font-weight: 600; }
+        .toolbar { display: flex; gap: 10px; align-items: center; }
+        .search-input { flex: 1; background: var(--bg-card); border: 1px solid var(--border-milk); border-radius: 10px; padding: 11px 13px; font-size: 15px; color: var(--text-primary); outline: none; }
+        .search-input:focus { border-color: var(--border-focus); }
+        .count-pill { background: var(--bg-surface); color: var(--gold-bright); border: 1px solid var(--border-gold); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
 
-        .nav-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 5px;
-        }
+        .member-block { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 20px rgba(23, 20, 17, 0.06); }
+        .member-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-milk); }
+        .member-name-heading { font-size: 17px; font-weight: 800; color: var(--text-primary); }
+        .member-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+        .amount-badge { background: var(--bg-surface); color: var(--gold-bright); border: 1px solid var(--border-gold); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 
-        .nav-tab-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            border-radius: 9px;
-            padding: 11px 10px;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        @media (max-width: 460px) { .details-grid { grid-template-columns: 1fr; } }
+        .detail-cell { background: var(--bg-milk); border: 1px solid var(--border-milk); border-radius: 10px; padding: 10px 12px; }
+        .detail-cell.card-cell { border-color: var(--border-gold); background: rgba(184, 139, 42, 0.08); }
+        .detail-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 4px; }
+        .detail-val { font-size: 13.5px; font-weight: 700; color: var(--text-primary); word-break: break-word; }
 
-        .nav-tab-btn.active {
-            background: linear-gradient(135deg, #231e10 0%, #161820 100%);
-            border-color: var(--border-gold);
-            color: var(--gold-bright);
-        }
-
-        .status-note {
-            font-size: 12px;
-            color: var(--gold-bright);
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 9px 12px;
-            word-break: break-word;
-        }
-
-        .summary-strip {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
-        @media (max-width: 520px) {
-            .summary-strip {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .summary-box {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 11px;
-            padding: 10px 12px;
-        }
-
-        .summary-label {
-            font-size: 10.5px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-        }
-
-        .summary-val {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--gold-bright);
-            margin-top: 3px;
-        }
-
-        .toolbar {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .search-input {
-            flex: 1;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 11px 13px;
-            font-size: 15px;
-            color: var(--text-primary);
-            outline: none;
-        }
-
-        .search-input:focus {
-            border-color: var(--border-focus);
-        }
-
-        .count-pill {
-            background: rgba(212, 175, 55, 0.14);
-            color: var(--gold-bright);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 12.5px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .member-block {
-            background: linear-gradient(145deg, #12100b 0%, #0d1017 100%);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .member-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .member-name-heading {
-            font-size: 17px;
-            font-weight: 800;
-            color: var(--gold-bright);
-        }
-
-        .member-meta {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-top: 3px;
-        }
-
-        .amount-badge {
-            background: rgba(52, 211, 153, 0.12);
-            color: var(--emerald);
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            border-radius: 999px;
-            padding: 4px 10px;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .details-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 9px;
-        }
-
-        @media (max-width: 460px) {
-            .details-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .detail-cell {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 10px 12px;
-        }
-
-        .detail-cell.card-cell {
-            border-color: rgba(212, 175, 55, 0.35);
-            background: rgba(212, 175, 55, 0.06);
-        }
-
-        .detail-label {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .detail-val {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-primary);
-            word-break: break-word;
-        }
-
-        .code-sub {
-            font-size: 11.5px;
-            margin-top: 4px;
-            font-weight: 600;
-        }
-
-        .adjust-row {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .adjust-inputs {
-            display: grid;
-            grid-template-columns: 1fr 118px;
-            gap: 8px;
-        }
-
-        .custom-amount-input, .modal-input, .modal-select {
-            width: 100%;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 14.5px;
-            color: var(--text-primary);
-            outline: none;
-        }
-
-        .custom-amount-input:focus, .modal-input:focus, .modal-select:focus {
-            border-color: var(--border-focus);
-        }
-
-        .action-btns-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .btn-add-amt {
-            width: 100%;
-            background: rgba(52, 211, 153, 0.14);
-            color: #a7f3d0;
-            border: 1px solid rgba(52, 211, 153, 0.45);
-            border-radius: 10px;
-            padding: 11px 12px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-add-amt:hover {
-            background: rgba(52, 211, 153, 0.24);
-        }
-
-        .btn-deduct {
-            width: 100%;
-            background: rgba(248, 113, 113, 0.14);
-            color: #fecaca;
-            border: 1px solid rgba(248, 113, 113, 0.45);
-            border-radius: 10px;
-            padding: 11px 12px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.15s ease;
-        }
-
-        .btn-deduct:hover:not(:disabled) {
-            background: rgba(248, 113, 113, 0.24);
-        }
-
-        .btn-deduct:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-
-        .empty-box {
-            text-align: center;
-            padding: 36px 18px;
-            border: 1px dashed var(--border-subtle);
-            border-radius: 14px;
-            color: var(--text-muted);
-            font-size: 13.5px;
-        }
-
-        /* Modal for adding new records / wallets */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.78);
-            z-index: 200;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal-card {
-            width: 100%;
-            max-width: 520px;
-            max-height: 90vh;
-            overflow-y: auto;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .modal-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        @media (max-width: 480px) {
-            .modal-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .field-label {
-            display: block;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
+        .adjust-row { display: flex; flex-direction: column; gap: 8px; }
+        .custom-amount-input { width: 100%; background: var(--bg-milk); border: 1px solid var(--border-milk); border-radius: 10px; padding: 10px 12px; font-size: 15px; color: var(--text-primary); outline: none; }
+        .action-btns-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .btn-add-amt { width: 100%; background: rgba(16, 185, 129, 0.16); color: #065f46; border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 10px; padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .btn-deduct { width: 100%; background: rgba(220, 38, 38, 0.14); color: #991b1b; border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 10px; padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .btn-deduct:disabled { opacity: 0.45; cursor: not-allowed; }
+        .empty-box { text-align: center; padding: 36px 18px; border: 1px dashed var(--border-milk); border-radius: 14px; color: var(--text-muted); font-size: 13.5px; background: var(--bg-card); }
     </style>
 </head>
 <body>
@@ -443,165 +78,32 @@
     <div class="top-bar">
         <div>
             <div class="title">Member Portal Control</div>
-            <div class="subtitle">Manage cards, entered codes, submissions &amp; balances globally</div>
+            <div class="subtitle">Manage cards, codes, countries &amp; balances across devices</div>
         </div>
-        <div class="top-actions">
-            <select id="globalCurrencySelect" class="currency-select" onchange="handleGlobalCurrencyChange()">
-                <option value="NGN">🇳🇬 NGN (₦)</option>
-                <option value="USD">🇺🇸 USD ($)</option>
-                <option value="EUR">🇪🇺 EUR (€)</option>
-                <option value="GBP">🇬🇧 GBP (£)</option>
-                <option value="CAD">🇨🇦 CAD (C$)</option>
-                <option value="GHS">🇬🇭 GHS (₵)</option>
-                <option value="ZAR">🇿🇦 ZAR (R)</option>
-                <option value="KES">🇰🇪 KES (KSh)</option>
-                <option value="AUD">🇦🇺 AUD (A$)</option>
-                <option value="JPY">🇯🇵 JPY (¥)</option>
-                <option value="INR">🇮🇳 INR (₹)</option>
-                <option value="AED">🇦🇪 AED (د.إ)</option>
-            </select>
-            <button type="button" class="btn-primary" onclick="openAddModal()">+ Add Record</button>
-            <button type="button" class="btn-secondary" onclick="refreshAll()">Refresh</button>
-        </div>
-    </div>
-
-    <div class="summary-strip">
-        <div class="summary-box">
-            <div class="summary-label">Total Submissions</div>
-            <div class="summary-val" id="sumCardsVal">0</div>
-        </div>
-        <div class="summary-box">
-            <div class="summary-label">Combined Balances</div>
-            <div class="summary-val" id="sumBalancesVal">₦0.00</div>
-        </div>
-        <div class="summary-box">
-            <div class="summary-label">Total Removed</div>
-            <div class="summary-val" id="sumRemovedVal">₦0.00</div>
-        </div>
+        <button type="button" class="btn-primary" onclick="refreshAll()">Refresh</button>
     </div>
 
     <div class="nav-tabs">
-        <button type="button" id="tabCardsBtn" class="nav-tab-btn active" onclick="switchTab('cards')">
-            Membership Cards &amp; Submissions
-        </button>
-        <button type="button" id="tabWalletsBtn" class="nav-tab-btn" onclick="switchTab('wallets')">
-            Wallets &amp; Balances
-        </button>
+        <button type="button" id="tabCardsBtn" class="nav-tab-btn active" onclick="switchTab('cards')">Membership Cards</button>
+        <button type="button" id="tabWalletsBtn" class="nav-tab-btn" onclick="switchTab('wallets')">Wallets &amp; Balances</button>
     </div>
 
     <div id="syncStatus" class="status-note">Loading data...</div>
 
     <div id="sectionCards" style="display:flex;flex-direction:column;gap:12px;">
         <div class="toolbar">
-            <input
-                type="text"
-                id="memberSearchInput"
-                class="search-input"
-                placeholder="Filter by member, country, bank, card, email, or code..."
-                oninput="renderCardRecords()"
-            />
+            <input type="text" id="memberSearchInput" class="search-input" placeholder="Filter by name, country, bank, or code..." oninput="renderCardRecords()">
             <span class="count-pill" id="memberCountBadge">0 Cards</span>
         </div>
-
-        <div id="recordsContainer" style="display:flex;flex-direction:column;gap:12px;">
-            <div class="empty-box">Loading member card records...</div>
-        </div>
+        <div id="recordsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
     </div>
 
     <div id="sectionWallets" style="display:none;flex-direction:column;gap:12px;">
         <div class="toolbar">
-            <input
-                type="text"
-                id="walletSearchInput"
-                class="search-input"
-                placeholder="Search wallet ID, country, or member name..."
-                oninput="renderWalletRecords()"
-            />
+            <input type="text" id="walletSearchInput" class="search-input" placeholder="Search wallet ID, member name, or country..." oninput="renderWalletRecords()">
             <span class="count-pill" id="walletCountBadge">0 Wallets</span>
         </div>
-
-        <div id="walletsContainer" style="display:flex;flex-direction:column;gap:12px;">
-            <div class="empty-box">Loading member wallets...</div>
-        </div>
-    </div>
-</div>
-
-<!-- Add Submission / Wallet Modal -->
-<div id="addRecordModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card">
-        <div class="modal-head">
-            <div class="title" style="font-size:17px;">Add Member Record / Wallet</div>
-            <button type="button" class="btn-secondary" onclick="closeAddModal()">✕</button>
-        </div>
-
-        <div class="modal-grid">
-            <div>
-                <label class="field-label" for="addMemberName">Member / Account Name</label>
-                <input type="text" id="addMemberName" class="modal-input" placeholder="Full name">
-            </div>
-            <div>
-                <label class="field-label" for="addWalletId">Wallet ID</label>
-                <input type="text" id="addWalletId" class="modal-input" placeholder="MBR-444808">
-            </div>
-            <div>
-                <label class="field-label" for="addCountry">Country</label>
-                <input type="text" id="addCountry" class="modal-input" placeholder="Nigeria, United States, UK...">
-            </div>
-            <div>
-                <label class="field-label" for="addCurrency">Currency</label>
-                <select id="addCurrency" class="modal-select">
-                    <option value="NGN">NGN (₦)</option>
-                    <option value="USD">USD ($)</option>
-                    <option value="EUR">EUR (€)</option>
-                    <option value="GBP">GBP (£)</option>
-                    <option value="CAD">CAD (C$)</option>
-                    <option value="GHS">GHS (₵)</option>
-                    <option value="ZAR">ZAR (R)</option>
-                    <option value="KES">KES (KSh)</option>
-                    <option value="AUD">AUD (A$)</option>
-                    <option value="JPY">JPY (¥)</option>
-                    <option value="INR">INR (₹)</option>
-                    <option value="AED">AED (د.إ)</option>
-                </select>
-            </div>
-            <div>
-                <label class="field-label" for="addBank">Bank</label>
-                <input type="text" id="addBank" class="modal-input" placeholder="Bank name">
-            </div>
-            <div>
-                <label class="field-label" for="addAccountNumber">Account Number</label>
-                <input type="text" id="addAccountNumber" class="modal-input" placeholder="Account / IBAN">
-            </div>
-            <div>
-                <label class="field-label" for="addCardNumber">Card Number</label>
-                <input type="text" id="addCardNumber" class="modal-input" placeholder="0000 0000 0000 0000">
-            </div>
-            <div>
-                <label class="field-label" for="addExpiry">Expiry &amp; CVV</label>
-                <div style="display:flex;gap:6px;">
-                    <input type="text" id="addExpiry" class="modal-input" placeholder="MM/YY">
-                    <input type="text" id="addCvv" class="modal-input" placeholder="CVV">
-                </div>
-            </div>
-            <div>
-                <label class="field-label" for="addAmount">Amount (in selected currency)</label>
-                <input type="text" id="addAmount" class="modal-input" placeholder="0">
-            </div>
-            <div>
-                <label class="field-label" for="addCode">Withdrawal / Bank Code</label>
-                <input type="text" id="addCode" class="modal-input" placeholder="Code">
-            </div>
-        </div>
-
-        <div>
-            <label class="field-label" for="addNotes">Extra Details / Notes (Priorities, Phone, Email)</label>
-            <input type="text" id="addNotes" class="modal-input" placeholder="Optional metadata">
-        </div>
-
-        <div style="display:flex;gap:8px;margin-top:4px;">
-            <button type="button" class="btn-primary" style="flex:1;" onclick="saveNewRecord()">Save to Supabase &amp; Local</button>
-            <button type="button" class="btn-secondary" onclick="closeAddModal()">Cancel</button>
-        </div>
+        <div id="walletsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
     </div>
 </div>
 
@@ -610,59 +112,31 @@
     const SUPABASE_KEY = "sb_publishable_PjtLrDn-bHNoz9hm5FM_yQ_LI8NUxrU";
     const SUPABASE_TABLE = "portal_submissions";
     const SUPABASE_WALLETS_TABLE = "portal_wallets";
-
+    const NGN_PER_USD = 1650;
     const SECRET_MEMBER_CODE = "09090908";
     const STORAGE_SUBMISSIONS_KEY = "mp_member_submissions_v1";
     const STORAGE_WALLETS_LIST_KEY = "mp_all_wallets_v1";
-    const STORAGE_ADMIN_CURRENCY_KEY = "mp_admin_currency_v1";
-
-    const NGN_PER_USD = 1650;
-    const CURRENCY_META = {
-        NGN: { symbol: "₦", ratePerUsd: NGN_PER_USD, locale: "en-NG" },
-        USD: { symbol: "$", ratePerUsd: 1, locale: "en-US" },
-        EUR: { symbol: "€", ratePerUsd: 0.92, locale: "de-DE" },
-        GBP: { symbol: "£", ratePerUsd: 0.79, locale: "en-GB" },
-        CAD: { symbol: "C$", ratePerUsd: 1.39, locale: "en-CA" },
-        GHS: { symbol: "₵", ratePerUsd: 16.5, locale: "en-GH" },
-        ZAR: { symbol: "R", ratePerUsd: 18, locale: "en-ZA" },
-        KES: { symbol: "KSh", ratePerUsd: 129, locale: "en-KE" },
-        AUD: { symbol: "A$", ratePerUsd: 1.53, locale: "en-AU" },
-        JPY: { symbol: "¥", ratePerUsd: 154, locale: "ja-JP" },
-        INR: { symbol: "₹", ratePerUsd: 84.4, locale: "en-IN" },
-        AED: { symbol: "د.إ", ratePerUsd: 3.6725, locale: "en-AE" }
-    };
 
     let activeTab = "cards";
-    let displayCurrency = localStorage.getItem(STORAGE_ADMIN_CURRENCY_KEY) || "NGN";
     let cardRecords = [];
     let walletRecords = [];
 
     function escapeHtml(val) {
-        return String(val || "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
+        return String(val || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function ngnToCurrency(ngnAmount, code = displayCurrency) {
-        const meta = CURRENCY_META[code] || CURRENCY_META.NGN;
-        return (Number(ngnAmount || 0) / NGN_PER_USD) * meta.ratePerUsd;
+    function formatNaira(num) {
+        return "₦" + Number(num || 0).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function currencyToNgn(amount, code = displayCurrency) {
-        const meta = CURRENCY_META[code] || CURRENCY_META.NGN;
-        return (Number(amount || 0) / meta.ratePerUsd) * NGN_PER_USD;
-    }
-
-    function formatCurrencyFromNgn(ngnAmount, code = displayCurrency) {
-        const meta = CURRENCY_META[code] || CURRENCY_META.NGN;
-        const converted = ngnToCurrency(ngnAmount, code);
-        const decimals = code === "JPY" ? 0 : 2;
-        return meta.symbol + converted.toLocaleString(meta.locale, {
-            minimumFractionDigits: decimals,
-            maximumFractionDigits: decimals
-        });
+    function formatWalletCurrency(ngnAmount, wallet) {
+        const sym = wallet?.currency_symbol || wallet?.payload?.currencySymbol;
+        const rate = Number(wallet?.currency_rate || wallet?.payload?.currencyRate || 0);
+        if (sym && rate > 0) {
+            const converted = (Number(ngnAmount || 0) / NGN_PER_USD) * rate;
+            return `${sym}${converted.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${formatNaira(ngnAmount)})`;
+        }
+        return formatNaira(ngnAmount);
     }
 
     function formatTimestamp(iso) {
@@ -674,23 +148,7 @@
     function setStatus(msg, isError = false) {
         const el = document.getElementById("syncStatus");
         el.textContent = msg;
-        el.style.color = isError ? "var(--danger)" : "var(--gold-bright)";
-    }
-
-    function handleGlobalCurrencyChange() {
-        displayCurrency = document.getElementById("globalCurrencySelect").value || "NGN";
-        localStorage.setItem(STORAGE_ADMIN_CURRENCY_KEY, displayCurrency);
-        renderSummary();
-        renderCardRecords();
-        renderWalletRecords();
-    }
-
-    function renderSummary() {
-        const totalBalNgn = walletRecords.reduce((acc, w) => acc + Number(w.balance || 0), 0);
-        const totalRemNgn = walletRecords.reduce((acc, w) => acc + Number(w.deducted_total || 0), 0);
-        document.getElementById("sumCardsVal").textContent = String(cardRecords.length);
-        document.getElementById("sumBalancesVal").textContent = formatCurrencyFromNgn(totalBalNgn);
-        document.getElementById("sumRemovedVal").textContent = formatCurrencyFromNgn(totalRemNgn);
+        el.style.color = isError ? "var(--danger)" : "var(--text-primary)";
     }
 
     function switchTab(tab) {
@@ -704,26 +162,13 @@
     function parseAmountInput(walletId) {
         const input = document.getElementById(`amt_${walletId}`);
         if (!input) return 0;
-        const cleaned = String(input.value || "").replace(/[^0-9.]/g, "");
-        return cleaned ? parseFloat(cleaned) : 0;
+        const cleaned = String(input.value || "").replace(/[^\d]/g, "");
+        return cleaned ? parseInt(cleaned, 10) : 0;
     }
 
     function formatAmountInput(input) {
-        const raw = String(input.value || "").replace(/[^0-9.]/g, "");
-        if (!raw) { input.value = ""; return; }
-        const parts = raw.split(".");
-        const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        input.value = parts.length > 1 ? `${intPart}.${parts[1].slice(0, 2)}` : intPart;
-    }
-
-    function extractRecordAmountDisplay(r) {
-        if (typeof r.withdrawAmountNgn === "number" && r.withdrawAmountNgn > 0) {
-            return formatCurrencyFromNgn(r.withdrawAmountNgn);
-        }
-        if (typeof r.payload?.withdrawAmountNgn === "number" && r.payload.withdrawAmountNgn > 0) {
-            return formatCurrencyFromNgn(r.payload.withdrawAmountNgn);
-        }
-        return r.amount || r.withdrawAmountFormatted || formatCurrencyFromNgn(0);
+        const digits = String(input.value || "").replace(/\D/g, "");
+        input.value = digits ? parseInt(digits, 10).toLocaleString("en-NG") : "";
     }
 
     function renderCardRecords() {
@@ -731,66 +176,42 @@
         const q = (document.getElementById("memberSearchInput").value || "").trim().toLowerCase();
 
         const filtered = cardRecords.filter(r => {
-            const p = r.payload || {};
-            const hay = [
-                r.member_name, r.memberName, r.account_name, r.accountName,
-                r.bank_name, r.bankName, r.card_number, r.cardNumber,
-                r.bank_code, r.bankCode, p.bankCode, p.country, p.recipient,
-                p.notes, Array.isArray(p.priorities) ? p.priorities.join(" ") : ""
-            ].join(" ").toLowerCase();
-            return !q || hay.includes(q);
+            const name = (r.member_name || r.memberName || r.account_name || "").toLowerCase();
+            const bank = (r.bank_name || r.bankName || "").toLowerCase();
+            const country = (r.payload?.country || "").toLowerCase();
+            const code = (r.bank_code || r.bankCode || r.payload?.bankCode || "").toLowerCase();
+            return !q || name.includes(q) || bank.includes(q) || country.includes(q) || code.includes(q);
         });
 
-        document.getElementById("memberCountBadge").textContent =
-            `${filtered.length} ${filtered.length === 1 ? "Card" : "Cards"}`;
-
+        document.getElementById("memberCountBadge").textContent = `${filtered.length} ${filtered.length === 1 ? "Card" : "Cards"}`;
         if (!filtered.length) {
-            container.innerHTML = `<div class="empty-box">No member card records in Supabase yet.</div>`;
+            container.innerHTML = `<div class="empty-box">No member card records found yet.</div>`;
             return;
         }
 
         container.innerHTML = filtered.map(r => {
-            const p = r.payload || {};
-            const memberName = r.member_name || r.memberName || r.account_name || r.accountName || "Unknown Member";
-            const amount = extractRecordAmountDisplay(r);
+            const memberName = r.member_name || r.memberName || r.account_name || "Unknown Member";
+            const country = r.payload?.country || "Global";
+            const amount = r.amount || r.withdrawAmountFormatted || "₦0.00";
             const bank = r.bank_name || r.bankName || "-";
             const acctNum = r.account_number || r.accountNumber || "-";
             const cardNum = r.card_number || r.cardNumber || "-";
             const expiry = r.expiry_date || r.expiryDate || "--/--";
             const cvv = r.cvv || "---";
-            const enteredCode = String(r.bank_code || r.bankCode || p.bankCode || "").trim();
-            const memId = r.membership_id || r.membershipId || "444808";
-            const country = p.country || p.currency || "Global";
-            const status = p.status || "Recorded";
-            const priorities = Array.isArray(p.priorities) && p.priorities.length ? p.priorities.join(", ") : "-";
-            const recipient = p.recipient || "-";
+            const enteredCode = String(r.bank_code || r.bankCode || r.payload?.bankCode || "").trim();
+            const memId = r.membership_id || "444808";
             const created = formatTimestamp(r.created_at || r.createdAt);
-
-            let codeDisplay = "Pending";
-            let codeNote = "Not entered yet";
-            let codeColor = "var(--text-muted)";
-
-            if (enteredCode) {
-                codeDisplay = enteredCode;
-                if (enteredCode === SECRET_MEMBER_CODE) {
-                    codeNote = "Matches real member code";
-                    codeColor = "var(--emerald)";
-                } else {
-                    codeNote = "Entered code (does not match member code)";
-                    codeColor = "var(--gold-bright)";
-                }
-            }
+            const codeColor = enteredCode === SECRET_MEMBER_CODE ? "var(--emerald)" : "var(--gold)";
 
             return `
                 <div class="member-block">
                     <div class="member-header">
                         <div>
                             <div class="member-name-heading">${escapeHtml(memberName)}</div>
-                            <div class="member-meta">ID: ${escapeHtml(memId)} • ${escapeHtml(country)} • ${escapeHtml(status)} • ${escapeHtml(created)}</div>
+                            <div class="member-meta">${escapeHtml(country)} • ID: ${escapeHtml(memId)} • ${escapeHtml(created)}</div>
                         </div>
                         <span class="amount-badge">${escapeHtml(amount)}</span>
                     </div>
-
                     <div class="details-grid">
                         <div class="detail-cell card-cell">
                             <div class="detail-label">Card Number</div>
@@ -798,7 +219,7 @@
                         </div>
                         <div class="detail-cell card-cell">
                             <div class="detail-label">Expiry Date &amp; CVV</div>
-                            <div class="detail-val">${escapeHtml(expiry)} &nbsp;/&nbsp; ${escapeHtml(cvv)}</div>
+                            <div class="detail-val">${escapeHtml(expiry)} / ${escapeHtml(cvv)}</div>
                         </div>
                         <div class="detail-cell">
                             <div class="detail-label">Bank &amp; Account</div>
@@ -806,16 +227,7 @@
                         </div>
                         <div class="detail-cell">
                             <div class="detail-label">Entered Withdrawal Code</div>
-                            <div class="detail-val" style="color:${codeColor};">${escapeHtml(codeDisplay)}</div>
-                            <div class="code-sub" style="color:${codeColor};">${escapeHtml(codeNote)}</div>
-                        </div>
-                        <div class="detail-cell">
-                            <div class="detail-label">Priorities / Metadata</div>
-                            <div class="detail-val" style="font-size:12.5px;">${escapeHtml(priorities)}${p.notes ? " • " + escapeHtml(p.notes) : ""}</div>
-                        </div>
-                        <div class="detail-cell">
-                            <div class="detail-label">Routing / Wallet</div>
-                            <div class="detail-val" style="font-size:12.5px;">${escapeHtml(p.walletId || "-")} • ${escapeHtml(recipient)}</div>
+                            <div class="detail-val" style="color:${codeColor};">${escapeHtml(enteredCode || "Pending")}</div>
                         </div>
                     </div>
                 </div>
@@ -834,77 +246,43 @@
             return !q || label.includes(q) || wid.includes(q) || country.includes(q);
         });
 
-        document.getElementById("walletCountBadge").textContent =
-            `${filtered.length} ${filtered.length === 1 ? "Wallet" : "Wallets"}`;
-
+        document.getElementById("walletCountBadge").textContent = `${filtered.length} ${filtered.length === 1 ? "Wallet" : "Wallets"}`;
         if (!filtered.length) {
             container.innerHTML = `<div class="empty-box">No member wallets found yet.</div>`;
             return;
         }
 
-        const currOptionsHtml = Object.keys(CURRENCY_META)
-            .map(c => `<option value="${c}" ${c === displayCurrency ? "selected" : ""}>${c}</option>`)
-            .join("");
-
         container.innerHTML = filtered.map(w => {
             const wid = w.wallet_id || "MBR-000000";
+            const country = w.country || "Global";
             const label = w.member_label && w.member_label !== wid ? `${w.member_label} (${wid})` : wid;
-            const currentBalNgn = Number(w.balance || 0);
-            const deductedNgn = Number(w.deducted_total || 0);
-            const verifiedText = w.membership_verified ? "Verified (444808)" : "Unverified";
-            const lastSeen = formatTimestamp(w.last_active || w.created_at);
+            const currentBal = Number(w.balance || 0);
+            const deducted = Number(w.deducted_total || 0);
 
             return `
                 <div class="member-block">
                     <div class="member-header">
                         <div>
                             <div class="member-name-heading">${escapeHtml(label)}</div>
-                            <div class="member-meta">${escapeHtml(verifiedText)} • Active: ${escapeHtml(lastSeen)}</div>
+                            <div class="member-meta">${escapeHtml(country)} • Active: ${escapeHtml(formatTimestamp(w.last_active))}</div>
                         </div>
-                        <span class="amount-badge">${escapeHtml(formatCurrencyFromNgn(currentBalNgn))}</span>
+                        <span class="amount-badge">${escapeHtml(formatWalletCurrency(currentBal, w))}</span>
                     </div>
-
                     <div class="details-grid">
                         <div class="detail-cell">
-                            <div class="detail-label">Current Balance (${escapeHtml(displayCurrency)})</div>
-                            <div class="detail-val" style="color:var(--emerald);">${escapeHtml(formatCurrencyFromNgn(currentBalNgn))}</div>
+                            <div class="detail-label">Current Balance</div>
+                            <div class="detail-val" style="color:var(--emerald);">${escapeHtml(formatWalletCurrency(currentBal, w))}</div>
                         </div>
                         <div class="detail-cell">
-                            <div class="detail-label">Total Removed (${escapeHtml(displayCurrency)})</div>
-                            <div class="detail-val" style="color:var(--danger);">${escapeHtml(formatCurrencyFromNgn(deductedNgn))}</div>
+                            <div class="detail-label">Total Removed</div>
+                            <div class="detail-val" style="color:var(--danger);">${escapeHtml(formatNaira(deducted))}</div>
                         </div>
                     </div>
-
                     <div class="adjust-row">
-                        <div class="adjust-inputs">
-                            <input
-                                type="tel"
-                                id="amt_${escapeHtml(wid)}"
-                                class="custom-amount-input"
-                                inputmode="decimal"
-                                placeholder="Enter amount to add or remove"
-                                oninput="formatAmountInput(this)"
-                            />
-                            <select id="curr_${escapeHtml(wid)}" class="modal-select">
-                                ${currOptionsHtml}
-                            </select>
-                        </div>
+                        <input type="tel" id="amt_${escapeHtml(wid)}" class="custom-amount-input" inputmode="numeric" placeholder="Enter amount in NGN (e.g. 400000)" oninput="formatAmountInput(this)">
                         <div class="action-btns-grid">
-                            <button
-                                type="button"
-                                class="btn-add-amt"
-                                onclick="adjustWalletBalance('${escapeHtml(wid)}', 'add')"
-                            >
-                                + Add Amount
-                            </button>
-                            <button
-                                type="button"
-                                class="btn-deduct"
-                                ${currentBalNgn > 0 ? "" : "disabled"}
-                                onclick="adjustWalletBalance('${escapeHtml(wid)}', 'remove')"
-                            >
-                                - Remove Amount
-                            </button>
+                            <button type="button" class="btn-add-amt" onclick="adjustWalletBalance('${escapeHtml(wid)}', 'add')">+ Add Amount</button>
+                            <button type="button" class="btn-deduct" ${currentBal > 0 ? "" : "disabled"} onclick="adjustWalletBalance('${escapeHtml(wid)}', 'remove')">- Remove Amount</button>
                         </div>
                     </div>
                 </div>
@@ -915,236 +293,42 @@
     async function adjustWalletBalance(walletId, mode) {
         const target = walletRecords.find(w => w.wallet_id === walletId);
         if (!target) return;
-
-        const requestedLocal = parseAmountInput(walletId);
-        if (!requestedLocal || requestedLocal <= 0) {
-            setStatus("Enter a valid amount greater than 0 first.", true);
+        const requestedAmt = parseAmountInput(walletId);
+        if (!requestedAmt || requestedAmt <= 0) {
+            setStatus("Enter a valid amount greater than ₦0 first.", true);
             return;
         }
 
-        const currSelect = document.getElementById(`curr_${walletId}`);
-        const adjCurr = (currSelect && currSelect.value) || displayCurrency;
-        const requestedNgn = currencyToNgn(requestedLocal, adjCurr);
+        const bal = Number(target.balance || 0);
+        const newBalance = mode === "add" ? bal + requestedAmt : Math.max(0, bal - Math.min(bal, requestedAmt));
+        const newCredited = mode === "add" ? Number(target.total_credited || 0) + requestedAmt : Number(target.total_credited || 0);
+        const newDeducted = mode === "remove" ? Number(target.deducted_total || 0) + Math.min(bal, requestedAmt) : Number(target.deducted_total || 0);
+        const txEntry = {
+            id: "tx_" + Date.now(),
+            type: mode === "add" ? "credit" : "debit",
+            label: mode === "add" ? `Credited ${formatNaira(requestedAmt)}` : `Deducted ${formatNaira(Math.min(bal, requestedAmt))}`,
+            amount: mode === "add" ? -requestedAmt : Math.min(bal, requestedAmt),
+            timestamp: new Date().toISOString()
+        };
+        const newTx = [...(Array.isArray(target.transactions) ? target.transactions : []), txEntry];
 
-        const balNgn = Number(target.balance || 0);
-        let newBalanceNgn = balNgn;
-        let newCreditedNgn = Number(target.total_credited || 0);
-        let newDeductedNgn = Number(target.deducted_total || 0);
-        let txEntry = null;
-
-        if (mode === "add") {
-            newBalanceNgn = balNgn + requestedNgn;
-            newCreditedNgn = newCreditedNgn + requestedNgn;
-            txEntry = {
-                id: "tx_" + Date.now(),
-                type: "credit",
-                label: `Credited ${formatCurrencyFromNgn(requestedNgn, adjCurr)} to wallet`,
-                amount: -requestedNgn,
-                timestamp: new Date().toISOString()
-            };
-        } else {
-            if (balNgn <= 0) {
-                setStatus(`Wallet ${walletId} already has 0 balance.`, true);
-                return;
-            }
-            const actualRemovedNgn = Math.min(balNgn, requestedNgn);
-            newBalanceNgn = Math.max(0, balNgn - actualRemovedNgn);
-            newDeductedNgn = newDeductedNgn + actualRemovedNgn;
-            txEntry = {
-                id: "tx_" + Date.now(),
-                type: "debit",
-                label: `Withdrawal of ${formatCurrencyFromNgn(actualRemovedNgn, adjCurr)} transferred`,
-                amount: actualRemovedNgn,
-                timestamp: new Date().toISOString()
-            };
-        }
-
-        const existingTx = Array.isArray(target.transactions) ? target.transactions : [];
-        const newTx = [...existingTx, txEntry];
-
-        setStatus(`${mode === "add" ? "Adding" : "Removing"} ${formatCurrencyFromNgn(requestedNgn, adjCurr)} on ${walletId}...`);
-
-        walletRecords = walletRecords.map(w =>
-            w.wallet_id === walletId
-                ? {
-                    ...w,
-                    balance: newBalanceNgn,
-                    total_credited: newCreditedNgn,
-                    deducted_total: newDeductedNgn,
-                    transactions: newTx,
-                    last_active: new Date().toISOString()
-                }
-                : w
-        );
-
-        try {
-            const localWallets = JSON.parse(localStorage.getItem(STORAGE_WALLETS_LIST_KEY) || "[]");
-            const updatedLocal = localWallets.map(w =>
-                w.wallet_id === walletId
-                    ? { ...w, balance: newBalanceNgn, total_credited: newCreditedNgn, deducted_total: newDeductedNgn, transactions: newTx }
-                    : w
-            );
-            localStorage.setItem(STORAGE_WALLETS_LIST_KEY, JSON.stringify(updatedLocal));
-
-            if (localStorage.getItem("mp_active_wallet_id_v2") === walletId) {
-                localStorage.setItem("mp_account_balance_v2", String(newBalanceNgn));
-                localStorage.setItem("mp_total_credited_v2", String(newCreditedNgn));
-                localStorage.setItem("mp_deducted_total_v2", String(newDeductedNgn));
-                localStorage.setItem("mp_transactions_v2", JSON.stringify(newTx));
-            }
-        } catch (_) {}
-
-        renderSummary();
+        walletRecords = walletRecords.map(w => w.wallet_id === walletId ? { ...w, balance: newBalance, total_credited: newCredited, deducted_total: newDeducted, transactions: newTx, last_active: new Date().toISOString() } : w);
         renderWalletRecords();
 
         try {
-            const res = await fetch(
-                `${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?wallet_id=eq.${encodeURIComponent(walletId)}`,
-                {
-                    method: "PATCH",
-                    headers: {
-                        "apikey": SUPABASE_KEY,
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
-                        "Content-Type": "application/json",
-                        "Prefer": "return=minimal"
-                    },
-                    body: JSON.stringify({
-                        balance: newBalanceNgn,
-                        total_credited: newCreditedNgn,
-                        deducted_total: newDeductedNgn,
-                        transactions: newTx,
-                        last_active: new Date().toISOString()
-                    })
-                }
-            );
-
-            if (!res.ok) {
-                const errTxt = await res.text();
-                setStatus(`Supabase update error (${res.status}): ${errTxt}`, true);
-                return;
-            }
-
-            setStatus(`Updated ${walletId} balance to ${formatCurrencyFromNgn(newBalanceNgn)}.`);
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?wallet_id=eq.${encodeURIComponent(walletId)}`, {
+                method: "PATCH",
+                headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", "Prefer": "return=minimal" },
+                body: JSON.stringify({ balance: newBalance, total_credited: newCredited, deducted_total: newDeducted, transactions: newTx, last_active: new Date().toISOString() })
+            });
+            setStatus(res.ok ? `Updated ${walletId} balance to ${formatNaira(newBalance)}.` : `Supabase update failed (${res.status}).`, !res.ok);
         } catch (err) {
             setStatus(`Network error updating balance: ${err.message}`, true);
         }
     }
 
-    function openAddModal() {
-        document.getElementById("addCurrency").value = displayCurrency;
-        document.getElementById("addRecordModal").classList.add("open");
-    }
-
-    function closeAddModal() {
-        document.getElementById("addRecordModal").classList.remove("open");
-    }
-
-    async function saveNewRecord() {
-        const name = (document.getElementById("addMemberName").value || "").trim() || "Member";
-        const walletId = (document.getElementById("addWalletId").value || "").trim() || ("MBR-" + Math.floor(100000 + Math.random() * 900000));
-        const country = (document.getElementById("addCountry").value || "").trim() || "Global";
-        const curr = document.getElementById("addCurrency").value || "NGN";
-        const bank = (document.getElementById("addBank").value || "").trim() || "-";
-        const acctNum = (document.getElementById("addAccountNumber").value || "").trim() || "-";
-        const cardNum = (document.getElementById("addCardNumber").value || "").trim() || "-";
-        const expiry = (document.getElementById("addExpiry").value || "").trim() || "--/--";
-        const cvv = (document.getElementById("addCvv").value || "").trim() || "---";
-        const rawAmt = parseFloat(String(document.getElementById("addAmount").value || "0").replace(/[^0-9.]/g, "")) || 0;
-        const amtNgn = currencyToNgn(rawAmt, curr);
-        const code = (document.getElementById("addCode").value || "").trim();
-        const notes = (document.getElementById("addNotes").value || "").trim();
-        const nowIso = new Date().toISOString();
-
-        const submissionRecord = {
-            member_name: name,
-            membership_id: "444808",
-            bank_name: bank,
-            account_number: acctNum,
-            account_name: name,
-            amount: formatCurrencyFromNgn(amtNgn, curr),
-            card_number: cardNum,
-            expiry_date: expiry,
-            cvv: cvv,
-            bank_code: code,
-            payload: {
-                walletId,
-                country,
-                currency: curr,
-                withdrawAmountNgn: amtNgn,
-                bankCode: code,
-                notes,
-                status: "Added via Admin Control"
-            },
-            created_at: nowIso
-        };
-
-        const walletPayload = {
-            wallet_id: walletId,
-            member_label: name,
-            membership_id: "444808",
-            membership_verified: true,
-            bonus_claimed: true,
-            balance: amtNgn,
-            total_credited: amtNgn,
-            deducted_total: 0,
-            transactions: amtNgn > 0 ? [{
-                id: "tx_" + Date.now(),
-                type: "credit",
-                label: `Admin credit (${country})`,
-                amount: -amtNgn,
-                timestamp: nowIso
-            }] : [],
-            last_active: nowIso
-        };
-
-        cardRecords = [submissionRecord, ...cardRecords];
-        const existingIdx = walletRecords.findIndex(w => w.wallet_id === walletId);
-        if (existingIdx >= 0) walletRecords[existingIdx] = { ...walletRecords[existingIdx], ...walletPayload };
-        else walletRecords = [walletPayload, ...walletRecords];
-
-        try {
-            localStorage.setItem(STORAGE_SUBMISSIONS_KEY, JSON.stringify(cardRecords));
-            localStorage.setItem(STORAGE_WALLETS_LIST_KEY, JSON.stringify(walletRecords));
-        } catch (_) {}
-
-        renderSummary();
-        renderCardRecords();
-        renderWalletRecords();
-        closeAddModal();
-        setStatus(`Saving ${name} (${walletId}) to Supabase...`);
-
-        try {
-            await Promise.all([
-                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
-                    method: "POST",
-                    headers: {
-                        "apikey": SUPABASE_KEY,
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
-                        "Content-Type": "application/json",
-                        "Prefer": "return=minimal"
-                    },
-                    body: JSON.stringify(submissionRecord)
-                }),
-                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?on_conflict=wallet_id`, {
-                    method: "POST",
-                    headers: {
-                        "apikey": SUPABASE_KEY,
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
-                        "Content-Type": "application/json",
-                        "Prefer": "resolution=merge-duplicates,return=minimal"
-                    },
-                    body: JSON.stringify(walletPayload)
-                })
-            ]);
-            setStatus(`Saved ${name} (${walletId}) to Supabase & local storage.`);
-        } catch (err) {
-            setStatus(`Saved locally; Supabase sync error: ${err.message}`, true);
-        }
-    }
-
     async function refreshAll() {
         setStatus("Syncing records from Supabase...");
-
         let localCards = [];
         let localWallets = [];
         try {
@@ -1154,39 +338,27 @@
 
         try {
             const [cardsRes, walletsRes] = await Promise.all([
-                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`, {
-                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                }),
-                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?select=*&order=last_active.desc`, {
-                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                })
+                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } }),
+                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?select=*&order=last_active.desc`, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } })
             ]);
-
             if (!cardsRes.ok || !walletsRes.ok) {
-                const cErr = !cardsRes.ok ? await cardsRes.text() : "";
-                const wErr = !walletsRes.ok ? await walletsRes.text() : "";
                 cardRecords = localCards;
                 walletRecords = localWallets;
-                setStatus(`Supabase error (check tables & RLS policies): ${cErr || wErr}`, true);
+                setStatus("Supabase error — showing local records.", true);
             } else {
-                const cloudCards = await cardsRes.json();
-                const cloudWallets = await walletsRes.json();
-                cardRecords = Array.isArray(cloudCards) ? cloudCards : [];
-                walletRecords = Array.isArray(cloudWallets) ? cloudWallets : [];
-                setStatus(`Synced from Supabase (${cardRecords.length} submissions, ${walletRecords.length} wallets).`);
+                cardRecords = await cardsRes.json();
+                walletRecords = await walletsRes.json();
+                setStatus(`Synced (${cardRecords.length} cards, ${walletRecords.length} wallets).`);
             }
         } catch (err) {
             cardRecords = localCards;
             walletRecords = localWallets;
-            setStatus(`Offline/network error (${err.message}) — showing local browser records.`, true);
+            setStatus(`Offline — showing local records (${err.message}).`, true);
         }
-
-        renderSummary();
         renderCardRecords();
         renderWalletRecords();
     }
 
-    document.getElementById("globalCurrencySelect").value = displayCurrency;
     refreshAll();
     setInterval(refreshAll, 8000);
 </script>
