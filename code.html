@@ -2,335 +2,65 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Admin Control &amp; Member Records</title>
     <style>
         :root {
-            --bg-milk: #f5efe4;
-            --bg-surface: #fbf8f2;
-            --bg-cream: #e5d8c3;
-            --border-subtle: #d4c4a8;
-            --border-gold: #b08a2e;
-            --text-primary: #1c1915;
+            --bg-milk: #f5efe6;
+            --bg-cream: #ebe1d1;
+            --bg-surface: #fffdf9;
+            --border-subtle: #d6c7b2;
+            --border-gold: rgba(166, 124, 24, 0.55);
+            --text-ink: #1f1a14;
             --text-muted: #5c5346;
-            --gold-bright: #7d590d;
+            --gold-deep: #7c5a0d;
             --emerald: #0f766e;
             --danger: #b91c1c;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            background: var(--bg-milk);
-            color: var(--text-primary);
-            overflow-x: hidden;
-        }
-
-        body {
-            padding: 18px 16px 48px;
-        }
-
-        .viewer-shell {
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .title {
-            font-size: 20px;
-            font-weight: 800;
-        }
-
-        .subtitle {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #b88e2d 0%, #8e6918 100%);
-            color: #fffaf0;
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 10px 14px;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .nav-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 5px;
-        }
-
-        .nav-tab-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            border-radius: 9px;
-            padding: 10px 8px;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-
-        .nav-tab-btn.active {
-            background: var(--bg-cream);
-            border-color: var(--border-gold);
-            color: var(--gold-bright);
-        }
-
-        .status-note {
-            font-size: 12px;
-            color: var(--gold-bright);
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 9px 12px;
-            word-break: break-word;
-            font-weight: 600;
-        }
-
-        .toolbar {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .search-input {
-            flex: 1;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 11px 13px;
-            font-size: 15px;
-            color: var(--text-primary);
-            outline: none;
-        }
-
-        .count-pill {
-            background: var(--bg-cream);
-            color: var(--gold-bright);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 12.5px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .member-block {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .member-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
-
-        .member-name-heading {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--text-primary);
-        }
-
-        .member-meta {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .badge-row {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .status-pill {
-            border-radius: 999px;
-            padding: 4px 10px;
-            font-size: 11.5px;
-            font-weight: 700;
-            border: 1px solid var(--border-subtle);
-            background: var(--bg-cream);
-            color: var(--text-primary);
-        }
-
-        .status-pill.ok {
-            background: rgba(15, 118, 110, 0.14);
-            color: var(--emerald);
-            border-color: rgba(15, 118, 110, 0.35);
-        }
-
-        .details-panel {
-            display: none;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        .details-panel.open {
-            display: grid;
-        }
-
-        @media (max-width: 480px) {
-            .details-panel {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .detail-cell {
-            background: var(--bg-milk);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 10px 12px;
-        }
-
-        .detail-label {
-            font-size: 10.5px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 3px;
-            font-weight: 700;
-        }
-
-        .detail-val {
-            font-size: 13.5px;
-            font-weight: 700;
-            word-break: break-word;
-        }
-
-        .adjust-row {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .custom-amount-input {
-            width: 100%;
-            background: var(--bg-milk);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 15px;
-            color: var(--text-primary);
-        }
-
-        .action-btns-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .btn-add-amt {
-            background: rgba(15, 118, 110, 0.14);
-            color: var(--emerald);
-            border: 1px solid rgba(15, 118, 110, 0.45);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-deduct {
-            background: rgba(185, 28, 28, 0.12);
-            color: var(--danger);
-            border: 1px solid rgba(185, 28, 28, 0.4);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .empty-box {
-            text-align: center;
-            padding: 32px 16px;
-            border: 1px dashed var(--border-subtle);
-            border-radius: 14px;
-            color: var(--text-muted);
-            font-size: 13.5px;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg-milk); color: var(--text-ink); padding: 18px 16px 48px; }
+        .viewer-shell { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; }
+        .btn-primary { background: #7c5a0d; color: #fffdf9; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+        .nav-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-cream); padding: 5px; border-radius: 12px; border: 1px solid var(--border-subtle); }
+        .nav-tab-btn { background: transparent; border: none; border-radius: 9px; padding: 10px; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+        .nav-tab-btn.active { background: var(--bg-surface); color: var(--text-ink); border: 1px solid var(--border-gold); }
+        .status-note { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--gold-deep); }
+        .member-block { background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .member-summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; }
+        .member-details { display: none; border-top: 1px solid var(--border-subtle); padding-top: 10px; gap: 8px; flex-direction: column; }
+        .member-details.open { display: flex; }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .detail-cell { background: var(--bg-cream); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 9px 11px; }
+        .detail-label { font-size: 10.5px; text-transform: uppercase; color: var(--text-muted); }
+        .detail-val { font-size: 13.5px; font-weight: 700; margin-top: 2px; word-break: break-word; }
+        .pill { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--bg-cream); border: 1px solid var(--border-subtle); }
+        .custom-amount-input { width: 100%; background: var(--bg-cream); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+        .action-btns-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .btn-add { background: #0f766e; color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer; }
+        .btn-rem { background: #b91c1c; color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer; }
+        .empty-box { text-align: center; padding: 30px; border: 1px dashed var(--border-subtle); border-radius: 14px; color: var(--text-muted); }
     </style>
 </head>
 <body>
 <div class="viewer-shell">
     <div class="top-bar">
         <div>
-            <div class="title">Member Portal Control</div>
-            <div class="subtitle">Registrations, wallets, balances &amp; cards across countries</div>
+            <h1 style="font-size:20px;">Member Portal Control</h1>
+            <p style="font-size:12.5px;color:var(--text-muted);">Click any member to expand full details, verification &amp; bonus status</p>
         </div>
         <button type="button" class="btn-primary" onclick="refreshAll()">Refresh</button>
     </div>
 
     <div class="nav-tabs">
-        <button type="button" id="tabRegistrationsBtn" class="nav-tab-btn active" onclick="switchTab('registrations')">Registrations</button>
-        <button type="button" id="tabWalletsBtn" class="nav-tab-btn" onclick="switchTab('wallets')">Wallets</button>
-        <button type="button" id="tabCardsBtn" class="nav-tab-btn" onclick="switchTab('cards')">Cards</button>
+        <button type="button" id="tabMembersBtn" class="nav-tab-btn active" onclick="switchTab('members')">Registrations &amp; Cards</button>
+        <button type="button" id="tabWalletsBtn" class="nav-tab-btn" onclick="switchTab('wallets')">Wallets &amp; Balances</button>
     </div>
 
-    <div id="syncStatus" class="status-note">Loading data...</div>
+    <div id="syncStatus" class="status-note">Loading...</div>
 
-    <div id="sectionRegistrations" style="display:flex;flex-direction:column;gap:12px;">
-        <div class="toolbar">
-            <input type="text" id="regSearchInput" class="search-input" placeholder="Search name or country..." oninput="renderRegistrations()">
-            <span class="count-pill" id="regCountBadge">0 Members</span>
-        </div>
-        <div id="registrationsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
-    </div>
-
-    <div id="sectionWallets" style="display:none;flex-direction:column;gap:12px;">
-        <div class="toolbar">
-            <input type="text" id="walletSearchInput" class="search-input" placeholder="Search wallet ID, name, or country..." oninput="renderWallets()">
-            <span class="count-pill" id="walletCountBadge">0 Wallets</span>
-        </div>
-        <div id="walletsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
-    </div>
-
-    <div id="sectionCards" style="display:none;flex-direction:column;gap:12px;">
-        <div class="toolbar">
-            <input type="text" id="memberSearchInput" class="search-input" placeholder="Search name, bank, or code..." oninput="renderCards()">
-            <span class="count-pill" id="memberCountBadge">0 Cards</span>
-        </div>
-        <div id="recordsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
-    </div>
+    <div id="sectionMembers" style="display:flex;flex-direction:column;gap:12px;"></div>
+    <div id="sectionWallets" style="display:none;flex-direction:column;gap:12px;"></div>
 </div>
 
 <script>
@@ -338,197 +68,121 @@
     const SUPABASE_KEY = "sb_publishable_PjtLrDn-bHNoz9hm5FM_yQ_LI8NUxrU";
     const SUPABASE_TABLE = "portal_submissions";
     const SUPABASE_WALLETS_TABLE = "portal_wallets";
-    const SUPABASE_REGISTRATIONS_TABLE = "portal_registrations";
+    const NGN_PER_USD = 1650;
 
-    const STORAGE_SUBMISSIONS_KEY = "mp_member_submissions_v1";
-    const STORAGE_WALLETS_LIST_KEY = "mp_all_wallets_v1";
-    const STORAGE_REGISTRATIONS_KEY = "mp_registrations_v1";
-
-    let registrationRecords = [];
-    let walletRecords = [];
     let cardRecords = [];
+    let walletRecords = [];
     const expandedIds = new Set();
 
-    function escapeHtml(val) {
-        return String(val || "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-    }
-
-    function formatNaira(num) {
-        return "₦" + Number(num || 0).toLocaleString("en-NG", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-    }
-
-    function formatTimestamp(iso) {
-        if (!iso) return "Just now";
-        const d = new Date(iso);
-        return isNaN(d.getTime()) ? iso : d.toLocaleString();
-    }
-
-    function setStatus(msg, isError = false) {
-        const el = document.getElementById("syncStatus");
-        el.textContent = msg;
-        el.style.color = isError ? "var(--danger)" : "var(--gold-bright)";
+    function esc(v) {
+        return String(v || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     }
 
     function switchTab(tab) {
-        document.getElementById("tabRegistrationsBtn").classList.toggle("active", tab === "registrations");
+        document.getElementById("tabMembersBtn").classList.toggle("active", tab === "members");
         document.getElementById("tabWalletsBtn").classList.toggle("active", tab === "wallets");
-        document.getElementById("tabCardsBtn").classList.toggle("active", tab === "cards");
-
-        document.getElementById("sectionRegistrations").style.display = tab === "registrations" ? "flex" : "none";
+        document.getElementById("sectionMembers").style.display = tab === "members" ? "flex" : "none";
         document.getElementById("sectionWallets").style.display = tab === "wallets" ? "flex" : "none";
-        document.getElementById("sectionCards").style.display = tab === "cards" ? "flex" : "none";
     }
 
     function toggleExpand(id) {
         if (expandedIds.has(id)) expandedIds.delete(id);
         else expandedIds.add(id);
-        renderRegistrations();
+        renderMembers();
     }
 
-    function renderRegistrations() {
-        const container = document.getElementById("registrationsContainer");
-        const q = (document.getElementById("regSearchInput").value || "").trim().toLowerCase();
-
-        const filtered = registrationRecords.filter(r => {
-            const name = (r.full_name || r.member_label || "").toLowerCase();
-            const country = (r.country || "").toLowerCase();
-            return !q || name.includes(q) || country.includes(q);
-        });
-
-        document.getElementById("regCountBadge").textContent = `${filtered.length} ${filtered.length === 1 ? "Member" : "Members"}`;
-
-        if (!filtered.length) {
-            container.innerHTML = `<div class="empty-box">No registrations yet.</div>`;
+    function renderMembers() {
+        const box = document.getElementById("sectionMembers");
+        if (!cardRecords.length) {
+            box.innerHTML = `<div class="empty-box">No registrations yet.</div>`;
             return;
         }
-
-        container.innerHTML = filtered.map((r, i) => {
-            const id = r.wallet_id || `reg_${i}`;
+        box.innerHTML = cardRecords.map((r, idx) => {
+            const p = r.payload || {};
+            const id = String(r.id || p.submissionId || idx);
+            const name = r.member_name || p.memberName || "Member";
+            const country = p.country || "Unknown";
+            const verified = Boolean(p.membershipVerified);
+            const bonusClaimed = Boolean(p.bonusClaimed);
             const isOpen = expandedIds.has(id);
-            const name = r.full_name || r.member_label || "Unnamed Member";
-            const country = r.country || "Unknown Country";
-            const verified = Boolean(r.membership_verified);
-            const bonusClaimed = Boolean(r.bonus_claimed);
-            const priorities = Array.isArray(r.priorities) ? r.priorities.join(", ") : (r.priorities || "-");
 
             return `
                 <div class="member-block">
-                    <div class="member-header" onclick="toggleExpand('${escapeHtml(id)}')">
+                    <div class="member-summary" onclick="toggleExpand('${esc(id)}')">
                         <div>
-                            <div class="member-name-heading">${escapeHtml(name)}</div>
-                            <div class="member-meta">${escapeHtml(country)} • Tap to ${isOpen ? "hide" : "view"} details</div>
+                            <div style="font-size:16px;font-weight:800;">${esc(name)}</div>
+                            <div style="font-size:12.5px;color:var(--text-muted);">${esc(country)}</div>
                         </div>
-                        <div class="badge-row">
-                            <span class="status-pill ${verified ? "ok" : ""}">${verified ? "Verified" : "Unverified"}</span>
-                            <span class="status-pill ${bonusClaimed ? "ok" : ""}">${bonusClaimed ? "Bonus Claimed" : "Bonus Pending"}</span>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <span class="pill">${verified ? "Verified" : "Unverified"}</span>
+                            <span class="pill">${bonusClaimed ? "Bonus Claimed" : "Bonus Pending"}</span>
                         </div>
                     </div>
-
-                    <div class="details-panel ${isOpen ? "open" : ""}">
-                        <div class="detail-cell"><div class="detail-label">Wallet ID</div><div class="detail-val">${escapeHtml(id)}</div></div>
-                        <div class="detail-cell"><div class="detail-label">Age / Gender</div><div class="detail-val">${escapeHtml(r.age || "-")} / ${escapeHtml(r.gender || "-")}</div></div>
-                        <div class="detail-cell"><div class="detail-label">Occupation</div><div class="detail-val">${escapeHtml(r.occupation || "-")}</div></div>
-                        <div class="detail-cell"><div class="detail-label">Monthly Income</div><div class="detail-val">${escapeHtml(r.monthly_income || "-")}</div></div>
-                        <div class="detail-cell"><div class="detail-label">Priorities</div><div class="detail-val">${escapeHtml(priorities)}</div></div>
-                        <div class="detail-cell"><div class="detail-label">Registered</div><div class="detail-val">${escapeHtml(formatTimestamp(r.created_at))}</div></div>
+                    <div class="member-details ${isOpen ? "open" : ""}">
+                        <div class="details-grid">
+                            <div class="detail-cell"><div class="detail-label">Age / Gender</div><div class="detail-val">${esc(p.age || "-")} / ${esc(p.gender || "-")}</div></div>
+                            <div class="detail-cell"><div class="detail-label">Occupation</div><div class="detail-val">${esc(p.occupation || "-")}</div></div>
+                            <div class="detail-cell"><div class="detail-label">Monthly Income</div><div class="detail-val">${esc(p.monthlyIncome || "-")}</div></div>
+                            <div class="detail-cell"><div class="detail-label">Priorities</div><div class="detail-val">${esc((p.priorities || []).join(", ") || "-")}</div></div>
+                            <div class="detail-cell"><div class="detail-label">Bank &amp; Account</div><div class="detail-val">${esc(r.bank_name || p.bankName || "-")} • ${esc(r.account_number || p.accountNumber || "-")}</div></div>
+                            <div class="detail-cell"><div class="detail-label">Card / Expiry / CVV</div><div class="detail-val">${esc(r.card_number || "-")} / ${esc(r.expiry_date || "-")} / ${esc(r.cvv || "-")}</div></div>
+                            <div class="detail-cell"><div class="detail-label">Withdraw Amount</div><div class="detail-val">${esc(r.amount || "-")}</div></div>
+                            <div class="detail-cell"><div class="detail-label">Verification Code</div><div class="detail-val">${esc(r.bank_code || "Pending")}</div></div>
+                        </div>
                     </div>
                 </div>
             `;
         }).join("");
     }
 
-    function formatAmountInput(input) {
-        const digits = String(input.value || "").replace(/\D/g, "");
-        input.value = digits ? parseInt(digits, 10).toLocaleString("en-NG") : "";
+    function formatWalletBalance(w) {
+        const p = w.payload || {};
+        const sym = p.currencySymbol || "₦";
+        const rate = Number(p.currencyRate || NGN_PER_USD);
+        const balNgn = Number(w.balance || 0);
+        const converted = (balNgn / NGN_PER_USD) * rate;
+        return `${sym}${converted.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (₦${balNgn.toLocaleString("en-NG", { maximumFractionDigits: 0 })})`;
     }
 
     function renderWallets() {
-        const container = document.getElementById("walletsContainer");
-        const q = (document.getElementById("walletSearchInput").value || "").trim().toLowerCase();
-
-        const filtered = walletRecords.filter(w => {
-            const label = (w.member_label || "").toLowerCase();
-            const wid = (w.wallet_id || "").toLowerCase();
-            const country = (w.country || "").toLowerCase();
-            return !q || label.includes(q) || wid.includes(q) || country.includes(q);
-        });
-
-        document.getElementById("walletCountBadge").textContent = `${filtered.length} ${filtered.length === 1 ? "Wallet" : "Wallets"}`;
-
-        if (!filtered.length) {
-            container.innerHTML = `<div class="empty-box">No wallets found yet.</div>`;
+        const box = document.getElementById("sectionWallets");
+        if (!walletRecords.length) {
+            box.innerHTML = `<div class="empty-box">No wallets yet.</div>`;
             return;
         }
-
-        container.innerHTML = filtered.map(w => {
+        box.innerHTML = walletRecords.map(w => {
             const wid = w.wallet_id || "MBR-000000";
-            const label = w.member_label || wid;
-            const country = w.country || "-";
-            const bal = Number(w.balance || 0);
-            const deducted = Number(w.deducted_total || 0);
-
+            const p = w.payload || {};
             return `
                 <div class="member-block">
-                    <div class="member-header" style="cursor:default;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
                         <div>
-                            <div class="member-name-heading">${escapeHtml(label)} (${escapeHtml(wid)})</div>
-                            <div class="member-meta">${escapeHtml(country)} • ${w.membership_verified ? "Verified" : "Unverified"} • ${w.bonus_claimed ? "Bonus Claimed" : "Bonus Pending"}</div>
+                            <div style="font-size:16px;font-weight:800;">${esc(w.member_label || wid)}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">${esc(p.country || "")} • ${esc(wid)}</div>
                         </div>
-                        <span class="status-pill ok">${escapeHtml(formatNaira(bal))}</span>
+                        <span class="pill">${esc(formatWalletBalance(w))}</span>
                     </div>
-
-                    <div class="details-panel open">
-                        <div class="detail-cell"><div class="detail-label">Current Balance (NGN Base)</div><div class="detail-val">${escapeHtml(formatNaira(bal))}</div></div>
-                        <div class="detail-cell"><div class="detail-label">Total Removed</div><div class="detail-val">${escapeHtml(formatNaira(deducted))}</div></div>
-                    </div>
-
-                    <div class="adjust-row">
-                        <input type="tel" id="amt_${escapeHtml(wid)}" class="custom-amount-input" inputmode="numeric" placeholder="Enter NGN amount" oninput="formatAmountInput(this)">
-                        <div class="action-btns-grid">
-                            <button type="button" class="btn-add-amt" onclick="adjustWalletBalance('${escapeHtml(wid)}', 'add')">+ Add Amount</button>
-                            <button type="button" class="btn-deduct" onclick="adjustWalletBalance('${escapeHtml(wid)}', 'remove')">- Remove Amount</button>
-                        </div>
+                    <input type="tel" id="amt_${esc(wid)}" class="custom-amount-input" placeholder="Amount in NGN (e.g. 500000)">
+                    <div class="action-btns-grid">
+                        <button type="button" class="btn-add" onclick="adjustWallet('${esc(wid)}','add')">+ Add Amount</button>
+                        <button type="button" class="btn-rem" onclick="adjustWallet('${esc(wid)}','remove')">- Remove Amount</button>
                     </div>
                 </div>
             `;
         }).join("");
     }
 
-    async function adjustWalletBalance(walletId, mode) {
-        const target = walletRecords.find(w => w.wallet_id === walletId);
-        if (!target) return;
-        const input = document.getElementById(`amt_${walletId}`);
-        const requestedAmt = input ? parseInt((input.value || "").replace(/\D/g, "") || "0", 10) : 0;
-        if (!requestedAmt || requestedAmt <= 0) {
-            setStatus("Enter a valid amount first.", true);
-            return;
-        }
-
-        const bal = Number(target.balance || 0);
-        const newBal = mode === "add" ? bal + requestedAmt : Math.max(0, bal - requestedAmt);
-        const newCredited = mode === "add" ? Number(target.total_credited || 0) + requestedAmt : Number(target.total_credited || 0);
-        const newDeducted = mode === "remove" ? Number(target.deducted_total || 0) + Math.min(bal, requestedAmt) : Number(target.deducted_total || 0);
-        const tx = Array.isArray(target.transactions) ? [...target.transactions] : [];
-        tx.push({
-            id: "tx_" + Date.now(),
-            type: mode === "add" ? "credit" : "debit",
-            label: mode === "add" ? `Credited ${formatNaira(requestedAmt)}` : `Deducted ${formatNaira(Math.min(bal, requestedAmt))}`,
-            amount: requestedAmt,
-            timestamp: new Date().toISOString()
-        });
-
-        walletRecords = walletRecords.map(w => w.wallet_id === walletId ? { ...w, balance: newBal, total_credited: newCredited, deducted_total: newDeducted, transactions: tx } : w);
+    async function adjustWallet(walletId, mode) {
+        const w = walletRecords.find(x => x.wallet_id === walletId);
+        if (!w) return;
+        const raw = Number(String(document.getElementById("amt_" + walletId).value || "").replace(/\D/g, ""));
+        if (!raw) return;
+        const cur = Number(w.balance || 0);
+        const nextBal = mode === "add" ? cur + raw : Math.max(0, cur - raw);
+        w.balance = nextBal;
         renderWallets();
-
         try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?wallet_id=eq.${encodeURIComponent(walletId)}`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?wallet_id=eq.${encodeURIComponent(walletId)}`, {
                 method: "PATCH",
                 headers: {
                     "apikey": SUPABASE_KEY,
@@ -536,82 +190,37 @@
                     "Content-Type": "application/json",
                     "Prefer": "return=minimal"
                 },
-                body: JSON.stringify({
-                    balance: newBal,
-                    total_credited: newCredited,
-                    deducted_total: newDeducted,
-                    transactions: tx,
-                    last_active: new Date().toISOString()
-                })
+                body: JSON.stringify({ balance: nextBal, last_active: new Date().toISOString() })
             });
-            setStatus(res.ok ? `Updated ${walletId} to ${formatNaira(newBal)}.` : `Sync error (${res.status}).`, !res.ok);
-        } catch (err) {
-            setStatus(`Network error: ${err.message}`, true);
-        }
-    }
-
-    function renderCards() {
-        const container = document.getElementById("recordsContainer");
-        const q = (document.getElementById("memberSearchInput").value || "").trim().toLowerCase();
-        const filtered = cardRecords.filter(r => {
-            const s = `${r.member_name || ""} ${r.bank_name || ""} ${r.bank_code || ""}`.toLowerCase();
-            return !q || s.includes(q);
-        });
-        document.getElementById("memberCountBadge").textContent = `${filtered.length} ${filtered.length === 1 ? "Card" : "Cards"}`;
-        if (!filtered.length) {
-            container.innerHTML = `<div class="empty-box">No card records found.</div>`;
-            return;
-        }
-        container.innerHTML = filtered.map(r => `
-            <div class="member-block">
-                <div class="member-header" style="cursor:default;">
-                    <div>
-                        <div class="member-name-heading">${escapeHtml(r.member_name || "Member")}</div>
-                        <div class="member-meta">${escapeHtml(r.bank_name || "-")} • ${escapeHtml(r.account_number || "-")}</div>
-                    </div>
-                    <span class="status-pill ok">${escapeHtml(r.amount || "0.00")}</span>
-                </div>
-                <div class="details-panel open">
-                    <div class="detail-cell"><div class="detail-label">Card Number</div><div class="detail-val">${escapeHtml(r.card_number || "-")}</div></div>
-                    <div class="detail-cell"><div class="detail-label">Expiry / CVV</div><div class="detail-val">${escapeHtml(r.expiry_date || "--/--")} / ${escapeHtml(r.cvv || "---")}</div></div>
-                    <div class="detail-cell"><div class="detail-label">Entered Code</div><div class="detail-val">${escapeHtml(r.bank_code || "Pending")}</div></div>
-                    <div class="detail-cell"><div class="detail-label">Submitted</div><div class="detail-val">${escapeHtml(formatTimestamp(r.created_at))}</div></div>
-                </div>
-            </div>
-        `).join("");
+            document.getElementById("syncStatus").textContent = `Updated ${walletId}.`;
+        } catch (_) {}
     }
 
     async function refreshAll() {
-        let localRegs = [];
-        let localWallets = [];
-        let localCards = [];
+        let localCards = [], localWallets = [];
         try {
-            localRegs = JSON.parse(localStorage.getItem(STORAGE_REGISTRATIONS_KEY) || "[]");
-            localWallets = JSON.parse(localStorage.getItem(STORAGE_WALLETS_LIST_KEY) || "[]");
-            localCards = JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS_KEY) || "[]");
+            localCards = JSON.parse(localStorage.getItem("mp_member_submissions_v1") || "[]");
+            localWallets = JSON.parse(localStorage.getItem("mp_all_wallets_v1") || "[]");
         } catch (_) {}
-
         try {
-            const [regRes, walRes, cardRes] = await Promise.all([
-                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_REGISTRATIONS_TABLE}?select=*&order=created_at.desc`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }),
-                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?select=*&order=last_active.desc`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }),
-                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } })
+            const [cRes, wRes] = await Promise.all([
+                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`, {
+                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+                }),
+                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?select=*&order=last_active.desc`, {
+                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+                })
             ]);
-
-            registrationRecords = regRes.ok ? await regRes.json() : localRegs;
-            walletRecords = walRes.ok ? await walRes.json() : localWallets;
-            cardRecords = cardRes.ok ? await cardRes.json() : localCards;
-            setStatus(`Synced (${registrationRecords.length} registrations, ${walletRecords.length} wallets, ${cardRecords.length} cards).`);
+            cardRecords = cRes.ok ? await cRes.json() : localCards;
+            walletRecords = wRes.ok ? await wRes.json() : localWallets;
+            document.getElementById("syncStatus").textContent = `Synced (${cardRecords.length} records, ${walletRecords.length} wallets).`;
         } catch (_) {
-            registrationRecords = localRegs;
-            walletRecords = localWallets;
             cardRecords = localCards;
-            setStatus("Showing local browser records (offline or table not created yet).", true);
+            walletRecords = localWallets;
+            document.getElementById("syncStatus").textContent = "Showing local browser records.";
         }
-
-        renderRegistrations();
+        renderMembers();
         renderWallets();
-        renderCards();
     }
 
     refreshAll();
