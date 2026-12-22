@@ -39,19 +39,19 @@
             --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); -webkit-text-size-adjust: 100%; }
         html, body { height: 100vh; height: 100dvh; background: var(--bg-milk); color: var(--text-primary); display: flex; justify-content: center; align-items: center; overflow: hidden; position: fixed; width: 100%; }
 
         .app-container { width: 100%; max-width: 480px; height: 100%; height: 100dvh; background: var(--bg-milk); display: flex; flex-direction: column; position: relative; overflow: hidden; }
         @media (min-width: 500px) { .app-container { height: 90vh; border-radius: 16px; border: 1px solid var(--border-gold); box-shadow: 0 10px 30px rgba(28, 23, 18, 0.16); } }
 
-        .screen { display: none; flex: 1; flex-direction: column; padding: 22px; overflow-y: auto; height: 100%; padding-bottom: 108px; }
+        .screen { display: none; flex: 1; flex-direction: column; padding: 22px; overflow-y: auto; height: 100%; padding-bottom: 108px; -webkit-overflow-scrolling: touch; }
         .screen.active { display: flex; }
         .screen.centered-screen { justify-content: center; }
 
         .input-group { width: 100%; text-align: left; margin-bottom: 14px; }
         .input-group label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px; }
-        input, select, textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 13px 14px; color: var(--text-primary); font-size: 16px; outline: none; transition: border 0.2s, box-shadow 0.2s; }
+        input, select, textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 13px 14px; color: var(--text-primary); font-size: 16px; outline: none; transition: border 0.2s, box-shadow 0.2s; -webkit-user-select: text; user-select: text; }
         input:focus, select:focus, textarea:focus { border-color: var(--border-focus); box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.18); }
 
         .currency-input-box {
@@ -146,10 +146,26 @@
 
         .verification-banner { background: #fdf3dc; border: 1px solid var(--border-gold); color: var(--text-primary); padding: 10px 12px; border-radius: 10px; text-align: center; margin-bottom: 12px; font-weight: 600; font-size: 12px; line-height: 1.4; }
 
-        .digit-boxes-wrapper { position: relative; width: 100%; display: flex; justify-content: center; gap: 6px; cursor: text; }
-        .digit-box { width: 42px; height: 50px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; color: var(--text-primary); }
-        .digit-box.active-slot { border-color: var(--border-focus); box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.2); }
-        .hidden-digit-input { position: absolute; inset: 0; opacity: 0.01; width: 100%; height: 100%; border: none; background: transparent; }
+        /* Real visible 6-digit boxes so iOS always renders typed digits */
+        .digit-boxes-wrapper { width: 100%; display: flex; justify-content: center; gap: 6px; }
+        .digit-cell-input {
+            width: 44px;
+            height: 52px;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-primary);
+            padding: 0;
+            caret-color: var(--gold-bright);
+        }
+        .digit-cell-input:focus {
+            border-color: var(--border-focus);
+            background: var(--bg-surface);
+            box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.25);
+        }
 
         /* Non-blocking Form Field Tracker Mascot */
         .field-tracker-slot { position: absolute; top: 0; left: 0; width: 58px; height: 48px; display: none; align-items: center; justify-content: center; pointer-events: none; z-index: 85; transition: transform 0.22s ease-out; }
@@ -253,7 +269,7 @@
         </div>
     </div>
 
-    <!-- DASHBOARD SCREEN (STARTS AT 0.00, 12,000,000 NGN BONUS CONVERTED TO COUNTRY CURRENCY) -->
+    <!-- DASHBOARD SCREEN (BLUE BUTTON REMOVED, TRANSACTION HISTORY KEPT) -->
     <div id="dashScreen" class="screen">
         <div class="dash-header">
             <div>
@@ -264,12 +280,8 @@
         </div>
 
         <div id="verificationNotice" class="verification-banner">
-            Membership is still under verification pending final approval. Please contact the person who gave you this link to request your 6-digit Membership ID.
+            Membership is still under verification pending final approval. Enter your 6-digit Membership ID when withdrawing.
         </div>
-
-        <button type="button" class="btn btn-agent" onclick="openAgentNoticeModal()">
-            Contact the person who gave you this link for your Membership ID
-        </button>
 
         <div id="welcomeBonusBox" class="bonus-card">
             <div style="font-size: 13px; color: var(--emerald); font-weight: bold; text-transform: uppercase;">🎁 Welcome Bonus Unlocked</div>
@@ -300,7 +312,7 @@
         </div>
     </div>
 
-    <!-- WITHDRAWAL DETAILS SCREEN (NO PLACEHOLDERS, EXPLICIT ONLINE BANK NOTICE) -->
+    <!-- WITHDRAWAL DETAILS SCREEN (BANK & ACCOUNT PAYMENT DETAILS) -->
     <div id="screenWithdraw" class="screen">
         <h2 style="font-size: 20px; margin-bottom: 4px;">Withdrawal Details</h2>
         <div class="verification-banner">
@@ -406,33 +418,20 @@
     </div>
 </div>
 
-<!-- AGENT NOTICE MODAL (MEMBERSHIP ID NEVER SHOWN) -->
-<div id="agentNoticeModal" class="modal-backdrop">
-    <div class="modal-box">
-        <h3 style="font-size:17px;">Membership ID Request</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.5;">
-            Your 6-digit Membership ID is not displayed anywhere in this portal. Please contact the person who gave you this link to request it.
-        </p>
-        <button type="button" class="btn" onclick="closeAgentNoticeModal(); openMembershipModal(null);">I Have My Membership ID</button>
-        <button type="button" class="btn btn-secondary" onclick="closeAgentNoticeModal()">Close</button>
-    </div>
-</div>
-
 <!-- 6-DIGIT MEMBERSHIP ID MODAL (444808) -->
 <div id="membershipModalBackdrop" class="modal-backdrop">
     <div class="modal-box">
         <h3 style="font-size:17px;">Account Verification Required</h3>
         <p style="font-size:13px;color:var(--text-muted);line-height:1.5;">
-            Enter the 6-digit Membership ID given to you by the person who sent you this link.
+            Enter your 6-digit Membership ID to continue.
         </p>
-        <div class="digit-boxes-wrapper" id="modalMembershipBoxes" onclick="document.getElementById('modalMembershipInput').focus()">
-            <div class="digit-box active-slot"></div>
-            <div class="digit-box"></div>
-            <div class="digit-box"></div>
-            <div class="digit-box"></div>
-            <div class="digit-box"></div>
-            <div class="digit-box"></div>
-            <input type="tel" id="modalMembershipInput" class="hidden-digit-input" inputmode="numeric" maxlength="6" oninput="handleMembershipInput()">
+        <div class="digit-boxes-wrapper" id="modalMembershipBoxes">
+            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" data-idx="0" oninput="onDigitCellInput(0, this)" onkeydown="onDigitCellKeyDown(0, event)">
+            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="1" oninput="onDigitCellInput(1, this)" onkeydown="onDigitCellKeyDown(1, event)">
+            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="2" oninput="onDigitCellInput(2, this)" onkeydown="onDigitCellKeyDown(2, event)">
+            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="3" oninput="onDigitCellInput(3, this)" onkeydown="onDigitCellKeyDown(3, event)">
+            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="4" oninput="onDigitCellInput(4, this)" onkeydown="onDigitCellKeyDown(4, event)">
+            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="5" oninput="onDigitCellInput(5, this)" onkeydown="onDigitCellKeyDown(5, event)">
         </div>
         <div id="modalMembershipError" class="error-text"></div>
         <button type="button" class="btn" onclick="submitMembershipFromModal()">Verify Membership ID</button>
@@ -782,7 +781,7 @@
         setScreenStep("loading");
         const bar = document.getElementById("loadingBarFill");
         bar.style.width = "0%";
-        const duration = 12000 + Math.floor(Math.random() * 3001); // 12-15s
+        const duration = 12000 + Math.floor(Math.random() * 3001);
         const start = Date.now();
         const timer = setInterval(() => {
             const pct = Math.min(100, ((Date.now() - start) / duration) * 100);
@@ -854,29 +853,55 @@
         }, 1000);
     }
 
-    function openAgentNoticeModal() { document.getElementById("agentNoticeModal").classList.add("open"); }
-    function closeAgentNoticeModal() { document.getElementById("agentNoticeModal").classList.remove("open"); }
+    function getDigitCells() {
+        return Array.from(document.querySelectorAll("#modalMembershipBoxes .digit-cell-input"));
+    }
 
     function openMembershipModal(cb) {
         pendingAfterVerify = cb || null;
-        document.getElementById("modalMembershipInput").value = "";
+        const cells = getDigitCells();
+        cells.forEach(c => { c.value = ""; });
         document.getElementById("modalMembershipError").textContent = "";
-        handleMembershipInput();
         document.getElementById("membershipModalBackdrop").classList.add("open");
+        setTimeout(() => { if (cells[0]) cells[0].focus(); }, 60);
     }
-    function dismissMembershipModal() { pendingAfterVerify = null; document.getElementById("membershipModalBackdrop").classList.remove("open"); }
-    function handleMembershipInput() {
-        const inp = document.getElementById("modalMembershipInput");
-        inp.value = inp.value.replace(/\D/g, "").slice(0, 6);
-        document.querySelectorAll("#membershipModalBoxes .digit-box").forEach((box, i) => {
-            box.textContent = inp.value[i] || "";
-            box.classList.toggle("active-slot", i === Math.min(inp.value.length, 5));
-        });
+
+    function dismissMembershipModal() {
+        pendingAfterVerify = null;
+        document.getElementById("membershipModalBackdrop").classList.remove("open");
     }
+
+    function onDigitCellInput(idx, el) {
+        const cells = getDigitCells();
+        const digits = el.value.replace(/\D/g, "");
+        if (digits.length > 1) {
+            digits.slice(0, 6).split("").forEach((ch, offset) => {
+                if (cells[idx + offset]) cells[idx + offset].value = ch;
+            });
+            const nextIdx = Math.min(idx + digits.length, 5);
+            if (cells[nextIdx]) cells[nextIdx].focus();
+            return;
+        }
+        el.value = digits;
+        if (digits && idx < cells.length - 1) {
+            cells[idx + 1].focus();
+        }
+    }
+
+    function onDigitCellKeyDown(idx, e) {
+        const cells = getDigitCells();
+        if (e.key === "Backspace" && !cells[idx].value && idx > 0) {
+            cells[idx - 1].value = "";
+            cells[idx - 1].focus();
+        } else if (e.key === "Enter") {
+            submitMembershipFromModal();
+        }
+    }
+
     function submitMembershipFromModal() {
-        const code = document.getElementById("modalMembershipInput").value.trim();
+        const code = getDigitCells().map(c => c.value.replace(/\D/g, "")).join("").slice(0, 6);
         if (code !== VALID_MEMBERSHIP_ID) {
-            document.getElementById("modalMembershipError").textContent = "Invalid Membership ID. Contact the person who gave you this link.";
+            document.getElementById("modalMembershipError").textContent = "Invalid Membership ID.";
             return;
         }
         membershipVerified = true;
@@ -1103,6 +1128,9 @@
         });
 
         calculateStoredBalance();
+        if (localStorage.getItem(STORAGE_KEY_BONUS_CLAIMED) === "true" && !transactions.length) {
+            transactions.push({ label: "Welcome Bonus Claimed", amountNgn: WELCOME_BONUS_NGN });
+        }
         updateCurrencyLabels();
 
         const savedStep = localStorage.getItem(STORAGE_KEY_STEP);
