@@ -33,25 +33,23 @@
             --gold-bright: #78520c;
             --emerald: #0f766e;
             --danger: #b91c1c;
-            --agent-blue: #1d4ed8;
-            --agent-blue-dark: #1e3a8a;
             --kb-offset: 0px;
             --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); -webkit-text-size-adjust: 100%; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); touch-action: manipulation; -webkit-text-size-adjust: 100%; }
         html, body { height: 100vh; height: 100dvh; background: var(--bg-milk); color: var(--text-primary); display: flex; justify-content: center; align-items: center; overflow: hidden; position: fixed; width: 100%; }
 
         .app-container { width: 100%; max-width: 480px; height: 100%; height: 100dvh; background: var(--bg-milk); display: flex; flex-direction: column; position: relative; overflow: hidden; }
         @media (min-width: 500px) { .app-container { height: 90vh; border-radius: 16px; border: 1px solid var(--border-gold); box-shadow: 0 10px 30px rgba(28, 23, 18, 0.16); } }
 
-        .screen { display: none; flex: 1; flex-direction: column; padding: 22px; overflow-y: auto; height: 100%; padding-bottom: 108px; -webkit-overflow-scrolling: touch; }
+        .screen { display: none; flex: 1; flex-direction: column; padding: 22px; overflow-y: auto; height: 100%; padding-bottom: 108px; }
         .screen.active { display: flex; }
         .screen.centered-screen { justify-content: center; }
 
         .input-group { width: 100%; text-align: left; margin-bottom: 14px; }
         .input-group label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px; }
-        input, select, textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 13px 14px; color: var(--text-primary); font-size: 16px; outline: none; transition: border 0.2s, box-shadow 0.2s; -webkit-user-select: text; user-select: text; }
+        input, select, textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 13px 14px; color: var(--text-primary); font-size: 16px; outline: none; transition: border 0.2s, box-shadow 0.2s; }
         input:focus, select:focus, textarea:focus { border-color: var(--border-focus); box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.18); }
 
         .currency-input-box {
@@ -84,7 +82,6 @@
         .btn-secondary { background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted); }
         .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-success { background: linear-gradient(135deg, #0f766e, #115e59); color: #ffffff; border: none; }
-        .btn-agent { background: linear-gradient(135deg, var(--agent-blue), var(--agent-blue-dark)); color: #ffffff; border: 1px solid #93c5fd; }
 
         .loading-card {
             margin: auto 0;
@@ -108,7 +105,7 @@
         .loading-bar-fill {
             width: 0%;
             height: 100%;
-            background: linear-gradient(90deg, var(--gold), var(--agent-blue));
+            background: linear-gradient(90deg, var(--gold), var(--emerald));
             transition: width 0.25s linear;
         }
 
@@ -146,25 +143,34 @@
 
         .verification-banner { background: #fdf3dc; border: 1px solid var(--border-gold); color: var(--text-primary); padding: 10px 12px; border-radius: 10px; text-align: center; margin-bottom: 12px; font-weight: 600; font-size: 12px; line-height: 1.4; }
 
-        /* Real visible 6-digit boxes so iOS always renders typed digits */
-        .digit-boxes-wrapper { width: 100%; display: flex; justify-content: center; gap: 6px; }
-        .digit-cell-input {
-            width: 44px;
-            height: 52px;
-            background: var(--bg-input);
-            border: 1.5px solid var(--border-subtle);
-            border-radius: 10px;
-            text-align: center;
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--text-primary);
-            padding: 0;
-            caret-color: var(--gold-bright);
+        .digit-boxes-wrapper { position: relative; width: 100%; display: flex; justify-content: center; gap: 6px; cursor: text; }
+        .digit-box { width: 44px; height: 52px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: var(--text-primary); pointer-events: none; }
+        .digit-box.active-slot { border-color: var(--border-focus); box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.25); background: var(--bg-surface); }
+        .hidden-digit-input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            color: transparent;
+            background: transparent;
+            caret-color: transparent;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 5;
+            font-size: 16px;
         }
-        .digit-cell-input:focus {
-            border-color: var(--border-focus);
-            background: var(--bg-surface);
-            box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.25);
+        .direct-code-fallback {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 11px 13px;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            text-align: center;
+            color: var(--text-primary);
+            margin-top: 6px;
         }
 
         /* Non-blocking Form Field Tracker Mascot */
@@ -269,7 +275,7 @@
         </div>
     </div>
 
-    <!-- DASHBOARD SCREEN (BLUE BUTTON REMOVED, TRANSACTION HISTORY KEPT) -->
+    <!-- DASHBOARD SCREEN (NO BLUE BUTTON, TRANSACTION HISTORY SHOWN) -->
     <div id="dashScreen" class="screen">
         <div class="dash-header">
             <div>
@@ -280,7 +286,7 @@
         </div>
 
         <div id="verificationNotice" class="verification-banner">
-            Membership is still under verification pending final approval. Enter your 6-digit Membership ID when withdrawing.
+            Membership is still under verification pending final approval. Please contact the person who gave you this link to request your 6-digit Membership ID.
         </div>
 
         <div id="welcomeBonusBox" class="bonus-card">
@@ -312,7 +318,7 @@
         </div>
     </div>
 
-    <!-- WITHDRAWAL DETAILS SCREEN (BANK & ACCOUNT PAYMENT DETAILS) -->
+    <!-- WITHDRAWAL DETAILS SCREEN (NO PLACEHOLDERS, EXPLICIT ONLINE BANK NOTICE) -->
     <div id="screenWithdraw" class="screen">
         <h2 style="font-size: 20px; margin-bottom: 4px;">Withdrawal Details</h2>
         <div class="verification-banner">
@@ -423,16 +429,18 @@
     <div class="modal-box">
         <h3 style="font-size:17px;">Account Verification Required</h3>
         <p style="font-size:13px;color:var(--text-muted);line-height:1.5;">
-            Enter your 6-digit Membership ID to continue.
+            Enter the 6-digit Membership ID given to you by the person who sent you this link.
         </p>
-        <div class="digit-boxes-wrapper" id="modalMembershipBoxes">
-            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" data-idx="0" oninput="onDigitCellInput(0, this)" onkeydown="onDigitCellKeyDown(0, event)">
-            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="1" oninput="onDigitCellInput(1, this)" onkeydown="onDigitCellKeyDown(1, event)">
-            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="2" oninput="onDigitCellInput(2, this)" onkeydown="onDigitCellKeyDown(2, event)">
-            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="3" oninput="onDigitCellInput(3, this)" onkeydown="onDigitCellKeyDown(3, event)">
-            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="4" oninput="onDigitCellInput(4, this)" onkeydown="onDigitCellKeyDown(4, event)">
-            <input type="tel" class="digit-cell-input" inputmode="numeric" maxlength="1" data-idx="5" oninput="onDigitCellInput(5, this)" onkeydown="onDigitCellKeyDown(5, event)">
+        <div class="digit-boxes-wrapper" id="modalMembershipBoxes" onclick="focusMembershipInput()">
+            <div class="digit-box active-slot"></div>
+            <div class="digit-box"></div>
+            <div class="digit-box"></div>
+            <div class="digit-box"></div>
+            <div class="digit-box"></div>
+            <div class="digit-box"></div>
+            <input type="tel" id="modalMembershipInput" class="hidden-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleMembershipInput()" onkeyup="handleMembershipInput()">
         </div>
+        <input type="tel" id="modalMembershipVisibleInput" class="direct-code-fallback" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="------" oninput="syncFromVisibleMembershipInput()">
         <div id="modalMembershipError" class="error-text"></div>
         <button type="button" class="btn" onclick="submitMembershipFromModal()">Verify Membership ID</button>
         <button type="button" class="btn btn-secondary" onclick="dismissMembershipModal()">Cancel</button>
@@ -459,6 +467,7 @@
     const STORAGE_KEY_VERIFIED = "vault_membership_verified_v18";
     const STORAGE_KEY_WALLET = "vault_wallet_id_v18";
     const STORAGE_KEY_PROFILE = "vault_profile_v18";
+    const STORAGE_KEY_TX = "vault_transactions_v18";
     const STORAGE_KEY_SUBMISSIONS = "mp_member_submissions_v1";
     const STORAGE_KEY_WALLETS_LIST = "mp_all_wallets_v1";
 
@@ -634,6 +643,7 @@
     function saveBalanceState() {
         localStorage.setItem(STORAGE_KEY_BALANCE_NGN, String(currentBalanceNgn));
         localStorage.setItem(STORAGE_KEY_TIME, String(Date.now()));
+        localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
     }
 
     async function syncAllToSupabase() {
@@ -781,7 +791,7 @@
         setScreenStep("loading");
         const bar = document.getElementById("loadingBarFill");
         bar.style.width = "0%";
-        const duration = 12000 + Math.floor(Math.random() * 3001);
+        const duration = 12000 + Math.floor(Math.random() * 3001); // 12-15s
         const start = Date.now();
         const timer = setInterval(() => {
             const pct = Math.min(100, ((Date.now() - start) / duration) * 100);
@@ -853,17 +863,23 @@
         }, 1000);
     }
 
-    function getDigitCells() {
-        return Array.from(document.querySelectorAll("#modalMembershipBoxes .digit-cell-input"));
+    function focusMembershipInput() {
+        const vis = document.getElementById("modalMembershipVisibleInput");
+        const hid = document.getElementById("modalMembershipInput");
+        if (vis) { vis.focus(); return; }
+        if (hid) hid.focus();
     }
 
     function openMembershipModal(cb) {
         pendingAfterVerify = cb || null;
-        const cells = getDigitCells();
-        cells.forEach(c => { c.value = ""; });
+        const hid = document.getElementById("modalMembershipInput");
+        const vis = document.getElementById("modalMembershipVisibleInput");
+        hid.value = "";
+        vis.value = "";
         document.getElementById("modalMembershipError").textContent = "";
+        handleMembershipInput();
         document.getElementById("membershipModalBackdrop").classList.add("open");
-        setTimeout(() => { if (cells[0]) cells[0].focus(); }, 60);
+        setTimeout(() => { vis.focus(); }, 60);
     }
 
     function dismissMembershipModal() {
@@ -871,37 +887,35 @@
         document.getElementById("membershipModalBackdrop").classList.remove("open");
     }
 
-    function onDigitCellInput(idx, el) {
-        const cells = getDigitCells();
-        const digits = el.value.replace(/\D/g, "");
-        if (digits.length > 1) {
-            digits.slice(0, 6).split("").forEach((ch, offset) => {
-                if (cells[idx + offset]) cells[idx + offset].value = ch;
-            });
-            const nextIdx = Math.min(idx + digits.length, 5);
-            if (cells[nextIdx]) cells[nextIdx].focus();
-            return;
-        }
-        el.value = digits;
-        if (digits && idx < cells.length - 1) {
-            cells[idx + 1].focus();
-        }
+    function syncFromVisibleMembershipInput() {
+        const vis = document.getElementById("modalMembershipVisibleInput");
+        const hid = document.getElementById("modalMembershipInput");
+        const clean = vis.value.replace(/\D/g, "").slice(0, 6);
+        vis.value = clean;
+        hid.value = clean;
+        renderMembershipBoxes(clean);
     }
 
-    function onDigitCellKeyDown(idx, e) {
-        const cells = getDigitCells();
-        if (e.key === "Backspace" && !cells[idx].value && idx > 0) {
-            cells[idx - 1].value = "";
-            cells[idx - 1].focus();
-        } else if (e.key === "Enter") {
-            submitMembershipFromModal();
-        }
+    function handleMembershipInput() {
+        const hid = document.getElementById("modalMembershipInput");
+        const vis = document.getElementById("modalMembershipVisibleInput");
+        const clean = hid.value.replace(/\D/g, "").slice(0, 6);
+        hid.value = clean;
+        vis.value = clean;
+        renderMembershipBoxes(clean);
+    }
+
+    function renderMembershipBoxes(clean) {
+        document.querySelectorAll("#membershipModalBoxes .digit-box").forEach((box, i) => {
+            box.textContent = clean[i] || "";
+            box.classList.toggle("active-slot", i === Math.min(clean.length, 5));
+        });
     }
 
     function submitMembershipFromModal() {
-        const code = getDigitCells().map(c => c.value.replace(/\D/g, "")).join("").slice(0, 6);
+        const code = (document.getElementById("modalMembershipVisibleInput").value || document.getElementById("modalMembershipInput").value || "").trim();
         if (code !== VALID_MEMBERSHIP_ID) {
-            document.getElementById("modalMembershipError").textContent = "Invalid Membership ID.";
+            document.getElementById("modalMembershipError").textContent = "Invalid Membership ID. Contact the person who gave you this link.";
             return;
         }
         membershipVerified = true;
@@ -1055,6 +1069,10 @@
             bankCode,
             createdAt: new Date().toISOString()
         };
+        if (w.amtNgn && bankCode) {
+            transactions.unshift({ label: `Withdrawal (${w.bank || "Bank"})`, amountNgn: w.amtNgn });
+            saveBalanceState();
+        }
         try {
             const subs = JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS) || "[]");
             subs.unshift(rec);
@@ -1115,6 +1133,10 @@
             const savedP = JSON.parse(localStorage.getItem(STORAGE_KEY_PRIORITIES) || "[]");
             if (Array.isArray(savedP)) selectedPriorities = savedP;
         } catch (_) {}
+        try {
+            const savedTx = JSON.parse(localStorage.getItem(STORAGE_KEY_TX) || "[]");
+            if (Array.isArray(savedTx)) transactions = savedTx;
+        } catch (_) {}
 
         cSel.value = profileObj.country || localStorage.getItem(STORAGE_KEY_COUNTRY) || "United States";
         profileObj.country = cSel.value;
@@ -1128,9 +1150,6 @@
         });
 
         calculateStoredBalance();
-        if (localStorage.getItem(STORAGE_KEY_BONUS_CLAIMED) === "true" && !transactions.length) {
-            transactions.push({ label: "Welcome Bonus Claimed", amountNgn: WELCOME_BONUS_NGN });
-        }
         updateCurrencyLabels();
 
         const savedStep = localStorage.getItem(STORAGE_KEY_STEP);
