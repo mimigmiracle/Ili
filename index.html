@@ -20,21 +20,17 @@
     </script>
     <style>
         :root {
-            --bg-milk: #efeae0;
-            --bg-milk-soft: #f7f4ed;
-            --bg-cream-balance: #e3dac7;
-            --bg-surface: #151310;
-            --bg-input: #faf7f2;
-            --border-milk: #d4c8b2;
-            --border-gold: rgba(166, 122, 34, 0.55);
-            --border-focus: #9a6f1b;
-            --text-primary: #171411;
-            --text-muted: #5a5247;
-            --text-on-dark: #fbf8f1;
-            --gold: #9a6f1b;
-            --gold-bright: #f0cf7d;
-            --emerald: #0f9d6e;
-            --danger: #c62828;
+            --bg-black: #050507;
+            --bg-elevated: #0c0d11;
+            --border-hairline: rgba(212, 175, 55, 0.22);
+            --border-gold: rgba(212, 175, 55, 0.55);
+            --border-focus: #f3d27a;
+            --text-primary: #f7f4ec;
+            --text-muted: #a69f91;
+            --gold: #d4af37;
+            --gold-bright: #f3d27a;
+            --emerald: #34d399;
+            --danger: #f87171;
         }
 
         * {
@@ -50,7 +46,7 @@
             width: 100%;
             min-height: 100%;
             height: 100%;
-            background: var(--bg-milk);
+            background: var(--bg-black);
             color: var(--text-primary);
             overflow-x: hidden;
         }
@@ -59,18 +55,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 14px;
+            padding: 0;
         }
 
         .app-shell {
             width: 100%;
             max-width: 480px;
             height: 100%;
-            max-height: 920px;
-            background: var(--bg-milk-soft);
-            border: 1px solid var(--border-milk);
-            border-radius: 20px;
-            box-shadow: 0 16px 40px rgba(23, 20, 17, 0.14);
+            background: var(--bg-black);
             display: flex;
             flex-direction: column;
             position: relative;
@@ -80,10 +72,11 @@
         .screen {
             display: none;
             flex-direction: column;
-            gap: 13px;
+            gap: 16px;
             width: 100%;
-            height: 100%;
-            padding: 22px 18px 96px;
+            flex: 1;
+            min-height: 0;
+            padding: 22px 18px 28px;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
         }
@@ -94,43 +87,49 @@
 
         .screen.centered-screen {
             justify-content: center;
-            padding-bottom: 28px;
         }
 
         .title {
             font-size: 20px;
             font-weight: 800;
-            color: var(--text-primary);
+            color: var(--gold-bright);
             line-height: 1.35;
         }
 
         .subtitle {
             font-size: 13px;
             color: var(--text-muted);
-            line-height: 1.5;
+            line-height: 1.55;
+        }
+
+        .plain-divider {
+            border: none;
+            border-top: 1px solid var(--border-hairline);
+            margin: 2px 0;
         }
 
         .input-group, .field-group {
             display: flex;
             flex-direction: column;
             gap: 6px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         label {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
             color: var(--text-muted);
         }
 
         input[type="text"], input[type="tel"], select, textarea {
             width: 100%;
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
-            border-radius: 10px;
-            padding: 13px 14px;
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid var(--border-hairline);
+            border-radius: 0;
+            padding: 12px 2px;
             font-size: 16px;
             color: var(--text-primary);
             -webkit-text-fill-color: var(--text-primary);
@@ -141,30 +140,28 @@
         }
 
         input:focus, select:focus, textarea:focus {
-            border-color: var(--border-focus);
-            box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.16);
+            border-bottom-color: var(--border-focus);
+        }
+
+        select option {
+            background: var(--bg-black);
+            color: var(--text-primary);
         }
 
         .currency-input-box {
             display: flex;
             align-items: center;
             width: 100%;
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
-            border-radius: 10px;
-            padding: 0 14px;
+            border-bottom: 1.5px solid var(--border-hairline);
         }
 
         .currency-input-box:focus-within {
-            border-color: var(--border-focus);
-            box-shadow: 0 0 0 2px rgba(154, 111, 27, 0.16);
+            border-bottom-color: var(--border-focus);
         }
 
         .currency-input-box input {
-            background: transparent;
-            border: none;
-            box-shadow: none;
-            padding: 13px 0 13px 8px;
+            border-bottom: none;
+            padding-left: 8px;
             flex: 1;
             min-width: 0;
         }
@@ -172,7 +169,7 @@
         .currency-prefix-badge {
             font-size: 15px;
             font-weight: 700;
-            color: var(--gold);
+            color: var(--gold-bright);
             user-select: none;
             flex-shrink: 0;
         }
@@ -184,10 +181,9 @@
 
         .gender-btn {
             flex: 1;
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
-            border-radius: 10px;
-            padding: 13px;
+            background: transparent;
+            border-bottom: 1.5px solid var(--border-hairline);
+            padding: 12px 8px;
             color: var(--text-muted);
             font-size: 15px;
             font-weight: 700;
@@ -196,22 +192,19 @@
         }
 
         .gender-btn.selected {
-            background: var(--bg-surface);
             color: var(--gold-bright);
-            border-color: var(--border-gold);
+            border-bottom-color: var(--gold-bright);
         }
 
         .multi-select-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-top: 6px;
         }
 
         .multi-option-btn {
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
-            border-radius: 10px;
+            background: transparent;
+            border-bottom: 1.5px solid var(--border-hairline);
             padding: 14px 10px;
             color: var(--text-primary);
             font-size: 14px;
@@ -221,27 +214,26 @@
         }
 
         .multi-option-btn.selected {
-            background: var(--bg-surface);
             color: var(--gold-bright);
-            border-color: var(--border-gold);
+            border-bottom-color: var(--emerald);
         }
 
         .btn {
             width: 100%;
-            background: linear-gradient(135deg, #221c14 0%, #12100d 100%);
-            color: var(--gold-bright);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
+            background: linear-gradient(135deg, #d4af37 0%, #9a7418 100%);
+            color: #050507;
+            border: none;
+            border-radius: 999px;
             padding: 14px 16px;
             font-size: 15px;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
         }
 
         .btn-secondary {
-            background: var(--bg-milk);
+            background: transparent;
             color: var(--text-muted);
-            border: 1px solid var(--border-milk);
+            border: 1px solid var(--border-hairline);
         }
 
         .btn-secondary:disabled {
@@ -250,9 +242,8 @@
         }
 
         .btn-success {
-            background: linear-gradient(135deg, #0f9d6e 0%, #097350 100%);
-            color: #ffffff;
-            border: 1px solid #6ee7b7;
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            color: #050507;
         }
 
         .error-text {
@@ -272,60 +263,50 @@
         }
 
         .notice-callout {
-            background: rgba(154, 111, 27, 0.12);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 11px 12px;
+            padding: 10px 0 10px 12px;
+            border-left: 2px solid var(--gold);
             font-size: 12.5px;
-            font-weight: 600;
-            color: var(--text-primary);
-            line-height: 1.45;
+            color: var(--text-muted);
+            line-height: 1.5;
         }
 
         .member-topbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: var(--bg-surface);
-            color: var(--text-on-dark);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 10px 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
             font-size: 12.5px;
         }
 
         .tier-pill {
-            background: rgba(240, 207, 125, 0.16);
             color: var(--gold-bright);
-            border: 1px solid var(--border-gold);
-            border-radius: 999px;
-            padding: 3px 10px;
+            border-bottom: 1px solid var(--border-gold);
+            padding-bottom: 2px;
             font-weight: 700;
             font-size: 11px;
+            letter-spacing: 0.5px;
         }
 
-        .balance-card {
-            background: var(--bg-cream-balance);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 20px 16px;
+        .balance-section {
+            padding: 10px 0 14px;
+            border-bottom: 1px solid var(--border-hairline);
             text-align: center;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
 
         .balance-label {
-            font-size: 12px;
+            font-size: 11.5px;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.7px;
+            letter-spacing: 1.2px;
             margin-bottom: 6px;
             font-weight: 700;
         }
 
         .balance-amount {
-            font-size: 30px;
+            font-size: 34px;
             font-weight: 800;
-            color: var(--text-primary);
+            color: var(--gold-bright);
             margin-bottom: 10px;
         }
 
@@ -333,10 +314,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(15, 157, 110, 0.14);
             color: var(--emerald);
-            padding: 4px 10px;
-            border-radius: 12px;
             font-size: 12px;
             font-weight: 700;
         }
@@ -356,13 +334,11 @@
 
         .unverified-banner {
             display: none;
-            background: rgba(154, 111, 27, 0.12);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 11px 12px;
+            padding: 10px 0 10px 12px;
+            border-left: 2px solid var(--gold-bright);
             font-size: 12.5px;
-            line-height: 1.45;
-            color: var(--text-primary);
+            line-height: 1.5;
+            color: var(--text-muted);
         }
 
         .unverified-banner.visible {
@@ -372,35 +348,33 @@
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
         }
 
         .stat-box {
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
-            border-radius: 10px;
-            padding: 11px 12px;
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
 
         .stat-label {
-            font-size: 11.5px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
             color: var(--text-muted);
         }
 
         .stat-val {
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 700;
             color: var(--text-primary);
         }
 
-        .bonus-card {
-            background: linear-gradient(135deg, rgba(15, 157, 110, 0.14) 0%, rgba(154, 111, 27, 0.12) 100%);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 15px;
+        .bonus-section {
+            padding: 12px 0 14px;
+            border-bottom: 1px solid var(--border-hairline);
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -408,27 +382,25 @@
         }
 
         .bonus-amount {
-            font-size: 21px;
+            font-size: 22px;
             font-weight: 800;
             color: var(--emerald);
         }
 
-        .activity-card {
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
-            border-radius: 12px;
-            padding: 12px 14px;
+        .activity-section {
             display: flex;
             flex-direction: column;
             gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
         }
 
         .activity-heading {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
-            color: var(--gold);
+            color: var(--gold-bright);
         }
 
         .activity-row {
@@ -437,8 +409,8 @@
             align-items: center;
             gap: 10px;
             font-size: 12.5px;
-            padding-top: 7px;
-            border-top: 1px solid var(--border-milk);
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .activity-row:first-of-type {
@@ -446,53 +418,29 @@
             padding-top: 0;
         }
 
-        .info-card {
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
-            border-radius: 12px;
-            padding: 12px 14px;
+        .info-line {
             display: flex;
             align-items: center;
             gap: 8px;
             font-size: 13px;
+            color: var(--text-muted);
         }
 
         .dashboard-bottom-bar {
-            position: sticky;
-            bottom: 0;
-            background: var(--bg-milk-soft);
-            border-top: 1px solid var(--border-milk);
-            padding-top: 10px;
+            flex-shrink: 0;
+            background: var(--bg-black);
+            border-top: 1px solid var(--border-hairline);
+            padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
             display: flex;
             flex-direction: column;
-            gap: 6px;
-        }
-
-        .luxury-card-box {
-            width: 100%;
-            border-radius: 14px;
-            padding: 16px;
-            background: linear-gradient(135deg, #241e14 0%, #14120e 100%);
-            border: 1px solid var(--border-gold);
-            color: var(--text-on-dark);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            gap: 8px;
+            z-index: 20;
         }
 
         .card-row-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .card-inline-input {
-            background: var(--bg-input) !important;
-            color: var(--text-primary) !important;
-            -webkit-text-fill-color: var(--text-primary) !important;
-            border-radius: 8px;
-            padding: 10px 11px;
-            font-size: 16px;
+            gap: 12px;
         }
 
         .timer-status {
@@ -502,12 +450,10 @@
             min-height: 18px;
         }
 
-        /* Loading Screen (12-15s bar only, no numbers) */
         .loading-bar-track {
             width: 100%;
-            height: 12px;
-            background: var(--bg-cream-balance);
-            border: 1px solid var(--border-gold);
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
             border-radius: 999px;
             overflow: hidden;
         }
@@ -516,14 +462,13 @@
             width: 0%;
             height: 100%;
             background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 100%);
-            border-radius: 999px;
             transition: width 0.25s linear;
         }
 
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(23, 20, 17, 0.72);
+            background: rgba(0, 0, 0, 0.85);
             display: none;
             align-items: center;
             justify-content: center;
@@ -538,14 +483,13 @@
         .modal-box {
             width: 100%;
             max-width: 390px;
-            background: var(--bg-milk-soft);
+            background: var(--bg-elevated);
             border: 1px solid var(--border-gold);
             border-radius: 16px;
-            padding: 18px 16px;
+            padding: 20px 18px;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
         }
 
         .digit-boxes-wrapper {
@@ -560,19 +504,14 @@
         .digit-box {
             width: 42px;
             height: 50px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-milk);
-            border-radius: 10px;
+            background: var(--bg-black);
+            border-bottom: 1.5px solid var(--border-hairline);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 19px;
             font-weight: 800;
-            color: var(--text-primary);
-        }
-
-        .digit-box.active-slot {
-            border-color: var(--border-focus);
+            color: var(--gold-bright);
         }
 
         .hidden-digit-input {
@@ -587,45 +526,28 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Non-blocking Form Field Tracker Mascot */
         .field-tracker-slot {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 58px;
-            height: 48px;
-            display: none;
+            position: fixed;
+            top: 8px;
+            right: 12px;
+            width: 46px;
+            height: 36px;
+            display: flex;
             align-items: center;
             justify-content: center;
             pointer-events: none;
-            z-index: 85;
-            transition: transform 0.22s ease-out;
-        }
-
-        .field-tracker-slot.active-tracker {
-            display: flex;
+            z-index: 95;
         }
 
         .devil-mascot {
-            width: 58px;
-            height: 46px;
+            width: 46px;
+            height: 36px;
             overflow: visible;
             display: block;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
-            animation: devilFloat 1.1s ease-in-out infinite;
+            animation: devilFloat 1.2s ease-in-out infinite;
         }
 
-        .devil-wing-left { transform-box: fill-box; transform-origin: right center; animation: wingFlapLeft 1.1s ease-in-out infinite; }
-        .devil-wing-right { transform-box: fill-box; transform-origin: left center; animation: wingFlapRight 1.1s ease-in-out infinite; }
-        .devil-foot-left { transform-box: fill-box; transform-origin: center top; animation: footKickLeft 1.1s ease-in-out infinite; }
-        .devil-foot-right { transform-box: fill-box; transform-origin: center top; animation: footKickRight 1.1s ease-in-out infinite; }
-
-        @keyframes devilFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-        @keyframes wingFlapLeft { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
-        @keyframes wingFlapRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
-        @keyframes footKickLeft { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
-        @keyframes footKickRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
-
+        @keyframes devilFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
         .devil-pose-layer { display: none; }
         .devil-mascot[data-pose="0"] .pose-0 { display: inline; }
         .devil-mascot[data-pose="1"] .pose-1 { display: inline; }
@@ -636,7 +558,7 @@
 <body>
 <div class="app-shell" id="appShell">
 
-    <!-- STEP 1: ONLINE REGISTRATION FORM (HTML 2 STRUCTURE, NO PHONE, NO DEFAULT COUNTRY) -->
+    <!-- STEP 1: ONLINE REGISTRATION FORM -->
     <section id="screenRegistration" class="screen">
         <div class="title">🔯THE ILLUMINATI ONLINE REGISTRATION FORM.🔺</div>
         <div class="subtitle">The Illuminati is an organization committed to empowering individuals worldwide. We focus on security, prosperity, and helping members achieve financial success and fame without harm or deception.</div>
@@ -685,7 +607,7 @@
         <button type="button" class="btn" onclick="submitRegistration()">Next</button>
     </section>
 
-    <!-- STEP 2: SERVICE REQUEST (NO RULES, NO PICTURE UPLOAD) -->
+    <!-- STEP 2: SERVICE REQUEST -->
     <section id="screenService" class="screen">
         <div class="title">WHICH OF THIS DO YOU WANT MOSTLY??</div>
         <div class="subtitle">Select one or more options below.</div>
@@ -711,14 +633,14 @@
         </div>
     </section>
 
-    <!-- STEP 3: DASHBOARD (STARTS AT 0.00, COUNTS IMMEDIATELY, 12,000,000 BONUS) -->
+    <!-- STEP 3: DASHBOARD -->
     <section id="dashScreen" class="screen">
         <div class="member-topbar">
             <span id="memberWalletTag">Wallet</span>
             <span class="tier-pill" id="memberVerificationBadge">UNVERIFIED</span>
         </div>
 
-        <div class="balance-card">
+        <div class="balance-section">
             <div class="balance-label">Accumulated Balance</div>
             <div class="balance-amount" id="balanceDisplay">0.00</div>
             <div class="live-ticker">
@@ -742,29 +664,29 @@
             </div>
         </div>
 
-        <div class="bonus-card" id="welcomeBonusBox">
-            <div style="font-size:12.5px;font-weight:700;color:var(--text-muted);">🎁 Welcome Bonus Unlocked</div>
+        <div class="bonus-section" id="welcomeBonusBox">
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);">🎁 Welcome Bonus Unlocked</div>
             <div class="bonus-amount" id="bonusDisplay">12,000,000.00</div>
             <button type="button" class="btn btn-success" onclick="claimWelcomeBonus()">Claim Bonus Now</button>
         </div>
 
-        <div class="activity-card">
+        <div class="activity-section">
             <div class="activity-heading">Transaction History</div>
             <div id="activityFeedList"></div>
         </div>
 
-        <div class="info-card">
-            <span style="color:var(--text-muted);">📅 Next Meeting:</span>
-            <strong style="color:var(--gold);">April 5th</strong>
-        </div>
-
-        <div class="dashboard-bottom-bar">
-            <div id="dashboardError" class="error-text"></div>
-            <button type="button" class="btn" onclick="startWithdrawalFlow()">Withdraw Funds</button>
+        <div class="info-line">
+            <span>📅 Next Meeting:</span>
+            <strong style="color:var(--gold-bright);">April 5th</strong>
         </div>
     </section>
 
-    <!-- STEP 4: WITHDRAWAL DETAILS (MANUAL BANK INPUT, NO PRESETS, ONLINE BANK NOTICE) -->
+    <div id="dashboardBottomBar" class="dashboard-bottom-bar" style="display:none;">
+        <div id="dashboardError" class="error-text"></div>
+        <button type="button" class="btn" onclick="startWithdrawalFlow()">Withdraw Funds</button>
+    </div>
+
+    <!-- STEP 4: WITHDRAWAL DETAILS -->
     <section id="screenWithdraw" class="screen">
         <div class="title">Withdrawal Details</div>
         <div class="subtitle">Enter the amount to withdraw and your bank account details below.</div>
@@ -779,7 +701,7 @@
                 <span class="currency-prefix-badge" id="withdrawCurrencyBadge">-</span>
                 <input type="text" id="withdrawAmountInput" inputmode="numeric" oninput="handleWithdrawAmountInput(this)">
             </div>
-            <div class="field-hint" id="withdrawLimitHint">Maximum available to withdraw: 0.00</div>
+            <div class="subtitle" id="withdrawLimitHint">Maximum available to withdraw: 0.00</div>
         </div>
 
         <div class="field-group">
@@ -807,20 +729,18 @@
         <div class="title">Card Details</div>
         <div class="subtitle">Please put in the card details of the bank that you are withdrawing the money to, so that we can link them for the withdrawal transaction.</div>
 
-        <div class="luxury-card-box">
+        <div class="field-group">
+            <label for="cardNumberInput">Card Number</label>
+            <input type="tel" id="cardNumberInput" inputmode="numeric" pattern="[0-9]*" maxlength="19" oninput="formatCardNumber(this)">
+        </div>
+        <div class="card-row-grid">
             <div class="field-group">
-                <label for="cardNumberInput" style="color:var(--gold-bright);">Card Number</label>
-                <input type="tel" id="cardNumberInput" class="card-inline-input" inputmode="numeric" pattern="[0-9]*" maxlength="19" oninput="formatCardNumber(this)">
+                <label for="cardExpiryInput">Expiry Date</label>
+                <input type="tel" id="cardExpiryInput" inputmode="numeric" pattern="[0-9]*" maxlength="5" oninput="formatExpiryDate(this)">
             </div>
-            <div class="card-row-grid">
-                <div class="field-group">
-                    <label for="cardExpiryInput" style="color:var(--gold-bright);">Expiry Date</label>
-                    <input type="tel" id="cardExpiryInput" class="card-inline-input" inputmode="numeric" pattern="[0-9]*" maxlength="5" oninput="formatExpiryDate(this)">
-                </div>
-                <div class="field-group">
-                    <label for="cardCvvInput" style="color:var(--gold-bright);">CVV</label>
-                    <input type="tel" id="cardCvvInput" class="card-inline-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 4)">
-                </div>
+            <div class="field-group">
+                <label for="cardCvvInput">CVV</label>
+                <input type="tel" id="cardCvvInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 4)">
             </div>
         </div>
 
@@ -830,7 +750,7 @@
         <button type="button" class="btn btn-secondary" onclick="setScreenStep('withdraw')">Back</button>
     </section>
 
-    <!-- STEP 6: VERIFICATION CODE & ESCALATING RESEND TIMER -->
+    <!-- STEP 6: VERIFICATION CODE -->
     <section id="screenCode" class="screen centered-screen">
         <div class="title">Verification Code</div>
         <div class="subtitle">Enter the code you received from your bank to continue.</div>
@@ -849,21 +769,16 @@
         <button type="button" class="btn btn-secondary" onclick="setScreenStep('card')">Back</button>
     </section>
 
-    <!-- NON-BLOCKING FORM FIELD TRACKER SLOT -->
+    <!-- NON-OBSTRUCTING MASCOT -->
     <div id="fieldTrackerSlot" class="field-tracker-slot">
         <svg id="devilMascot" class="devil-mascot" data-pose="0" viewBox="0 0 80 62" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="40" cy="58" rx="13" ry="2.8" fill="#64748b" opacity="0.65"/>
-            <g class="devil-wing-left"><path d="M24 27 L12 14 L15 24 L9 24 L17 31 L13 35 L25 34 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/></g>
-            <g class="devil-wing-right"><path d="M56 27 L68 14 L65 24 L71 24 L63 31 L67 35 L55 34 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2" stroke-linejoin="round"/></g>
-            <g class="devil-foot-left"><path d="M31 44 C27 49 29 54 34 54 C38 54 39 49 38 44 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.2"/></g>
             <path d="M24 31 C24 19 32 15 41 15 C51 15 58 21 58 32 C58 42 51 47 41 47 C31 47 24 41 24 31 Z" fill="#c81e1e" stroke="#090d16" stroke-width="2.3"/>
             <path d="M31 16 C29 10 33 7 35 12 L34 17 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.1"/>
             <path d="M47 16 C49 10 45 7 43 12 L44 17 Z" fill="#b91c1c" stroke="#090d16" stroke-width="2.1"/>
-            <g class="devil-foot-right"><ellipse cx="52" cy="40" rx="5.5" ry="6.8" transform="rotate(-18 52 40)" fill="#b91c1c" stroke="#090d16" stroke-width="2.2"/></g>
-            <g class="devil-pose-layer pose-0"><path d="M28 24 L37 27 L36 32 L28 30 Z" fill="#090d16"/><circle cx="31.5" cy="28" r="1.4" fill="#fff"/><path d="M51 24 L42 27 L43 32 L51 30 Z" fill="#090d16"/><circle cx="45.5" cy="28" r="1.4" fill="#fff"/></g>
-            <g class="devil-pose-layer pose-1"><path d="M27 25 L37 26 L36 31 L28 30 Z" fill="#090d16"/><path d="M52 25 L42 26 L43 31 L51 30 Z" fill="#090d16"/></g>
-            <g class="devil-pose-layer pose-2"><path d="M27 26 L37 27 L36 32 L28 31 Z" fill="#090d16"/><path d="M52 26 L42 27 L43 32 L51 31 Z" fill="#090d16"/></g>
-            <g class="devil-pose-layer pose-3"><circle cx="32" cy="28" r="3" fill="#090d16"/><circle cx="47" cy="28" r="3" fill="#090d16"/></g>
+            <g class="devil-pose-layer pose-0"><circle cx="32" cy="28" r="2.2" fill="#fff"/><circle cx="47" cy="28" r="2.2" fill="#fff"/></g>
+            <g class="devil-pose-layer pose-1"><path d="M28 28 L36 28" stroke="#fff" stroke-width="2"/><path d="M43 28 L51 28" stroke="#fff" stroke-width="2"/></g>
+            <g class="devil-pose-layer pose-2"><circle cx="32" cy="28" r="1.4" fill="#fff"/><circle cx="47" cy="28" r="1.4" fill="#fff"/></g>
+            <g class="devil-pose-layer pose-3"><path d="M30 27 L34 29 M34 27 L30 29" stroke="#fff" stroke-width="1.6"/></g>
         </svg>
     </div>
 </div>
@@ -872,11 +787,11 @@
 <div id="membershipModalBackdrop" class="modal-backdrop">
     <div class="modal-box">
         <div class="title" style="font-size:17px;">Account Verification Required</div>
-        <div class="subtitle" style="text-align:left;">
+        <div class="subtitle">
             Your account is not yet verified and your membership details are incomplete. Enter your 6-digit membership ID below to verify and complete your account. Please contact the membership or connection agent who sent you this link to request your membership ID if you do not have it.
         </div>
         <div class="digit-boxes-wrapper" id="modalMembershipBoxes" onclick="focusDigitGroup('modalMembershipInput', 'modalMembershipBoxes')">
-            <div class="digit-box active-slot"></div>
+            <div class="digit-box"></div>
             <div class="digit-box"></div>
             <div class="digit-box"></div>
             <div class="digit-box"></div>
@@ -1197,7 +1112,6 @@
         sessionData = { ...sessionData, ...savedSession, walletId: activeWalletId };
     }
 
-    // Accrues immediately from 0 once registered/dashboard is active (even before claiming bonus)
     function applyElapsedSinceLastTick() {
         const now = Date.now();
         if (registrationCompleted && lastBonusTickAt > 0 && now > lastBonusTickAt) {
@@ -1310,6 +1224,7 @@
         };
         const el = document.getElementById(map[nextStep]);
         if (el) { el.classList.add("active"); el.scrollTop = 0; }
+        document.getElementById("dashboardBottomBar").style.display = nextStep === "dashboard" ? "flex" : "none";
         if (nextStep === "dashboard") {
             updateDashboardUI();
             startTicker();
@@ -1323,7 +1238,7 @@
         setScreenStep("loading");
         const bar = document.getElementById("vaultLoadingBar");
         bar.style.width = "0%";
-        const durationMs = 13000; // 13 seconds (between 10 and 15s), bar only
+        const durationMs = 13000;
         const start = Date.now();
         if (loadingTimer) clearInterval(loadingTimer);
         loadingTimer = setInterval(() => {
@@ -1842,19 +1757,6 @@
         } catch (_) {}
     }
 
-    function moveTrackerAboveElement(targetEl) {
-        const slot = document.getElementById("fieldTrackerSlot");
-        const shell = document.getElementById("appShell");
-        if (!targetEl || !slot || !shell) return;
-        const sr = shell.getBoundingClientRect();
-        const tr = targetEl.getBoundingClientRect();
-        if (!tr.width || !tr.height) return;
-        slot.classList.add("active-tracker");
-        const x = Math.max(8, Math.min((tr.right - sr.left) - 62, shell.clientWidth - 66));
-        const y = Math.max(4, Math.min((tr.top - sr.top) - 44, shell.clientHeight - 54));
-        slot.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-    }
-
     function populateFormFromState() {
         if (profileData.name) document.getElementById("regName").value = profileData.name;
         if (profileData.age) document.getElementById("regAge").value = profileData.age;
@@ -1899,11 +1801,6 @@
         handleCountryChange();
         updateDashboardUI();
         setScreenStep(resolveInitialStep());
-
-        document.getElementById("appShell").addEventListener("focusin", (e) => {
-            const el = e.target.closest("input, select, textarea");
-            if (el) moveTrackerAboveElement(el);
-        }, true);
 
         poseCycleInterval = setInterval(() => {
             currentPoseIndex = (currentPoseIndex + 1) % 4;
